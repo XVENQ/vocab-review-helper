@@ -96,6 +96,25 @@ def sync_assets():
     print("assets：新增/更新 %d，删除多余 %d" % (n_add, n_del))
 
 
+def sync_word_images():
+    """assets/words 词图增量同步：只增不减（新词补图，旧词保留）。"""
+    src_dir = os.path.join(os.path.dirname(ROOT), "outputs", "单词复习", "assets", "words")
+    if not os.path.isdir(src_dir):
+        print("assets/words：源目录不存在，跳过")
+        return
+    dst = os.path.join(REPO, "assets", "words")
+    os.makedirs(dst, exist_ok=True)
+    n_add = 0
+    for f in os.listdir(src_dir):
+        if not f.endswith(".jpg"):
+            continue
+        src_p, dst_p = os.path.join(src_dir, f), os.path.join(dst, f)
+        if not os.path.exists(dst_p) or os.path.getmtime(dst_p) < os.path.getmtime(src_p):
+            shutil.copyfile(src_p, dst_p)
+            n_add += 1
+    print("assets/words：同步词图 %d 张" % n_add)
+
+
 def sync_html():
     shutil.copyfile(APP, os.path.join(REPO, "index.html"))
     print("index.html ← %d B" % os.path.getsize(APP))
@@ -239,6 +258,7 @@ def deploy():
 
     sync_html()
     sync_assets()
+    sync_word_images()
     if not ARGS.no_tts:
         build_tts()
     write_pwa_files()
