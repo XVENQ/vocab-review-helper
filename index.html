@@ -1930,13 +1930,17 @@ function nextCard() {
   }
   const w = session.queue.shift();
   cur = w;
-  // 词图：有 assets/words/<word>.jpg 就显示，无图自动隐藏（不占位）
+  // 词图：优先真实照片（<word>.jpg，Commons 来源），次选 AI 插画（<word>.webp），都无则隐藏
   const wimg = $("#c-img");
   if (wimg) {
     wimg.style.display = "none";
+    const base = "assets/words/" + encodeURIComponent(w.word);
+    wimg.onerror = function () {
+      if (wimg.src.endsWith(".webp")) { wimg.src = base + ".jpg"; }
+      else { wimg.onerror = null; wimg.style.display = "none"; }
+    };
     wimg.onload = () => { wimg.style.display = "block"; };
-    wimg.onerror = () => { wimg.style.display = "none"; };
-    wimg.src = "assets/words/" + encodeURIComponent(w.word) + ".jpg";
+    wimg.src = base + ".webp";
   }
   const preview = shouldPreview(w);
   session.preview = preview;

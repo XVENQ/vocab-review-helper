@@ -106,7 +106,7 @@ def sync_word_images():
     os.makedirs(dst, exist_ok=True)
     n_add = 0
     for f in os.listdir(src_dir):
-        if not f.endswith(".jpg"):
+        if not f.endswith((".jpg", ".webp")):
             continue
         src_p, dst_p = os.path.join(src_dir, f), os.path.join(dst, f)
         if not os.path.exists(dst_p) or os.path.getmtime(dst_p) < os.path.getmtime(src_p):
