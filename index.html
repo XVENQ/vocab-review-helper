@@ -1930,17 +1930,19 @@ function nextCard() {
   }
   const w = session.queue.shift();
   cur = w;
-  // 词图：优先真实照片（<word>.jpg，Commons 来源），次选 AI 插画（<word>.webp），都无则隐藏
+  // 词图：优先真实照片（<word>.jpg，Commons 来源），次选 AI 插画（<word>.webp）。
+  // 提问阶段不显示图（图会泄露词义，破坏检索练习）；翻面显示答案时才出现；预习模式图与释义同显。
   const wimg = $("#c-img");
   if (wimg) {
     wimg.style.display = "none";
     const base = "assets/words/" + encodeURIComponent(w.word);
+    const showIfVisible = () => { if (preview || $("#card").classList.contains("revealed")) wimg.style.display = "block"; };
     wimg.onerror = function () {
       if (wimg.src.endsWith(".webp")) { wimg.src = base + ".jpg"; }
       else { wimg.onerror = null; wimg.style.display = "none"; }
     };
-    wimg.onload = () => { wimg.style.display = "block"; };
-    wimg.src = base + ".webp";
+    wimg.onload = showIfVisible;
+    wimg.src = base + ".webp";                    // 考试模式下后台静默预加载，翻面即现
   }
   const preview = shouldPreview(w);
   session.preview = preview;
@@ -1990,6 +1992,8 @@ function reveal() {
   $("#card").classList.add("revealed");
   $("#c-mean").style.display = "";
   $("#c-tap").style.display = "none";
+  const wimg = $("#c-img");
+  if (wimg && wimg.naturalWidth > 0) wimg.style.display = "block";   // 翻面才出图（已加载则立现）
   const saBtn = $("#show-answer"); if (saBtn) saBtn.style.display = "none";
   $("#rating").style.display = "grid";
 }
