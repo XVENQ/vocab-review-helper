@@ -838,7 +838,7 @@ function applyData(data, okMsg, forceDisk) {
   loadedOnce = true;
   setFileStatus(okMsg, true, true);   // 连接状态是粘性基准：临时消息 8 秒后淡回这里
   dailySnapshot();
-  prefetchAllImages();                // 词图后台预取，卡片显示零等待
+  setTimeout(prefetchAllImages, 20000);             // 启动 20 秒后再开始分批预取，不与首屏/答题抢带宽
 }
 let writing = false, dirty = false;
 async function saveToFile() {
@@ -1104,9 +1104,10 @@ function prefetchQueueAudio() {
   };
   tick();
 }
-// 词图预取：后台把全部词图拉进 SW 缓存（/assets/ cache-first），卡片显示零等待；断点续跑。
-// 当日无图词记入 miss，跨天重探（修复部署后新图会被自动发现）。
+// 词图预取：后台把词图分批拉进 SW 缓存（/assets/ cache-first），卡片显示零等待；断点续跑。
+// 礼貌模式：每次启动只补一小批（避免首跑 25MB 拖慢当前使用），跨次启动自动续；当日无图词记 miss，跨天重探。
 async function prefetchAllImages() {
+  var MAX_PER_BOOT = 80;                          // 每次启动最多预取张数，防止拖慢本次使用
   var pf;
   try { pf = JSON.parse(localStorage.getItem("cihui_imgprefetch") || "null") || {}; } catch (e) { pf = {}; }
   var today = todayStr();
@@ -1126,7 +1127,8 @@ async function prefetchAllImages() {
     var ib = qi[b.word] === undefined ? 9999 : qi[b.word];
     return ia - ib;
   });
-  for (var i = 0; i < todo.length; i++) {
+  var fetched = 0;
+  for (var i = 0; i < todo.length && fetched < MAX_PER_BOOT; i++) {
     var w = todo[i].word;
     var base = "assets/words/" + encodeURIComponent(w);
     var cached = false;
@@ -1137,6 +1139,7 @@ async function prefetchAllImages() {
         if (!r.ok) r = await fetch(base + ".jpg");
         if (r && r.ok) { done.add(w); }
         else { miss.push(w); done.add(w); }      // 真无图：当日不再探测
+        fetched++;
       } catch (e) { continue; }                  // 网络失败：不标完成，下次自动续
     } else {
       done.add(w);
@@ -1144,12 +1147,13 @@ async function prefetchAllImages() {
     if ((i + 1) % 40 === 0) {
       pf.done = [...done]; pf.miss = miss;
       try { localStorage.setItem("cihui_imgprefetch", JSON.stringify(pf)); } catch (e) {}
-      setFileStatus("词图预取中 " + (i + 1) + "/" + todo.length, true);
+      setFileStatus("词图预取中 " + fetched + "/" + todo.length + "（分批后台进行）", true);
     }
   }
   pf.done = [...done]; pf.miss = miss;
   try { localStorage.setItem("cihui_imgprefetch", JSON.stringify(pf)); } catch (e) {}
-  setFileStatus("词图已全部预取，翻面即现", true);
+  var left = state.words.length - done.size;
+  setFileStatus(left > 0 ? "词图预取分批中：本次 " + fetched + " 张，剩余 " + left + " 张下次启动续" : "词图已全部预取，翻面即现", true);
 }
 function prefetchAllAudio() {
   // 全库发音预取：已缓存的从 IndexedDB 秒回（不打网络），未缓存的才走 /tts——
