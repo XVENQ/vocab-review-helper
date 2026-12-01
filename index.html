@@ -361,14 +361,6 @@
 </head>
 <body>
 <div class="app">
-  <div class="databar" id="databar">
-    <span id="data-status">正在连接数据…</span>
-    <span id="save-time" style="margin-left:auto;font-size:12px;color:var(--ink3)"></span>
-    <button id="btn-pickfile">选择数据文件</button>
-    <button id="btn-forcedisk" style="display:none">以磁盘为准</button>
-    <button id="btn-syncnow" style="display:none">同步</button>
-    <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
-  </div>
   <div id="sync-warn" style="display:none;margin:8px auto 0;max-width:900px;padding:8px 12px;
     border:1px solid #e6b800;background:#fff8e1;color:#7a5c00;font-size:13px;border-radius:8px"></div>
 
@@ -417,8 +409,16 @@
     </div>
   </section>
 
-  <!-- 词库：学习统计放在这里，复习页保持专注 -->
+  <!-- 词库：学习统计放在这里，复习页保持专注；数据状态栏也收纳于此 -->
   <section class="panel" id="p-lib">
+    <div class="databar" id="databar">
+      <span id="data-status">正在连接数据…</span>
+      <span id="save-time" style="margin-left:auto;font-size:12px;color:var(--ink3)"></span>
+      <button id="btn-pickfile">选择数据文件</button>
+      <button id="btn-forcedisk" style="display:none">以磁盘为准</button>
+      <button id="btn-syncnow" style="display:none">同步</button>
+      <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
+    </div>
     <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
