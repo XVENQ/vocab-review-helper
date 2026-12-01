@@ -9,16 +9,6 @@
   "ok": false,
   "reason": "图片与单词含义相关"
  },
- "aboard": {
-  "fit": 90,
-  "ok": false,
-  "reason": "图片中出现‘ aboard’的文字"
- },
- "abroad": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
- },
  "absence": {
   "fit": 60,
   "ok": false,
@@ -29,16 +19,6 @@
   "ok": false,
   "reason": "图片中的光影效果与单词 'absent' 的含义相关联"
  },
- "absolute": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
- },
- "absolutely": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
- },
  "accent": {
   "fit": 60,
   "ok": false,
@@ -48,11 +28,6 @@
   "fit": 60,
   "ok": false,
   "reason": "图片与单词含义不相关"
- },
- "accident": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词‘accident’的含义不相关"
  },
  "accomplish": {
   "fit": 80,
@@ -119,11 +94,6 @@
   "ok": false,
   "reason": "图片与单词含义相关"
  },
- "actually": {
-  "fit": 10,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
- },
  "adapt": {
   "fit": 80,
   "ok": false,
@@ -144,11 +114,6 @@
   "ok": false,
   "reason": "图片与单词含义不相关"
  },
- "adequate": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
- },
  "adjust": {
   "fit": 80,
   "ok": false,
@@ -164,11 +129,6 @@
   "ok": false,
   "reason": "图片与单词‘advantage’的含义相关，但未直接表达其常见含义"
  },
- "adventure": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
- },
  "ahead": {
   "fit": 60,
   "ok": false,
@@ -183,11 +143,6 @@
   "fit": 60,
   "ok": false,
   "reason": "图片与单词含义相关"
- },
- "aloud": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
  },
  "amaze": {
   "fit": 80,
@@ -234,11 +189,6 @@
   "ok": false,
   "reason": "图片与单词‘apologize’的含义不相关"
  },
- "apology": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片不直观表达道歉的含义"
- },
  "appear": {
   "fit": 80,
   "ok": false,
@@ -254,11 +204,6 @@
   "ok": false,
   "reason": "图片展示了一个人走向一座小木屋的场景，与单词‘approach’的含义相关，但不"
  },
- "arise": {
-  "fit": 80,
-  "ok": false,
-  "reason": "图片中的公鸡在屋顶上，符合单词‘arise’的含义，但图片中有英文字母"
- },
  "arouse": {
   "fit": 80,
   "ok": false,
@@ -273,11 +218,6 @@
   "fit": 80,
   "ok": false,
   "reason": "图片展示了篝火和灰烬，直观表达了单词'ash'的含义"
- },
- "ashamed": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片不直观表达单词含义且含有水印"
  },
  "astonish": {
   "fit": 80,
@@ -319,11 +259,6 @@
   "ok": false,
   "reason": "图片展示了孩子们在敲鼓，直观表达了'beat'的常见含义之一"
  },
- "beggar": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词无关"
- },
  "blackboard": {
   "fit": 100,
   "ok": true,
@@ -348,11 +283,6 @@
   "fit": 80,
   "ok": false,
   "reason": "图片展示了首都的概念"
- },
- "champion": {
-  "fit": 80,
-  "ok": false,
-  "reason": "图片中出现水印"
  },
  "cheerful": {
   "fit": 90,
@@ -404,11 +334,6 @@
   "ok": true,
   "reason": "图片直观表达了‘棉花’的含义，没有出现任何文字"
  },
- "courageous": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片不直观表达'勇敢'的含义"
- },
  "cover": {
   "fit": 80,
   "ok": false,
@@ -429,30 +354,10 @@
   "ok": false,
   "reason": "图片与单词含义相关"
  },
- "delighted": {
-  "fit": 80,
-  "ok": false,
-  "reason": "图片中出现水印"
- },
- "destroy": {
-  "fit": 80,
-  "ok": false,
-  "reason": "图片中有水印"
- },
  "disappear": {
   "fit": 60,
   "ok": false,
   "reason": "图片与单词含义相关"
- },
- "discourage": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词意思不相关"
- },
- "discover": {
-  "fit": 80,
-  "ok": false,
-  "reason": "图片与单词‘discover’的含义相关，但出现了水印"
  },
  "discovery": {
   "fit": 60,
@@ -464,20 +369,10 @@
   "ok": true,
   "reason": "图片直观表达了‘沟’的含义"
  },
- "drown": {
-  "fit": 90,
-  "ok": false,
-  "reason": "图片中有水印"
- },
  "ease": {
   "fit": 60,
   "ok": false,
   "reason": "图片不直观表达单词‘ease’的含义"
- },
- "elegance": {
-  "fit": 90,
-  "ok": false,
-  "reason": "图片中出现水印"
  },
  "employment": {
   "fit": 60,
@@ -509,40 +404,15 @@
   "ok": false,
   "reason": "图片与单词含义相关"
  },
- "establishment": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
- },
  "eventually": {
   "fit": 60,
   "ok": false,
   "reason": "图片与单词含义关联不明显"
  },
- "evil": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片为黑色剪影，无法直观表达单词'evil'的含义"
- },
- "exact": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片不直观表达单词含义且含有水印"
- },
- "exactly": {
-  "fit": 10,
-  "ok": false,
-  "reason": "图片与单词含义无关"
- },
  "eyesight": {
   "fit": 80,
   "ok": false,
   "reason": "图片中的视力表与单词 'eyesight' 的含义相关"
- },
- "final": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
  },
  "flexible": {
   "fit": 80,
@@ -569,16 +439,6 @@
   "ok": false,
   "reason": "图片中有三叶草和马蹄铁，与‘fortunate’的含义相关，但不是直接表达"
  },
- "fortunately": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义相关"
- },
- "found": {
-  "fit": 80,
-  "ok": false,
-  "reason": "图片中的场景与单词 'found' 的常见含义相关，但存在水印"
- },
  "frank": {
   "fit": 60,
   "ok": false,
@@ -588,21 +448,6 @@
   "fit": 60,
   "ok": false,
   "reason": "图片中的清单和勾选表示完成任务或目标，与单词 'fulfilling' 的含义相"
- },
- "fulfillment": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词含义无关"
- },
- "gene": {
-  "fit": 80,
-  "ok": false,
-  "reason": "图片展示了基因的结构，但存在水印"
- },
- "generally": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
  },
  "generate": {
   "fit": 80,
@@ -689,11 +534,6 @@
   "ok": false,
   "reason": "图片与单词含义不相关"
  },
- "intensively": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
- },
  "jealous": {
   "fit": 60,
   "ok": false,
@@ -728,16 +568,6 @@
   "fit": 80,
   "ok": false,
   "reason": "图片中的立方体排列可能暗示了“证明”的含义，但不够直观和明确"
- },
- "manager": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片不直观表达单词含义且含有水印"
- },
- "mend": {
-  "fit": 80,
-  "ok": false,
-  "reason": "图片与单词 'mend' 的常见含义相关，但出现了水印"
  },
  "moist": {
   "fit": 80,
@@ -849,11 +679,6 @@
   "ok": false,
   "reason": "图片中有旗帜和人物，但无法直观表达单词 'represent' 的常见含义"
  },
- "response": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片不直观表达单词含义且含有水印"
- },
  "routine": {
   "fit": 60,
   "ok": false,
@@ -861,16 +686,6 @@
  },
  "satisfactory": {
   "fit": 60,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
- },
- "sent": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词 'sent' 无关"
- },
- "severe": {
-  "fit": 50,
   "ok": false,
   "reason": "图片与单词含义不相关"
  },
@@ -959,11 +774,6 @@
   "ok": false,
   "reason": "图片中的泪水与单词'tear'的含义相关"
  },
- "threaten": {
-  "fit": 10,
-  "ok": false,
-  "reason": "图片与单词含义无关"
- },
  "throw": {
   "fit": 90,
   "ok": true,
@@ -984,20 +794,10 @@
   "ok": false,
   "reason": "图片与单词含义不直接相关"
  },
- "uneasy": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
- },
  "unjustified": {
   "fit": 60,
   "ok": false,
   "reason": "图片中的红色叉号可能表示错误或不合理，与单词'unjustified'的含义相关"
- },
- "vanish": {
-  "fit": 80,
-  "ok": false,
-  "reason": "图片中的场景与单词 'vanish' 的含义相关，但存在水印"
  },
  "wander": {
   "fit": 90,
@@ -1018,5 +818,205 @@
   "fit": 80,
   "ok": false,
   "reason": "图片展示了门框的宽度，直观表达了‘width’的含义"
+ },
+ "aboard": {
+  "fit": 90,
+  "ok": true,
+  "reason": "图片直观表达了‘ aboard’ 的常见含义，没有出现任何文字、汉字、字母、数字"
+ },
+ "abroad": {
+  "fit": 50,
+  "ok": false,
+  "reason": "图片中的卡通形象与单词 'abroad' 的含义不相关"
+ },
+ "absolute": {
+  "fit": 0,
+  "ok": false,
+  "reason": "图片与单词含义不相关"
+ },
+ "absolutely": {
+  "fit": 0,
+  "ok": false,
+  "reason": "图片与单词含义无关"
+ },
+ "accident": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片与单词‘事故’无直接关联"
+ },
+ "actually": {
+  "fit": 50,
+  "ok": false,
+  "reason": "图片与单词含义不相关"
+ },
+ "adequate": {
+  "fit": 50,
+  "ok": false,
+  "reason": "图片与单词含义不相关"
+ },
+ "adventure": {
+  "fit": 80,
+  "ok": false,
+  "reason": "图片与单词‘冒险’相关，但不是直接表达"
+ },
+ "aloud": {
+  "fit": 80,
+  "ok": false,
+  "reason": "图片中的书本打开并发出彩色的曲线，直观上可以联想到大声朗读或出声阅读的场景，与单"
+ },
+ "apology": {
+  "fit": 0,
+  "ok": false,
+  "reason": "图片与单词‘apology’的含义不相关"
+ },
+ "arise": {
+  "fit": 80,
+  "ok": false,
+  "reason": "图片中的公鸡在屋顶上打鸣，直观表达了‘出现’的含义，但图片中有英文字母"
+ },
+ "ashamed": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的小男孩表情看起来有些不高兴或者困惑，这可以与'ashamed'这个单词的"
+ },
+ "beggar": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的两个小孩看起来不像是乞丐，而是普通的孩子"
+ },
+ "champion": {
+  "fit": 90,
+  "ok": true,
+  "reason": "图片直观表达了'champion'作为冠军的含义"
+ },
+ "courageous": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片不直接表达‘勇敢’的含义"
+ },
+ "delighted": {
+  "fit": 90,
+  "ok": true,
+  "reason": "图片直观表达了‘高兴的,快乐的’的含义"
+ },
+ "destroy": {
+  "fit": 90,
+  "ok": true,
+  "reason": "图片直观表达了‘destroy’的破坏含义，没有出现任何文字"
+ },
+ "discourage": {
+  "fit": 50,
+  "ok": false,
+  "reason": "图片中的气球与单词‘discourage’的含义不直接相关"
+ },
+ "discover": {
+  "fit": 80,
+  "ok": false,
+  "reason": "图片与单词‘discover’的含义相关，但出现了水印"
+ },
+ "drown": {
+  "fit": 80,
+  "ok": false,
+  "reason": "图片与单词含义相关"
+ },
+ "elegance": {
+  "fit": 80,
+  "ok": false,
+  "reason": "图片中的芭蕾舞者展现了优雅的姿态"
+ },
+ "establishment": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片与单词含义相关"
+ },
+ "evil": {
+  "fit": 80,
+  "ok": false,
+  "reason": "图片中出现水印"
+ },
+ "exact": {
+  "fit": 80,
+  "ok": false,
+  "reason": "图片与单词含义相关"
+ },
+ "exactly": {
+  "fit": 90,
+  "ok": false,
+  "reason": "图片中没有直接展示‘exactly’这个单词的含义"
+ },
+ "final": {
+  "fit": 0,
+  "ok": false,
+  "reason": "图片与单词含义不相关"
+ },
+ "fortunately": {
+  "fit": 50,
+  "ok": false,
+  "reason": "图片与单词含义相关"
+ },
+ "found": {
+  "fit": 80,
+  "ok": false,
+  "reason": "图片展示了砖块和铲子，与单词 'found' 的含义不直接相关"
+ },
+ "fulfillment": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片与单词含义不相关"
+ },
+ "gene": {
+  "fit": 80,
+  "ok": false,
+  "reason": "图片中的DNA双螺旋结构直观表达了基因的常见含义"
+ },
+ "generally": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片与单词含义关联不明显"
+ },
+ "intensively": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片与单词含义不相关"
+ },
+ "manager": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的场景与单词 'manager' 的含义相关，但不是直接和常见的解释相符"
+ },
+ "mend": {
+  "fit": 90,
+  "ok": true,
+  "reason": "图片直观表达了单词 'mend' 的含义"
+ },
+ "response": {
+  "fit": 80,
+  "ok": false,
+  "reason": "图片中的元素与单词 'response' 的含义相关，但不是直接的表达"
+ },
+ "sent": {
+  "fit": 0,
+  "ok": false,
+  "reason": "图片与单词 'sent' 无关"
+ },
+ "severe": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片与单词含义不直接相关"
+ },
+ "threaten": {
+  "fit": 90,
+  "ok": false,
+  "reason": "图片中的小女孩表情看起来有些困惑和担忧，这可以与'threaten'这个单词的含"
+ },
+ "uneasy": {
+  "fit": 0,
+  "ok": false,
+  "reason": "图片与单词含义不相关"
+ },
+ "vanish": {
+  "fit": 80,
+  "ok": false,
+  "reason": "图片中的披风和星星可能暗示着消失或神秘感，但不够直观"
  }
 }
