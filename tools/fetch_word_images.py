@@ -21,7 +21,10 @@ def http_get(url, timeout=20):
         return r.read()
 
 def api_search(word):
-    """Commons File 命名空间搜索，返回合规缩略图 URL 或 None。"""
+    """Commons File 命名空间搜索，返回合规缩略图 URL。
+
+    网络异常向上抛出（由 main 重试）；只有 API 正常返回但无合规结果才返回 None。
+    """
     params = {
         "action": "query", "generator": "search",
         "gsrsearch": "filetype:bitmap " + word,
@@ -30,11 +33,9 @@ def api_search(word):
         "iiurlwidth": "640", "format": "json",
     }
     url = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(params)
-    try:
-        j = json.loads(http_get(url).decode("utf-8"))
-    except Exception as e:
-        print("  api err:", e)
-        return None
+    j = json.loads(http_get(url).decode("utf-8"))     # 网络错误直接抛，不吞
+    if "error" in j:                                  # API 限流/报错 → 视为网络问题走重试，不算"真无图"
+        raise RuntimeError("api error: " + str(j["error"].get("code", "")))
     pages = (j.get("query") or {}).get("pages") or {}
     items = sorted(pages.values(), key=lambda p: p.get("index", 99))
     for p in items:
@@ -61,34 +62,64 @@ def main():
     log = {"done": {}, "ok": [], "miss": []}
     if os.path.exists(LOG):
         log = json.loads(io.open(LOG, encoding="utf-8").read())
+    # 历史修正：早前把网络失败误记成 miss，清掉让它们重试（ok 的保留）
+    log["done"] = {w: v for w, v in log["done"].items() if v != "miss"}
+    log["miss"] = [w for w in log["miss"] if w in log["done"]]
     done = set(log.get("done", {}))
     todo = [w for w in words if w not in done]
-    print("总词 %d，已处理 %d，本次待抓 %d" % (len(words), len(done), len(todo)))
-    n_ok = n_miss = 0
-    for i, w in enumerate(todo):
+    print("总词 %d，已成功 %d，本次待抓 %d" % (len(words), len(done), len(todo)))
+
+    def try_word(w):
+        """单词处理：成功/真无图 → True；网络失败 → False（不写 log，留给重试）。"""
         out_path = os.path.join(OUT, w + ".jpg")
-        try:
-            url = api_search(w)
-            if url:
-                raw = http_get(url, timeout=30)
-                io.open(out_path, "wb").write(raw)
-                log["done"][w] = "commons"
-                log["ok"].append(w)
-                n_ok += 1
-                print("[%d/%d] ✓ %s" % (i + 1, len(todo), w))
-            else:
-                log["done"][w] = "miss"
-                log["miss"].append(w)
-                n_miss += 1
-                print("[%d/%d] ✗ %s (无合规图)" % (i + 1, len(todo), w))
-        except Exception as e:
-            print("[%d/%d] ! %s: %s" % (i + 1, len(todo), w, e))
-            time.sleep(2)
+        url = api_search(w)
+        if not url:
+            log["done"][w] = "miss"
+            log["miss"].append(w)
+            n_miss[0] += 1
+            print("  ✗ %s (无合规图)" % w)
+            return True
+        raw = http_get(url, timeout=30)
+        io.open(out_path, "wb").write(raw)
+        log["done"][w] = "commons"
+        log["ok"].append(w)
+        n_ok[0] += 1
+        print("  ✓ %s" % w)
+        return True
+
+    net_fail, n_ok, n_miss = [], [0], [0]
+    for i, w in enumerate(todo):
+        ok = False
+        for attempt in range(4):                    # 网络窗口期内每词最多 4 次尝试
+            try:
+                ok = try_word(w)
+                break
+            except Exception as e:
+                print("[%d/%d] ! %s: %s" % (i + 1, len(todo), w, str(e)[:80]))
+                time.sleep(3 + attempt * 4)
+        if not ok:
+            net_fail.append(w)
         if (i + 1) % 20 == 0:
             io.open(LOG, "w", encoding="utf-8").write(json.dumps(log, ensure_ascii=False, indent=1))
-        time.sleep(0.4)
+            print("--- 进度 %d/%d，成功 %d ---" % (i + 1, len(todo), n_ok[0]))
+        time.sleep(0.3)
+    # 网络失败统一重试两轮（间隔 60s，等网络窗口）
+    for rnd in range(2):
+        if not net_fail:
+            break
+        print("第 %d 轮重试 %d 个网络失败词（等 60s）" % (rnd + 1, len(net_fail)))
+        time.sleep(60)
+        retry, net_fail = net_fail, []
+        for w in retry:
+            try:
+                ok = try_word(w)
+            except Exception:
+                net_fail.append(w)
+                time.sleep(5)
+    if net_fail:
+        print("最终仍未拿到 %d 个（下次运行自动续）：%s" % (len(net_fail), " ".join(net_fail[:30])))
     io.open(LOG, "w", encoding="utf-8").write(json.dumps(log, ensure_ascii=False, indent=1))
-    print("完成：成功 %d，未命中 %d" % (n_ok, n_miss))
+    print("完成：成功 %d，真无图 %d，网络未达 %d（下次续）" % (n_ok[0], n_miss[0], len(net_fail)))
 
 if __name__ == "__main__":
     main()
