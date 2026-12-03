@@ -85,6 +85,11 @@
   .flashcard .w{font-size:clamp(40px,10vw,56px);font-weight:700;letter-spacing:-.02em;line-height:1.12}
   .card-img{width:100%;max-width:380px;height:150px;object-fit:cover;border-radius:14px;
     margin:0 auto 16px;display:block;background:rgba(0,0,0,.03);border:1px solid var(--line2)}
+  .card-sent{font-size:17px;line-height:1.75;text-align:left;color:var(--ink);
+    padding:2px 6px;margin-bottom:14px}
+  .card-sent .sent-blank{color:var(--ink3);letter-spacing:2px;font-weight:600}
+  .card-sent .sent-word{color:var(--amber);font-weight:700}
+  .card-sent .sent-zh{font-size:13px;color:var(--ink3);margin-top:6px}
   .flashcard .phon{font-size:16px;color:var(--ink2);margin-top:8px}
   .flashcard .hardtag{font-size:12px;color:var(--red);margin-top:6px;font-weight:500}
   .flashcard .hardtag:empty{display:none}
@@ -381,9 +386,10 @@
       <div class="hint" id="hint"></div>
       <div class="flashcard" id="card" tabindex="0">
         <div class="cardtime" id="c-time"></div>
+        <div class="card-sent" id="c-sent" style="display:none"></div>
         <img id="c-img" class="card-img" alt="" style="display:none">
         <div class="w" id="c-word"></div>
-        <div class="phonline"><span class="phon" id="c-phon"></span><span class="spk" id="c-spk" title="播放发音（快捷键 P）">🔊</span></div>
+        <div class="phonline" id="c-phonline"><span class="phon" id="c-phon"></span><span class="spk" id="c-spk" title="播放发音（快捷键 P）">🔊</span></div>
         <div class="hardtag" id="c-tag"></div>
         <div class="m" id="c-mean" style="display:none"></div>
         <div class="tap" id="c-tap">点击卡片或按空格 显示释义</div>
@@ -1953,6 +1959,19 @@ function studyDone() {
   save(); renderStats(); nextCard();
   checkBreak();
 }
+function wordFormInSent(sent, word) {          // 在句子里找单词（含常见屈折变化），返回原形匹配串（句子卡用）
+  const w = String(word).toLowerCase();
+  if (!w || !sent) return null;
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const cands = [w, w + "s", w + "es", w + "ed", w + "d", w + "ing",
+                 w.replace(/e$/, "") + "ing", w.replace(/y$/, "ies"), w.replace(/y$/, "ied"),
+                 w.replace(/e$/, "") + "ed", w + "er"];
+  for (const c of cands) {
+    const m = sent.match(new RegExp("\\b" + escRe(c) + "\\b", "i"));
+    if (m) return m[0];
+  }
+  return null;
+}
 function nextCard() {
   if (session.queue.length === 0) {
     if (session.retest.length > 0) {
@@ -2012,6 +2031,22 @@ function nextCard() {
     const a = autoExample(w.word, w.meaning);
     if (a) { ex = a.en; exZh = a.zh; }
   }
+  // ---------- 句子卡（完形填空）：语境回想横线处的单词，与「单词→词义」的单词卡互补 ----------
+  const sentEl = $("#c-sent");
+  const isSent = !preview && !!(session.sentIds && session.sentIds.has(String(w.id))) &&
+                 !!ex && !!wordFormInSent(ex, w.word);   // 例句里找不到词形就退回单词卡
+  session.sentCur = isSent;                     // reveal() 据此填空
+  if (sentEl) {
+    if (isSent) {
+      const form = wordFormInSent(ex, w.word);
+      const re = new RegExp("\\b" + form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
+      sentEl.innerHTML = esc(ex).replace(re, '<span class="sent-blank">＿＿＿＿</span>');
+      sentEl.style.display = "";
+    } else {
+      sentEl.style.display = "none";
+      sentEl.innerHTML = "";
+    }
+  }
   // 兜底：万一无释义的词漏进队列（老数据、手动加词），也别给一张空白卡
   const meanTxt = (w.meaning || "").trim()
     ? esc(w.meaning).replace(/\n/g, "<br>")
@@ -2033,12 +2068,15 @@ function nextCard() {
     (w.note ? '<div style="margin-top:6px;font-size:13px;color:var(--amber)">备注：' + esc(w.note) + '</div>' : "");
   $("#c-mean").style.display = preview ? "" : "none";
   $("#c-tap").style.display = preview ? "none" : "";
+  $("#c-tap").textContent = isSent ? "凭语境想出横线处的单词 · 点击卡片 对答案" : "点击卡片或按空格 显示释义";
+  $("#c-word").style.display = isSent ? "none" : "";          // 句子卡提问面不显示单词
+  const phr = $("#c-phonline"); if (phr) phr.style.display = isSent ? "none" : "";  // 发音会泄露答案
   $("#rating").style.display = "none";
   const saBtn = $("#show-answer"); if (saBtn) saBtn.style.display = preview ? "none" : "block";
   $("#c-study").style.display = preview ? "" : "none";
   $("#card").classList.toggle("revealed", preview);
   const leftN = session.queue.length + session.retest.length + 1;  // 含当前这张与重考池
-  $("#hint").textContent = (preview ? "预习 · " : "复习 · ") + "还剩 " + leftN + " 张" +
+  $("#hint").textContent = (isSent ? "句子卡 · " : preview ? "预习 · " : "复习 · ") + "还剩 " + leftN + " 张" +
     (session.retest.length > 0 ? "（含 " + session.retest.length + " 张稍后重考）" : "");
   const pv = $("#c-prev");
   if (pv) {
@@ -2060,6 +2098,21 @@ function reveal() {
   if (wimg && wimg.naturalWidth > 0) wimg.style.display = "block";   // 翻面才出图（已加载则立现）
   const saBtn = $("#show-answer"); if (saBtn) saBtn.style.display = "none";
   $("#rating").style.display = "grid";
+  if (session.sentCur) {                        // 句子卡：填回单词并高亮，恢复词/音标显示
+    const sentEl = $("#c-sent");
+    if (sentEl && cur) {
+      const exs = cur.example || "";
+      const form = wordFormInSent(exs, cur.word);
+      if (form) {
+        const re = new RegExp("\\b" + form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
+        sentEl.innerHTML = esc(exs).replace(re, '<span class="sent-word">$&</span>') +
+          (cur.exampleZh ? '<div class="sent-zh">' + esc(normZh(cur.exampleZh)) + '</div>' : "");
+      }
+    }
+    $("#c-word").style.display = "";
+    const phr = $("#c-phonline"); if (phr) phr.style.display = "";
+    $("#c-phon").textContent = cur.phonetic || lookupPhonetic(cur.word);
+  }
 }
 function answer(r) {
   if (!cur || session.preview) return;
@@ -2117,6 +2170,8 @@ function startReview() {
   const b = buildQueue();
   if (b.queue.length === 0) { finishReview(); return; }
   session.queue = b.queue; session.retry = []; session.round = 0;
+  session.sentIds = new Set();                 // 句子卡分配：约 1/3 的卡以完形填空形式提问
+  b.queue.forEach(function (w) { if (Math.random() < 0.33) session.sentIds.add(String(w.id)); });
   prefetchQueueAudio();                                // 趁连网把整队发音预取进持久缓存
   lastDoneWord = "";
   session.spentMs = 0;
