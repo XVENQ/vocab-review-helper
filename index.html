@@ -2016,18 +2016,19 @@ function nextCard() {
   const meanTxt = (w.meaning || "").trim()
     ? esc(w.meaning).replace(/\n/g, "<br>")
     : '<span style="color:var(--amber)">这个词还没有释义。去「词库」补上再来，否则评分没有意义。</span>';
-  // 多义词：附加其他常用义项的例句（EXAMPLES2）
+  // 多义词：附加其他常用义项的例句（EXAMPLES2），块结构与主例句完全一致，中文翻译自动补句尾标点
+  const normZh = s => (s && /[^\p{P}\p{S}]$/u.test(s)) ? s + "。" : (s || "");
   let extraHtml = "";
   const ex2 = (typeof EXAMPLES2 !== "undefined") ? EXAMPLES2[String(w.word).toLowerCase()] : null;
   if (ex2) {
     for (const it of ex2) {
-      extraHtml += '<div style="margin-top:8px;font-size:14px;color:var(--ink2);padding-left:8px;border-left:2px solid var(--line2)">又义 ' + esc(it[0]) + '：' + esc(it[1]) +
-        (it[2] ? '<div style="font-size:13px;color:var(--ink3);margin-top:3px">' + esc(it[2]) + '</div>' : "") + '</div>';
+      extraHtml += '<div style="margin-top:10px;font-size:14px;color:var(--ink2);padding-left:8px;border-left:2px solid var(--line2)">又义 ' + esc(it[0]) + '：' + esc(it[1]) +
+        (it[2] ? '<div style="font-size:13px;color:var(--ink3);margin-top:3px">' + esc(normZh(it[2])) + '</div>' : "") + '</div>';
     }
   }
   $("#c-mean").innerHTML = meanTxt +
     (ex ? '<div style="margin-top:10px;font-size:14px;color:var(--ink2);padding-left:8px;border-left:2px solid var(--line2)">例：' + esc(ex) +
-          (exZh ? '<div style="font-size:13px;color:var(--ink3);margin-top:3px">' + esc(exZh) + '</div>' : "") + '</div>' : "") +
+          (exZh ? '<div style="font-size:13px;color:var(--ink3);margin-top:3px">' + esc(normZh(exZh)) + '</div>' : "") + '</div>' : "") +
     extraHtml +
     (w.note ? '<div style="margin-top:6px;font-size:13px;color:var(--amber)">备注：' + esc(w.note) + '</div>' : "");
   $("#c-mean").style.display = preview ? "" : "none";
