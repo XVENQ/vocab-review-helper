@@ -43,7 +43,7 @@ PROMO = re.compile(r"更多信息请关注公众号[^\n]*")
 def load_builtin():
     raw = io.open(HTML_MAIN, "rb").read().decode("utf-8")
     line = next(l for l in raw.split("\n") if l.startswith("const BUILTIN = "))
-    return json.loads(line[len("const BUILTIN = "):-2])
+    return json.loads(line[len("const BUILTIN = "):].rstrip("").rstrip(";"))
 
 
 def read_pdf_text(path):

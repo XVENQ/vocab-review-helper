@@ -33,7 +33,7 @@ DATA_JSON = "C:/Users/xuenc/Desktop/英语学习方法/studyEnglish/背词助手
 def load_builtin():
     raw = io.open(HTML_MAIN, "rb").read().decode("utf-8")
     line = next(l for l in raw.split("\n") if l.startswith("const BUILTIN = "))
-    return json.loads(line[len("const BUILTIN = "):-2])
+    return json.loads(line[len("const BUILTIN = "):].rstrip("").rstrip(";"))
 
 
 def main():

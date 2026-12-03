@@ -48,7 +48,7 @@ def load_builtin(p):
     txt = raw.decode("utf-8")
     lines = txt.split("\n")
     i = next(k for k, l in enumerate(lines) if l.startswith("const BUILTIN = "))
-    D = json.loads(lines[i][len("const BUILTIN = "):-2])
+    D = json.loads(lines[i][len("const BUILTIN = "):].rstrip("\r").rstrip(";"))
     return raw, lines, i, D
 
 
