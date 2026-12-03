@@ -1959,8 +1959,8 @@ function studyDone() {
   save(); renderStats(); nextCard();
   checkBreak();
 }
-function wordFormInSent(sent, word) {          // 在句子里找单词（含常见屈折变化），返回原形匹配串（句子卡用）
-  const w = String(word).toLowerCase();
+const normZh = s => (s && /[^\p{P}\p{S}]$/u.test(s)) ? s + "。" : (s || "");   // 中文翻译补句尾标点（顶层：nextCard 与 reveal 共用）
+function wordFormInSent(sent, word) {          // 在句子里找单词（含常见屈折变化），返回原形匹配串（句子卡用）  const w = String(word).toLowerCase();
   if (!w || !sent) return null;
   const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const cands = [w, w + "s", w + "es", w + "ed", w + "d", w + "ing",
@@ -2052,7 +2052,6 @@ function nextCard() {
     ? esc(w.meaning).replace(/\n/g, "<br>")
     : '<span style="color:var(--amber)">这个词还没有释义。去「词库」补上再来，否则评分没有意义。</span>';
   // 多义词：附加其他常用义项的例句（EXAMPLES2），块结构与主例句完全一致，中文翻译自动补句尾标点
-  const normZh = s => (s && /[^\p{P}\p{S}]$/u.test(s)) ? s + "。" : (s || "");
   let extraHtml = "";
   const ex2 = (typeof EXAMPLES2 !== "undefined") ? EXAMPLES2[String(w.word).toLowerCase()] : null;
   if (ex2) {
