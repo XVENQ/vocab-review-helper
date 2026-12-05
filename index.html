@@ -535,7 +535,7 @@
       <p class="muted">改完点「保存设置」，或直接按回车/切走输入框自动保存。保存后会立即按新上限重算今日清单。</p>
       <div class="row">
         <label>发音偏好</label>
-        <span class="seg" id="acc-seg"><button data-acc="uk" class="on">英式</button><button data-acc="us">美式</button></span>
+        <span class="seg" id="acc-seg" style="display:none"><button data-acc="us" class="on">美式</button></span>
         <span class="muted" style="font-size:12px">只影响音频；卡片上的音标固定为英式 DJ</span>
       </div>
       <div class="row">
@@ -560,6 +560,13 @@
           <option value="all">所有词每天第一次都先看一遍</option>
           <option value="off">关闭，直接考</option>
         </select>
+      </div>
+      <div class="row">
+        <label>句子卡</label>
+        <label class="muted" style="display:flex;align-items:center;gap:6px;font-size:13px">
+          <input id="set-sentcard" type="checkbox">
+          <span>开启后约 1/3 的复习卡变为「例句挖空猜单词」（默认关——基础词熟了再开）</span>
+        </label>
       </div>
       <div class="row">
         <label>试听</label>
@@ -838,6 +845,7 @@ function applyData(data, okMsg, forceDisk) {
   if (fixed) toast("已自动补全 " + fixed + " 个词的释义");
   if ($("#set-max")) $("#set-max").value = state.settings.maxReview;
   if ($("#set-preview")) $("#set-preview").value = state.settings.preview || "hard";
+  if ($("#set-sentcard")) $("#set-sentcard").checked = !!(state.settings && state.settings.sentCard);
   renderAccent();
   renderSnaps();
   save();
@@ -1047,8 +1055,8 @@ function buildQueue() {
 const TTS_URL = "https://dict.youdao.com/dictvoice?audio=";
 let auEl = null, auTimer = 0, auSeq = 0, auBusy = false;
 
-function curAccent() { return (state.settings && state.settings.accent === "us") ? "us" : "uk"; }
-function accentName(a) { return a === "us" ? "美式" : "英式"; }
+function curAccent() { return "us"; }   // 精简：低阶段固定美音
+function accentName(a) { return "美式"; }
 function renderAccent() {
   const seg = $("#acc-seg");
   if (!seg) return;
@@ -1411,7 +1419,7 @@ function hintBody(w) {
   const out = [];
   // 例句已画在释义区（nextCard 里），这里不再重复，否则会双份
   if (HINT_EN[k]) out.push('<div class="hint-line"><b>英释</b>' + esc(HINT_EN[k]) + "</div>");
-  const mo = morphHint(k);
+  const mo = null;   // 精简：词根构词拆解是高阶策略，基础阶段隐藏（数据保留）
   if (mo) out.push('<div class="hint-line"><b>构词</b>' + esc(mo) + "</div>");
   if (HINT_FAM[k]) out.push('<div class="hint-line"><b>易混</b>' + HINT_FAM[k].map(function (x) { return x[0] + "（" + esc(x[1]) + "）"; }).join(" · ") + "</div>");
   if (HINT_MN[k]) out.push('<div class="hint-line"><b>助记</b>' + esc(HINT_MN[k]) + "</div>");
@@ -2059,9 +2067,9 @@ function nextCard() {
   const meanTxt = (w.meaning || "").trim()
     ? esc(w.meaning).replace(/\n/g, "<br>")
     : '<span style="color:var(--amber)">这个词还没有释义。去「词库」补上再来，否则评分没有意义。</span>';
-  // 多义词：附加其他常用义项的例句（EXAMPLES2），块结构与主例句完全一致，中文翻译自动补句尾标点
+  // 多义词：又义例句（EXAMPLES2）——复习满 2 轮（step>=2）才显示，第一义项没牢不上多义项
   let extraHtml = "";
-  const ex2 = (typeof EXAMPLES2 !== "undefined") ? EXAMPLES2[String(w.word).toLowerCase()] : null;
+  const ex2 = (!preview && (Number(w.step) || 0) >= 2 && typeof EXAMPLES2 !== "undefined") ? EXAMPLES2[String(w.word).toLowerCase()] : null;
   if (ex2) {
     for (const it of ex2) {
       extraHtml += '<div style="margin-top:10px;font-size:14px;color:var(--ink2);padding-left:8px;border-left:2px solid var(--line2)">又义 ' + esc(it[0]) + '：' + esc(it[1]) +
@@ -2090,7 +2098,7 @@ function nextCard() {
     pv.style.display = "";
     pv.textContent = lastDoneWord ? "刚过 · " + lastDoneWord : "";
   }
-  $("#c-time").textContent = w.timeMs ? "本词 " + fmtShort(w.timeMs) : "";
+  $("#c-time").textContent = "";   // 精简：不再显示单词用时（计时机制保留喂 SRS）
   timerStart();
   startHint(w);
   $("#card").focus();
@@ -2168,7 +2176,7 @@ function finishReview() {
     el.querySelector(".tip") ? (el.querySelector(".tip").textContent = tip) : null;
   }
   const st = $("#sess-time");
-  if (st) st.textContent = session.spentMs > 0 ? "本次用时 " + fmtDur(session.spentMs) : "";
+  if (st) st.textContent = "";   // 精简：不再显示本次用时
   renderStats();
 }
 
@@ -2177,8 +2185,10 @@ function startReview() {
   const b = buildQueue();
   if (b.queue.length === 0) { finishReview(); return; }
   session.queue = b.queue; session.retry = []; session.round = 0;
-  session.sentIds = new Set();                 // 句子卡分配：约 1/3 的卡以完形填空形式提问
-  b.queue.forEach(function (w) { if (Math.random() < 0.33) session.sentIds.add(String(w.id)); });
+  session.sentIds = new Set();                 // 句子卡：设置开关控制（精简后默认关）
+  if (state.settings && state.settings.sentCard) {
+    b.queue.forEach(function (w) { if (Math.random() < 0.33) session.sentIds.add(String(w.id)); });
+  }
   prefetchQueueAudio();                                // 趁连网把整队发音预取进持久缓存
   lastDoneWord = "";
   session.spentMs = 0;
@@ -2657,6 +2667,12 @@ $("#set-preview").onchange = () => {
   state.settings.preview = $("#set-preview").value;
   save();
   toast("预习模式：" + ({ hard: "仅顽固词", all: "所有词", off: "关闭" })[state.settings.preview]);
+};
+$("#set-sentcard").onchange = () => {
+  state.settings = state.settings || {};
+  state.settings.sentCard = $("#set-sentcard").checked;
+  save();
+  toast(state.settings.sentCard ? "句子卡已开启：下次复习约 1/3 为例句挖空" : "句子卡已关闭：全部为单词卡");
 };
 $("#set-save").onclick = applySettings;
 $("#set-max").onchange = applySettings;
