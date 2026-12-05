@@ -425,7 +425,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261205_2005</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -2869,7 +2869,7 @@ applyTheme();
     }).catch(() => {});                                 // 局域网 http 无 sw.js：静默跳过
     navigator.serviceWorker.addEventListener("message", e => {   // 壳 SWR 后台校新发现内容变了
       if (e.data && e.data.type === "app-update") {
-        try { toast("应用已更新到新版，刷新一下生效"); } catch (err) {}
+        try { toast("已下载新版本 " + (e.data.v || "").replace("beici-v", "v") + "，刷新页面生效"); } catch (err) {}
       }
     });
   }

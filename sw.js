@@ -1,5 +1,5 @@
 /* 背词助手 Service Worker —— deploy_pages.py 自动生成，勿手改 */
-const CACHE = "beici-v20261205_1437";
+const CACHE = "beici-v20261205_2005";
 const SHELL = ["./", "index.html", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -41,7 +41,7 @@ self.addEventListener("fetch", e => {
         if (fresh !== oldText) {
           await c.put(base + "index.html", new Response(fresh, { headers: { "Content-Type": "text/html; charset=utf-8" } }));
           const cs = await self.clients.matchAll();
-          cs.forEach(cl => cl.postMessage({ type: "app-update" }));
+          cs.forEach(cl => cl.postMessage({ type: "app-update", v: CACHE }));
         }
       } catch (err) {}
     })();

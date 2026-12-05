@@ -116,8 +116,17 @@ def sync_word_images():
 
 
 def sync_html():
-    shutil.copyfile(APP, os.path.join(REPO, "index.html"))
-    print("index.html ← %d B" % os.path.getsize(APP))
+    dst = os.path.join(REPO, "index.html")
+    shutil.copyfile(APP, dst)
+    # 注入构建版本号（与 sw.js 的 CACHE stamp 同源）：手机词库页可见，用于确认更新到位
+    try:
+        ts = globals().get("TS") or time.strftime("%Y%m%d_%H%M")
+        s = io.open(dst, encoding="utf-8").read()
+        n = s.count("__BUILD__")
+        io.open(dst, "w", encoding="utf-8").write(s.replace("__BUILD__", ts))
+        print("index.html ← %d B（版本号注入 %s，替换 %d 处）" % (os.path.getsize(dst), ts, n))
+    except Exception as e:
+        print("版本号注入失败（不影响部署）:", str(e)[:60])
 
 
 def build_tts():
@@ -152,7 +161,9 @@ def build_tts():
 
 
 def write_pwa_files():
-    ts = time.strftime("%Y%m%d_%H%M")
+    global TS
+    TS = time.strftime("%Y%m%d_%H%M")
+    ts = TS
     os.makedirs(os.path.join(REPO, "icons"), exist_ok=True)
     for size in (192, 512):
         src = os.path.join(REPO, "icons", "icon-%d.png" % size)
@@ -210,7 +221,7 @@ self.addEventListener("fetch", e => {
         if (fresh !== oldText) {
           await c.put(base + "index.html", new Response(fresh, { headers: { "Content-Type": "text/html; charset=utf-8" } }));
           const cs = await self.clients.matchAll();
-          cs.forEach(cl => cl.postMessage({ type: "app-update" }));
+          cs.forEach(cl => cl.postMessage({ type: "app-update", v: CACHE }));
         }
       } catch (err) {}
     })();
