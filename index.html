@@ -123,6 +123,28 @@
   @media (prefers-color-scheme: dark){
     .vstat,.vrow{background:rgba(255,255,255,.04)}
   }
+
+  /* ===== 结算战报 ===== */
+  .rr{border:1px solid var(--line2);border-radius:16px;padding:16px;margin:14px auto;max-width:420px;background:var(--paper);text-align:left}
+  .rr-hero{text-align:center;padding:6px 0 10px}
+  .rr-hero .rr-n{font-size:34px;font-weight:800;line-height:1.2}
+  .rr-hero .rr-u{font-size:13px;color:var(--ink3)}
+  .rr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+  .rr-cell{border:1px solid var(--line2);border-radius:10px;padding:8px 6px;text-align:center}
+  .rr-cell b{display:block;font-size:18px}
+  .rr-cell span{font-size:11px;color:var(--ink3)}
+  .rr-streak{text-align:center;font-size:13px;color:var(--ink2);padding:6px;border-radius:10px;background:rgba(124,92,214,.08);margin-bottom:10px}
+  .rr-streak b{color:#7c5cd6}
+  .rr-words{font-size:13px;color:var(--ink2);padding:6px 0}
+  .rr-mile{border-left:3px solid #7c5cd6;padding:4px 10px;margin:6px 0;font-size:13px;color:var(--ink2);background:rgba(124,92,214,.06);border-radius:0 8px 8px 0}
+  .rr-prog{margin-top:10px}
+  .rr-prog .rr-bar{height:7px;border-radius:4px;background:rgba(127,127,127,.15);overflow:hidden}
+  .rr-prog .rr-bar i{display:block;height:100%;background:#2e9e5b;border-radius:4px}
+  .rr-prog .rr-cap{font-size:12px;color:var(--ink3);margin-top:4px;text-align:center}
+  .rr-quote{text-align:center;font-size:14px;color:var(--ink2);padding:10px 6px 2px;font-style:italic}
+  @media (prefers-color-scheme: dark){
+    .rr{background:rgba(255,255,255,.04)}
+  }
   .flashcard .phon{font-size:16px;color:var(--ink2);margin-top:8px}
   .flashcard .hardtag{font-size:12px;color:var(--red);margin-top:6px;font-weight:500}
   .flashcard .hardtag:empty{display:none}
@@ -443,6 +465,7 @@
       </div>
       <div class="empty" id="empty-review" style="display:none">
         <div class="big">今天该复习的都做完了</div>
+        <div id="round-report" style="display:none"></div>
         <div class="tip">明天到期时再来。想多过一遍，去「词库」里选批次点「复习这批」。</div>
         <div class="meta" id="sess-time"></div>
       </div>
@@ -490,7 +513,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261207_1941</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261207_2018</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1045,10 +1068,23 @@ function rate(word, r, spentMs) {
   } else {
     word.goodStreak = 0;
   }
+  const preProf = Number(word.prof) || 0;
   word.prof = profUpdate(word, r, spentMs);   // 熟练值更新：间隔用的是更新前的旧值（先量血压再吃药）
   // lastRated = 「今天动过这个词」的凭据，只给 ensureDayPlan 抵扣名额用；
   // 排期判断请一律用 nextDate（评重来时 nextDate 故意等于今天就重考）
   word.lastRated = t;
+  // 正反馈采集：全局累计 / 本轮评分分布 / streak / 升级到「已掌握」的词
+  state.totalReviews = (state.totalReviews || 0) + 1;
+  if (session.rr) session.rr[r] = (session.rr[r] || 0) + 1;
+  if (!state.streak) state.streak = { last: "", count: 0 };
+  if (state.streak.last !== t) {
+    state.streak.count = (state.streak.last === addDays(t, -1)) ? (state.streak.count || 0) + 1 : 1;
+    state.streak.last = t;
+  }
+  if (session.masteredNow && preProf < 75 && Number(word.prof) >= 75 &&
+      !session.masteredNow.some(x => x.word === word.word)) {
+    session.masteredNow.push({ word: word.word, meaning: (word.meaning || "").slice(0, 18) });
+  }
 }
 
 // ---------- 复习队列 ----------
@@ -2316,7 +2352,63 @@ function finishReview() {
   }
   const st = $("#sess-time");
   if (st) st.textContent = "";   // 精简：不再显示本次用时
+  renderRoundReport();           // 结算战报
   renderStats();
+}
+
+/* 结算战报：本轮真实数据的正反馈（一遍过率 / 里程碑 / streak / 进度叙事） */
+function renderRoundReport() {
+  const box = $("#round-report");
+  if (!box) return;
+  const rr = session.rr || [0, 0, 0, 0];
+  const total = rr[0] + rr[1] + rr[2] + rr[3];
+  if (!session.roundBase || total < 5) { box.style.display = "none"; return; }   // 太短的一轮不值得战报
+  const onePass = rr[2] + rr[3];
+  const passRate = Math.round(onePass / total * 100);
+  const mins = Math.max(1, Math.round(session.spentMs / 60000));
+  // streak
+  const stk = (state.streak && state.streak.count >= 2)
+    ? '<div class="rr-streak">🔥 连续背词 <b>' + state.streak.count + '</b> 天</div>' : "";
+  // 里程碑（只显示本轮真正跨越的）
+  const miles = [];
+  const curMastered = state.words.filter(w => w.word && w.word.toLowerCase() !== "bstar" && vocabState(w) === "mastered").length;
+  const rb = session.roundBase;
+  if (Math.floor((state.totalReviews || 0) / 100) > Math.floor((rb.totalReviews || 0) / 100))
+    miles.push("累计复习次数突破 " + Math.floor((state.totalReviews || 0) / 100) * 100 + " 次");
+  if (Math.floor(curMastered / 10) > Math.floor((rb.mastered || 0) / 10))
+    miles.push("词表「已掌握」突破 " + Math.floor(curMastered / 10) * 10 + " 词");
+  if (session.masteredNow && session.masteredNow.length >= 1) {
+    const names = session.masteredNow.slice(0, 5).map(x => x.word).join("、");
+    miles.push("本轮 " + session.masteredNow.length + " 个词升级为已掌握：" + names);
+  }
+  const examAll = state.words.filter(w => w.batch === "真题高频").length;
+  const examLearned = state.words.filter(w => w.batch === "真题高频" && (Number(w.step) || 0) >= 1).length;
+  if (examAll && examLearned === examAll) miles.push("真题高频 " + examAll + " 词已全部过完第一轮");
+  // 反馈语四档
+  let quote;
+  if (rr[0] === 0 && rr[1] === 0) quote = "满分一轮。这种日子多来几次，考试就是复习。";
+  else if (passRate >= 80) quote = "节奏很好，难词也在被驯服。";
+  else if (passRate >= 50) quote = "每张卡片都是计数过的努力。";
+  else quote = "错词已经排进重考池——今天没有白背的词。";
+  // 进度叙事
+  const allN = state.words.filter(w => w.word && w.word.toLowerCase() !== "bstar").length;
+  const pct = allN ? Math.round(curMastered / allN * 100) : 0;
+  const cells =
+    '<div class="rr-cell"><b style="color:#2e9e5b">' + onePass + '</b><span>一遍过</span></div>' +
+    '<div class="rr-cell"><b style="color:#cf4436">' + (rr[0] + rr[1]) + '</b><span>需巩固</span></div>' +
+    '<div class="rr-cell"><b>' + mins + '</b><span>分钟</span></div>';
+  box.innerHTML =
+    '<div class="rr">' +
+    '<div class="rr-hero"><div class="rr-n">' + total + ' 词</div>' +
+    '<div class="rr-u">本轮 · 用时约 ' + mins + ' 分钟 · 一遍过率 ' + passRate + '%</div></div>' +
+    '<div class="rr-grid">' + cells + '</div>' +
+    stk +
+    (miles.length ? miles.map(x => '<div class="rr-mile">🏆 ' + x + '</div>').join("") : "") +
+    '<div class="rr-prog"><div class="rr-bar"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="rr-cap">词表总进度：已掌握 ' + curMastered + ' / ' + allN + '（' + pct + '%）</div></div>' +
+    '<div class="rr-quote">「' + quote + '」</div>' +
+    '</div>';
+  box.style.display = "";
 }
 
 function startReview() {
@@ -2324,6 +2416,11 @@ function startReview() {
   const b = buildQueue();
   if (b.queue.length === 0) { finishReview(); return; }
   session.queue = b.queue; session.retry = []; session.round = 0;
+  session.rr = [0, 0, 0, 0]; session.masteredNow = [];
+  session.roundBase = {
+    mastered: state.words.filter(w => w.word && w.word.toLowerCase() !== "bstar" && vocabState(w) === "mastered").length,
+    totalReviews: (state.totalReviews || 0)
+  };
   session.sentIds = new Set();                 // 句子卡：设置开关控制（精简后默认关）
   if (state.settings && state.settings.sentCard) {
     b.queue.forEach(function (w) { if (Math.random() < 0.33) session.sentIds.add(String(w.id)); });
