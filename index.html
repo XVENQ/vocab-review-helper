@@ -90,6 +90,39 @@
   .card-sent .sent-blank{color:var(--ink3);letter-spacing:2px;font-weight:600}
   .card-sent .sent-word{color:var(--amber);font-weight:700}
   .card-sent .sent-zh{font-size:13px;color:var(--ink3);margin-top:6px}
+
+  /* ===== 词表页 ===== */
+  .vocab-head{max-width:900px;margin:0 auto}
+  .vocab-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .vstat{border:1px solid var(--line2);border-radius:12px;padding:10px 8px;text-align:center;background:var(--paper)}
+  .vstat b{display:block;font-size:22px;line-height:1.2}
+  .vstat span{font-size:12px;color:var(--ink3)}
+  .vstat.mastered b{color:#2e9e5b}.vstat.solid b{color:#3b82c4}.vstat.learning b{color:#d98a1f}.vstat.weak b{color:#cf4436}
+  .vocab-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+  .vocab-filters select,.vocab-filters input{padding:6px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--paper);color:var(--ink);font-size:13px}
+  .vrow{border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--paper);cursor:pointer}
+  .vrow:active{background:rgba(127,127,127,.08)}
+  .vrow-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .vrow-top .vw{font-weight:700;font-size:16px}
+  .vrow-top .vph{font-size:12px;color:var(--ink3)}
+  .vbadge{font-size:11px;padding:2px 7px;border-radius:999px;font-weight:600;white-space:nowrap}
+  .vbadge.mastered{color:#2e9e5b;background:rgba(46,158,91,.12)}
+  .vbadge.solid{color:#3b82c4;background:rgba(59,130,196,.12)}
+  .vbadge.learning{color:#d98a1f;background:rgba(217,138,31,.12)}
+  .vbadge.weak{color:#cf4436;background:rgba(207,68,54,.12)}
+  .vbadge.hard{color:#fff;background:#cf4436}
+  .vbadge.exam{color:#7c5cd6;background:rgba(124,92,214,.12)}
+  .vbadge.t1{color:#7c5cd6;background:rgba(124,92,214,.18)}
+  .vbadge.next{color:var(--ink3);background:rgba(127,127,127,.1)}
+  .vbar{height:5px;border-radius:3px;background:rgba(127,127,127,.15);margin-top:8px;overflow:hidden}
+  .vbar i{display:block;height:100%;border-radius:3px}
+  .vrow .vm{font-size:13px;color:var(--ink2);margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .vdetail{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line2);font-size:13px;color:var(--ink2);line-height:1.7}
+  .vdetail b{color:var(--ink3);font-weight:600}
+  .vdetail .full-ex{margin-top:4px;padding-left:8px;border-left:2px solid var(--line2);color:var(--ink2)}
+  @media (prefers-color-scheme: dark){
+    .vstat,.vrow{background:rgba(255,255,255,.04)}
+  }
   .flashcard .phon{font-size:16px;color:var(--ink2);margin-top:8px}
   .flashcard .hardtag{font-size:12px;color:var(--red);margin-top:6px;font-weight:500}
   .flashcard .hardtag:empty{display:none}
@@ -371,6 +404,7 @@
 
   <nav>
     <button data-tab="review" class="on">今日复习</button>
+    <button data-tab="vocab">词表</button>
     <button data-tab="lib">词库</button>
     <button data-tab="import">导入</button>
     <button data-tab="story">故事</button>
@@ -415,6 +449,37 @@
     </div>
   </section>
 
+  <!-- 词表：逐词学习程度明细（按熟练值分层，可筛选排序） -->
+  <section class="panel" id="p-vocab">
+    <div class="vocab-head">
+      <div class="vocab-stats" id="vocab-stats"></div>
+      <div class="vocab-filters">
+        <select id="vf-state">
+          <option value="all">全部状态</option>
+          <option value="mastered">已掌握</option>
+          <option value="solid">巩固中</option>
+          <option value="learning">学习中</option>
+          <option value="weak">生词/薄弱</option>
+          <option value="hard">顽固词（错≥2次）</option>
+        </select>
+        <select id="vf-batch">
+          <option value="all">全部来源</option>
+          <option value="orig">原词表</option>
+          <option value="exam">真题高频</option>
+        </select>
+        <select id="vf-sort">
+          <option value="prof">按熟练度（弱在前）</option>
+          <option value="az">字母 A→Z</option>
+          <option value="date">按下次复习日</option>
+          <option value="freq">按真题词频</option>
+        </select>
+        <input id="vf-search" type="search" placeholder="搜索单词…" style="flex:1;min-width:120px">
+      </div>
+      <div class="muted" id="vocab-count" style="font-size:12px;padding:4px 2px"></div>
+      <div id="vocab-list"></div>
+    </div>
+  </section>
+
   <!-- 词库：学习统计放在这里，复习页保持专注；数据状态栏也收纳于此 -->
   <section class="panel" id="p-lib">
     <div class="databar" id="databar">
@@ -425,7 +490,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261207_1309</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261207_1941</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1482,6 +1547,80 @@ function profUpdate(w, r, spentMs) {
   if (r >= 2) d = Math.round(d * timeFactor(w, spentMs));   // 时间只调制正向 delta
   return Math.max(0, Math.min(100, cur + d));
 }
+
+/* ==== 词表页：逐词学习程度明细 ==== */
+const VSTAT = { mastered: ["已掌握", "#2e9e5b"], solid: ["巩固中", "#3b82c4"], learning: ["学习中", "#d98a1f"], weak: ["生词/薄弱", "#cf4436"] };
+function vocabState(w) {
+  const p = Number(w.prof === undefined ? profInit(w) : w.prof) || 0;
+  if (p >= 75) return "mastered";
+  if (p >= 55) return "solid";
+  if (p >= 30) return "learning";
+  return "weak";
+}
+const VF = { state: "all", batch: "all", sort: "prof", q: "", limit: 150 };
+function renderVocab() {
+  const words = state.words.filter(w => w.word && w.word.toLowerCase() !== "bstar");
+  // 统计
+  const cnt = { mastered: 0, solid: 0, learning: 0, weak: 0 };
+  words.forEach(w => cnt[vocabState(w)]++);
+  const st = $("#vocab-stats");
+  st.innerHTML = Object.keys(VSTAT).map(k =>
+    '<div class="vstat ' + k + '"><b>' + cnt[k] + '</b><span>' + VSTAT[k][0] + '</span></div>').join("");
+  // 筛选
+  const t1 = new Set(EXAM_TIERS.T1), t2 = new Set(EXAM_TIERS.T2);
+  let list = words.filter(w => {
+    const s = vocabState(w);
+    if (VF.state === "hard" && !(Number(w.lapse) >= 2)) return false;
+    if (VF.state !== "all" && VF.state !== "hard" && s !== VF.state) return false;
+    if (VF.batch === "exam" && w.batch !== "真题高频") return false;
+    if (VF.batch === "orig" && w.batch === "真题高频") return false;
+    if (VF.q && w.word.toLowerCase().indexOf(VF.q.toLowerCase()) < 0) return false;
+    return true;
+  });
+  const sorters = {
+    prof: (a, b) => (Number(a.prof === undefined ? profInit(a) : a.prof) || 0) - (Number(b.prof === undefined ? profInit(b) : b.prof) || 0),
+    az: (a, b) => a.word.toLowerCase() < b.word.toLowerCase() ? -1 : 1,
+    date: (a, b) => String(a.nextDate || "9999") > String(b.nextDate || "9999") ? 1 : -1,
+    freq: (a, b) => {
+      const rank = w => t1.has(w.word.toLowerCase()) ? 0 : t2.has(w.word.toLowerCase()) ? 1 : w.batch === "真题高频" ? 2 : 3;
+      const fa = Number((a.batch === "真题高频") ? 1 : 0), fb = Number((b.batch === "真题高频") ? 1 : 0);
+      return (rank(a) - rank(b)) || (fb - fa) || a.word.localeCompare(b.word);
+    }
+  };
+  list.sort(sorters[VF.sort] || sorters.prof);
+  $("#vocab-count").textContent = "共 " + list.length + " 词" + (list.length > VF.limit ? "（显示前 " + VF.limit + "）" : "");
+  // 列表渲染
+  const tierBadge = w => t1.has(w.word.toLowerCase()) ? '<span class="vbadge t1">真题重点</span>'
+    : t2.has(w.word.toLowerCase()) ? '<span class="vbadge exam">真题次重点</span>'
+    : w.batch === "真题高频" ? '<span class="vbadge exam">真题高频</span>' : "";
+  const shown = list.slice(0, VF.limit);
+  $("#vocab-list").innerHTML = shown.map(function (w, i) {
+    const s = vocabState(w), meta = VSTAT[s];
+    const p = Math.round(Number(w.prof === undefined ? profInit(w) : w.prof) || 0);
+    const hard = Number(w.lapse) >= 2 ? '<span class="vbadge hard">顽固</span>' : "";
+    return '<div class="vrow" data-i="' + i + '">' +
+      '<div class="vrow-top"><span class="vw">' + esc(w.word) + '</span>' +
+      '<span class="vph">' + (w.phonetic ? "/" + esc(w.phonetic) + "/" : "") + '</span>' +
+      '<span class="vbadge ' + s + '">' + meta[0] + ' ' + p + '</span>' + hard + tierBadge(w) + '</div>' +
+      '<div class="vm">' + esc((w.meaning || "").slice(0, 60)) + '</div>' +
+      '<div class="vbar"><i style="width:' + p + '%;background:' + meta[1] + '"></i></div>' +
+      '<div class="vdetail" style="display:none">' +
+      '<div><b>完整释义</b>' + esc(w.meaning || "（待补）") + '</div>' +
+      (w.example ? '<div class="full-ex">' + esc(w.example) + (w.exampleZh ? '<br>' + esc(w.exampleZh) : "") + '</div>' : '<div style="color:var(--ink3)">暂无例句</div>') +
+      '<div style="margin-top:4px"><b>下次复习</b>' + esc(w.nextDate || "—") + '　<b>累计答错</b>' + (w.lapse || 0) + ' 次　<b>累计用时</b>' + fmtShort(w.timeMs || 0) + '　<b>来源</b>' + esc(w.batch || "—") + '　<b>加入日</b>' + esc(w.added || "—") + '</div>' +
+      '</div></div>';
+  }).join("") +
+    (list.length > VF.limit ? '<div style="text-align:center;padding:10px"><span class="btn" id="v-more">加载更多（剩 ' + (list.length - VF.limit) + '）</span></div>' : "");
+  // 展开详情 + 加载更多
+  $("#vocab-list").querySelectorAll(".vrow").forEach(r => r.onclick = () => {
+    const d = r.querySelector(".vdetail");
+    d.style.display = d.style.display === "none" ? "" : "none";
+  });
+  const more = $("#v-more");
+  if (more) more.onclick = () => { VF.limit += 150; renderVocab(); };
+}
+
+/* ==== 排期算法 ==== */
 /* 配额切片排序：最逾期优先，同期限内低熟练优先（高熟练让到明天，逾期排序会带它们回来） */
 function quotaSort(due) {
   return (due || []).slice().sort((a, b) => {
@@ -2560,6 +2699,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("on"));
   $("#p-" + b.dataset.tab).classList.add("on");
   if (b.dataset.tab === "lib") renderLib();
+  if (b.dataset.tab === "vocab") renderVocab();
 });
 
 $("#card").onclick = reveal;
@@ -2674,6 +2814,11 @@ $("#set-sentcard").onchange = () => {
   save();
   toast(state.settings.sentCard ? "句子卡已开启：下次复习约 1/3 为例句挖空" : "句子卡已关闭：全部为单词卡");
 };
+/* 词表页筛选控件 */
+$("#vf-state").onchange = () => { VF.state = $("#vf-state").value; VF.limit = 150; renderVocab(); };
+$("#vf-batch").onchange = () => { VF.batch = $("#vf-batch").value; VF.limit = 150; renderVocab(); };
+$("#vf-sort").onchange = () => { VF.sort = $("#vf-sort").value; VF.limit = 150; renderVocab(); };
+$("#vf-search").oninput = () => { VF.q = $("#vf-search").value.trim(); VF.limit = 150; renderVocab(); };
 $("#set-save").onclick = applySettings;
 $("#set-max").onchange = applySettings;
 $("#set-max").addEventListener("keydown", e => { if (e.key === "Enter") applySettings(); });
