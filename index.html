@@ -516,7 +516,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261209_2037</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261209_2133</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1526,7 +1526,8 @@ function hintBody(w) {
   const mo = null;   // 精简：词根构词拆解是高阶策略，基础阶段隐藏（数据保留）
   if (mo) out.push('<div class="hint-line"><b>构词</b>' + esc(mo) + "</div>");
   if (HINT_FAM[k]) out.push('<div class="hint-line"><b>易混</b>' + HINT_FAM[k].map(function (x) { return x[0] + "（" + esc(x[1]) + "）"; }).join(" · ") + "</div>");
-  if (HINT_MN[k]) out.push('<div class="hint-line"><b>助记</b>' + esc(HINT_MN[k]) + "</div>");
+  const mnLine = w.mn || HINT_MN[k];   // 助记：词条字段优先（AI 批量生成），手写库兜底
+  if (mnLine) out.push('<div class="hint-line"><b>助记</b>' + esc(mnLine) + "</div>");
   return out.join("");
 }
 function startHint(w) {
