@@ -228,8 +228,11 @@
   /* 发音 */
   .phonline{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:6px}
   .phonline .phon{margin-top:0}
-  .spk{font-size:14px;line-height:1;color:var(--ink3);cursor:pointer;padding:4px 6px;border-radius:7px;
-    user-select:none;transition:background .12s,color .12s}
+  .spk{font-size:22px;line-height:1;color:var(--ink);cursor:pointer;padding:10px 14px;border-radius:12px;
+    user-select:none;transition:background .12s,color .12s;border:1px solid var(--line2);background:var(--paper);
+    min-width:46px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+    touch-action:manipulation}
+  .spk:active{background:rgba(127,127,127,.18)}
   .spk:hover{background:var(--line2);color:var(--ink)}
   .spk:active{transform:scale(.94)}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
@@ -513,7 +516,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261209_1715</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261209_2037</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
