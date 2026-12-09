@@ -513,7 +513,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261207_2018</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261209_1715</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1892,7 +1892,16 @@ async function cloudPull() {
         todayTime: pickTodayTime(local.todayTime, data.todayTime),
         dayPlan: local.dayPlan || data.dayPlan || null,
         updatedAt: Math.max(su, lu) };
-      applyData(merged, "云同步：已合并 · 共 " + merged.words.length + " 词", true);
+      // 正在背：不重建 state（会打断本轮），就地把云端更新吸收进来
+      if (cur || (session.queue && session.queue.length) || (session.retest && session.retest.length)) {
+        absorbServerWords(merged);
+        setFileStatus("云同步：已在后台合并（本轮不受影响）", true);
+      } else {
+        applyData(merged, "云同步：已合并 · 共 " + merged.words.length + " 词", true);
+      }
+    } else if (cur || (session.queue && session.queue.length) || (session.retest && session.retest.length)) {
+      absorbServerWords(data);
+      setFileStatus("云同步：已在后台合并（本轮不受影响）", true);
     } else {
       applyData(data, "云同步：已载入 · 共 " + data.words.length + " 词", true);
     }
@@ -3130,6 +3139,13 @@ applyTheme();
       return;
     }
     if (location.protocol === "https:") {              // Pages/PWA 形态：云通道为主
+      // 本地秒开：先用上次缓存渲染（网络快慢不影响立即开背），云端拉到后再刷新合并
+      try {
+        const cached = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (cached && Array.isArray(cached.words) && cached.words.length) {
+          applyData(cached, "已载入本地缓存 · 云端校对中…", true);
+        }
+      } catch (e) {}
       let ok = await cloudPull();
       if (!ok) {                                       // 首启弱网重试一次
         await new Promise(r => setTimeout(r, 5000));

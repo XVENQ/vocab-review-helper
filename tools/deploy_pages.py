@@ -214,6 +214,9 @@ self.addEventListener("fetch", e => {
         const c = await caches.open(CACHE);
         const hit = await c.match(base + "index.html");
         if (!hit) return;                     // 首次无壳：respondWith 自己会拉并落缓存，不重复下载
+        const lc = await c.match(base + "__lastcheck__");
+        if (lc && Date.now() - Number(await lc.text()) < 3600e3) return;   // 1 小时内校过：跳过（省 600KB+ 流量，打开更快）
+        await c.put(base + "__lastcheck__", new Response(String(Date.now())));
         const r = await fetch(e.request, { cache: "no-store" });
         if (!r.ok) return;
         const fresh = await r.text();
