@@ -126,7 +126,10 @@ def sync_html():
         try:
             import glob
             wdir = os.path.join(os.path.dirname(APP), "assets", "words")
-            wl = sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(wdir, "*.webp")))
+            # 同时统计 webp 与 jpg：约 250 个词只有 jpg，漏掉会让进度条误报"已全部缓存"
+            wl = sorted({os.path.splitext(os.path.basename(f))[0].lower()
+                         for ext in ("*.webp", "*.jpg")
+                         for f in glob.glob(os.path.join(wdir, ext))})
             s = s.replace("/*__WORDS_IMG__*/[]", json.dumps(wl, ensure_ascii=False))
             print("有图词清单注入:", len(wl), "词")
         except Exception as e:
