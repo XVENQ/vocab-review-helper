@@ -516,7 +516,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261210_1942</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261210_2048</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -2163,6 +2163,27 @@ function studyDone() {
   save(); renderStats(); nextCard();
   checkBreak();
 }
+function prefetchQueueImages() {               // 开背即热：队列前几张词图立即拉进缓存（翻面立现）
+  const ws = (session.queue || []).slice(0, 12);
+  let i = 0;
+  const tick = () => {
+    if (i >= ws.length) return;
+    const w = ws[i++];
+    if (!w || !w.word) { setTimeout(tick, 60); return; }
+    const base = "assets/words/" + encodeURIComponent(w.word);
+    const im = new Image();
+    im.onload = () => setTimeout(tick, 120);   // 成功：快进下一张
+    im.onerror = () => {                       // webp 缺 → 试 jpg（不递归无底洞）
+      const im2 = new Image();
+      im2.onload = () => setTimeout(tick, 120);
+      im2.onerror = () => setTimeout(tick, 120);
+      im2.src = base + ".jpg";
+      setTimeout(tick, 120);
+    };
+    im.src = base + ".webp";
+  };
+  tick();
+}
 const normZh = s => (s && /[^\p{P}\p{S}]$/u.test(s)) ? s + "。" : (s || "");   // 中文翻译补句尾标点（顶层：nextCard 与 reveal 共用）
 function wordFormInSent(sent, word) {          // 在句子里找单词（含常见屈折变化），返回原形匹配串（句子卡用）  const w = String(word).toLowerCase();
   if (!w || !sent) return null;
@@ -2298,7 +2319,7 @@ function reveal() {
   $("#c-mean").style.display = "";
   $("#c-tap").style.display = "none";
   const wimg = $("#c-img");
-  if (wimg && wimg.naturalWidth > 0) wimg.style.display = "block";   // 翻面才出图（已加载则立现）
+  if (wimg) wimg.style.display = "block";   // 翻面立即显示图框：已加载则立现，未加载完由 onload 填充（占位防跳变）
   const saBtn = $("#show-answer"); if (saBtn) saBtn.style.display = "none";
   $("#rating").style.display = "grid";
   if (session.sentCur) {                        // 句子卡：填回单词并高亮，恢复词/音标显示
@@ -2333,6 +2354,11 @@ function answer(r) {
   if (r === 0) retestSave();
   lastDoneWord = cur.word;             // 记住刚过的这个，切到下一张时作提示
   session.doneToday++;
+  const nxt = (session.queue || [])[0];          // 评分瞬间预热下一张的词图（翻面立现）
+  if (nxt && nxt.word && navigator.onLine !== false) {
+    const im = new Image();
+    im.src = "assets/words/" + encodeURIComponent(nxt.word) + ".webp";
+  }
   save();
   renderStats();   // 每答一张就更新统计，别等做完才刷新
   nextCard();
@@ -2438,6 +2464,7 @@ function startReview() {
   if (state.settings && state.settings.sentCard) {
     b.queue.forEach(function (w) { if (Math.random() < 0.33) session.sentIds.add(String(w.id)); });
   }
+  prefetchQueueImages();                               // 开背即热：队列前 12 张词图提前拉（不等 20s 批量预取）
   prefetchQueueAudio();                                // 趁连网把整队发音预取进持久缓存
   lastDoneWord = "";
   session.spentMs = 0;
