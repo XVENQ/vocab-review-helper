@@ -122,6 +122,15 @@ def sync_html():
     try:
         ts = globals().get("TS") or time.strftime("%Y%m%d_%H%M")
         s = io.open(dst, encoding="utf-8").read()
+        # 注入有图词清单（词图离线进度条的分母 + 全量预取目标）
+        try:
+            import glob
+            wdir = os.path.join(os.path.dirname(APP), "assets", "words")
+            wl = sorted(os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(wdir, "*.webp")))
+            s = s.replace("/*__WORDS_IMG__*/[]", json.dumps(wl, ensure_ascii=False))
+            print("有图词清单注入:", len(wl), "词")
+        except Exception as e:
+            print("词图清单注入失败:", str(e)[:60])
         n = s.count("__BUILD__")
         io.open(dst, "w", encoding="utf-8").write(s.replace("__BUILD__", ts))
         print("index.html ← %d B（版本号注入 %s，替换 %d 处）" % (os.path.getsize(dst), ts, n))
@@ -180,13 +189,14 @@ def write_pwa_files():
         json.dumps(manifest, ensure_ascii=False, indent=1))
     sw = '''/* 背词助手 Service Worker —— deploy_pages.py 自动生成，勿手改 */
 const CACHE = "beici-v__BUILD__";
+const IMG_CACHE = "beici-imgs-v1";     // 词图独立持久缓存：不随版本更新清除（下次打开直接复用）
 const SHELL = ["./", "index.html", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== IMG_CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
@@ -196,8 +206,18 @@ self.addEventListener("fetch", e => {
   const base = new URL(self.registration.scope).pathname;
   const p = url.pathname.startsWith(base) ? url.pathname.slice(base.length - 1) : url.pathname;
   if (p.startsWith("/data/") || p.startsWith("/api/") || p.startsWith("/tts/")) return;   // 数据与音频永不缓存（音频走浏览器直连 + IndexedDB）
-  if (p.startsWith("/assets/")) {                        // 仅图片 cache-first（音频不进 SW：Edge PWA 下 SW 内 fetch 必挂，
-    e.respondWith(caches.open(CACHE).then(c => c.match(e.request).then(hit => {   // 音频直连走 /data/ 同款路径 + IndexedDB 持久缓存）
+  if (p.startsWith("/assets/words/")) {                  // 词图：独立持久缓存（cache-first，命中零请求）
+    e.respondWith(caches.open(IMG_CACHE).then(c => c.match(e.request).then(hit => {
+      if (hit) return hit;
+      return fetch(e.request, { cache: "reload" }).then(r => {
+        if (r.ok) { try { c.put(e.request, r.clone()).catch(() => {}); } catch (e2) {} }
+        return r;
+      });
+    }).catch(() => fetch(e.request, { cache: "reload" }))));
+    return;
+  }
+  if (p.startsWith("/assets/")) {                        // 其他静态资源 cache-first（随版本缓存）
+    e.respondWith(caches.open(CACHE).then(c => c.match(e.request).then(hit => {
       if (hit) return hit;
       return fetch(e.request, { cache: "reload" }).then(r => {
         if (r.ok) { try { c.put(e.request, r.clone()).catch(() => {}); } catch (e2) {} }
