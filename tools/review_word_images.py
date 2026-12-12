@@ -66,7 +66,7 @@ def main():
     n_pass = n_bad = n_err = 0
     for i, w in enumerate(todo):
         path = None
-        for ext in (".jpg", ".webp"):
+        for ext in (".webp", ".jpg"):   # webp 优先：新版 AI 图，旧 jpg 是必应抓图时代的产物
             p = os.path.join(IMGDIR, w + ext)
             if os.path.exists(p):
                 path = p

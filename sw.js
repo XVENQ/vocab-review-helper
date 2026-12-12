@@ -1,5 +1,5 @@
 /* 背词助手 Service Worker —— deploy_pages.py 自动生成，勿手改 */
-const CACHE = "beici-v20261212_2111";
+const CACHE = "beici-v20261212_2154";
 const IMG_CACHE = "beici-imgs-v1";     // 词图独立持久缓存：不随版本更新清除（下次打开直接复用）
 const SHELL = ["./", "index.html", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => {

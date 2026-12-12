@@ -1,228 +1,363 @@
 {
- "aboard": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片中的直观画面与单词的含义关联不够直接"
- },
- "abroad": {
+ "ability": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了世界各地的著名地标和交通工具，有助于联想到在国外旅行或生活的概念。"
+  "reason": "图片中的小女孩表现出一种积极向上的姿态，可以联想到'能力'和'能耐'的含义。"
+ },
+ "able": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片通过一个人物弯腰努力够到电话听筒的场景，形象地表达了‘能够’的含义，有助于学"
+ },
+ "aboard": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中有一艘船和一些人正在向船上挥手告别，这可以帮助中国学习者联想到‘在船(车、"
+ },
+ "abroad": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "absence": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "fit": 80,
+  "ok": true,
+  "reason": "椅子旁边的窗户透进阳光，形成阴影，可以联想到‘缺席’的概念"
  },
  "absent": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的单词'ABSENT'和其定义直接相关，有助于学习者联想到其常见含义。"
+  "reason": "图片中展示了一个空旷的房间，阳光透过窗户洒在地面上，形成阴影。这种场景可以与中国"
  },
  "absolute": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片展示了多种口味的绝对伏特加酒瓶，可以联想到‘绝对’的含义。"
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "absolutely": {
-  "fit": 50,
+  "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "reason": "无图"
+ },
+ "absorb": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "accent": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的汽车可能让学习者联想到' accent '这个词，因为汽车的某些部分可能"
+  "reason": "图片中的角色戴着不同颜色的帽子，可能暗示口音的不同。"
  },
  "accept": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片中的乐队名字与单词意思相关"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的人物似乎在微笑着接受某样东西，这可以与中国学习者已有的经验相联系，帮助他"
  },
  "accident": {
-  "fit": 90,
+  "fit": 80,
   "ok": true,
-  "reason": "图中展示了交通事故的场景，能够帮助学习者联想到'事故'的含义"
+  "reason": "图中展示了两辆自行车倒在地上，旁边有一个香蕉皮和一双鞋子，暗示可能是由于香蕉皮导"
+ },
+ "accompany": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "accomplish": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一个人站在山顶上插旗子，另一个人在旁边观看的场景，可以联想到完成目标或"
+  "reason": "图片展示了一个人站在山顶上插旗子，另一个人在旁边观看日出。这种场景可以让人联想到"
  },
  "accomplished": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一个人站在山顶欣赏日出的场景，可以联想到完成目标后的成就感。"
+  "reason": "图片中展示了一个登山者站在山顶欣赏日出的场景，可以联想到完成了一次艰苦的攀登任务"
  },
- "ache": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片展示了一个关于医疗领导力的会议场景，与单词'ache'的常见含义关联不大"
- },
- "achieve": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片展示了一艘船在蓝色的海面上航行的场景，与单词 'achieve' 的含义没有"
- },
- "achievement": {
+ "accomplishment": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的人物站在山顶上，张开双臂，表现出一种胜利或成就的感觉，这与中国学习者通常"
+  "reason": "图片展示了一个登山者站在山顶欣赏风景的场景，可以联想到通过努力和坚持达到目标后的"
  },
- "act": {
+ "ache": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图中人物表情和动作可以联想到身体某部分感到疼痛"
+ },
+ "achieve": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的心形图案和放射状的线条可能暗示着目标的实现或成功的完成，这与单词'ach"
+ },
+ "achievement": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片与单词含义关联不明显"
+ },
+ "across": {
   "fit": 0,
   "ok": false,
-  "reason": "图片内容与单词含义无关"
+  "reason": "无图"
+ },
+ "act": {
+  "fit": 80,
+  "ok": true,
+  "reason": "舞台场景与'表演'相关"
  },
  "action": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中显示的是一个场记板，通常用于电影拍摄现场。这可以帮助学习者联想到与电影、表"
+  "reason": "图片中展示了一个穿着红色服装的角色在城市屋顶上跳跃的场景，这可以与中国学习者熟悉"
  },
  "active": {
   "fit": 80,
   "ok": true,
-  "reason": "图片通过对比积极和消极的行为来展示单词的含义"
+  "reason": "图片展示了一个人在户外跳绳的场景，体现了积极和活跃的活动状态，有助于联想到'积极"
  },
  "activity": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片中是代码截图，无法帮助学习单词"
+  "fit": 60,
+  "ok": true,
+  "reason": "图片中的彩色圆圈可以联想到活动的多样性，但需要更多的上下文来明确与'activi"
  },
  "actor": {
   "fit": 80,
   "ok": true,
-  "reason": "图中人物穿着红色上衣和黑色裤子，站在聚光灯下，周围有花朵装饰，符合演员在舞台上表"
+  "reason": "图中人物穿着表演服装站在聚光灯下，符合‘演员’的含义"
  },
  "actress": {
-  "fit": 80,
+  "fit": 90,
   "ok": true,
-  "reason": "图片中的人物穿着戏服和头饰，符合女演员的形象"
+  "reason": "图片中的人物手持奥斯卡奖杯，穿着金色服装，符合女演员获得奖项的场景"
  },
  "actual": {
   "fit": 60,
   "ok": false,
-  "reason": "图片中的云朵和颜色可能让人联想到'实际'的概念，但与单词的直接关联不够明显。"
+  "reason": "图片展示的是一个台灯，与单词 'actual' 的常见含义关联不大"
  },
  "actually": {
-  "fit": 60,
+  "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "reason": "无图"
  },
  "adapt": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片主要展示了一个电子电路板和AI的概念，与单词'adapt'的含义没有直接关联"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的蜥蜴在树枝上，可以联想到适应环境的概念"
  },
  "add": {
   "fit": 80,
   "ok": true,
-  "reason": "苹果可以联想到‘add’（增加）"
+  "reason": "苹果被切成了两半，可以联想到‘add’（增加）的概念"
+ },
+ "added": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "addition": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中有苹果篮子和其他水果，可以联想到‘添加’的概念"
+ },
+ "additional": {
+  "fit": 50,
+  "ok": false,
+  "reason": "图片与单词含义关联不明显"
  },
  "adequate": {
-  "fit": 60,
-  "ok": true,
-  "reason": "图片展示了一艘船在平静的海面上航行的场景，可以联想到‘足够的’这一含义，因为船在"
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "adjust": {
-  "fit": 60,
+  "fit": 80,
   "ok": true,
-  "reason": "图片展示了'Adjust'在营销行业中的应用，有助于理解其调整和适应的含义"
+  "reason": "图片中有一个时钟和一只手正在调整时钟的时间，这可以与中国学习者的经验相匹配，因为"
  },
  "adopt": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的房屋形状和'Adoption'这个词结合在一起，可以帮助学习者联想到家庭"
+  "reason": "图片中有一个小女孩正在抚摸一只白色的狗，这可以与中国学习者熟悉的“领养”行为相关"
  },
  "advantage": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的单词 'advantage' 通过颜色和阴影效果突出显示，有助于学习者联"
+  "reason": "图片中展示了一个小女孩正在下国际象棋的场景，这可以与中国学习者在生活中常见的场景"
  },
- "ahead": {
+ "adventure": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了人们向前奔跑的场景，与单词 'ahead' 的含义相符"
+  "reason": "图片中有指南针、绳子和藏宝图等元素，与中国传统的‘冒险’和‘探险’文化相关联，有"
+ },
+ "ago": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "ahead": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的路标显示‘NEORH’，与单词‘ahead’没有直接关联"
+ },
+ "airline": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中有一架飞机在云层中飞行，这可以与中国学习者在日常生活中看到的航空公司和航班"
  },
  "alarm": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的闹钟与单词'alarm'的含义直接相关"
+  "reason": "图片中有一个红色的闹钟形象，可以帮助学习者联想到‘警报’或‘报警’的概念。"
+ },
+ "aloud": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "already": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "amaze": {
   "fit": 80,
   "ok": true,
-  "reason": "图中展示了一辆红色汽车在路上行驶的场景，可以联想到‘使某人惊讶’的含义"
+  "reason": "图片中的孩子手持发光物体，表情惊讶，符合单词'amazement'的含义"
  },
  "amazing": {
   "fit": 80,
   "ok": true,
-  "reason": "风景美丽壮观"
+  "reason": "图片展示了一个孩子坐在高处，看着星空和明亮的月亮，这可以让人联想到惊奇、惊叹等情"
  },
  "ambition": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了单词 'AMBITION' 的拼写，有助于学习者通过视觉方式记忆单词的"
+  "reason": "图片中的楼梯和星空可能暗示着追求目标和梦想的过程，与‘野心’和‘志向’的概念相关"
+ },
+ "american": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "amount": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一叠美元钞票，可以联想到金额和数量，有助于记忆单词的含义。"
+  "reason": "图片中的罐子和硬币可以让人联想到数量和总额的概念，有助于记忆单词的含义。"
+ },
+ "amuse": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了两个小孩在玩耍，一个孩子拿着红色的球，另一个孩子也拿着红色的球。这种场"
  },
  "amusement": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了游乐场中的娱乐设施，有助于联想到‘娱乐’的含义"
+  "reason": "图片中有一个卡通人物在玩耍，这可以与中国学习者熟悉的娱乐活动联系起来，帮助他们联"
+ },
+ "analyse": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "analysis": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "ancient": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的古老雕刻可以帮助学习者联想到古代和古老的概念。"
+  "reason": "图片中的柱子可以让人联想到古代的建筑风格，从而帮助记忆单词'ancient'的含"
+ },
+ "angle": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的角度符号可以帮助学习者联想到单词'angle'的含义"
+ },
+ "apart": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "apartment": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "apologize": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中有花朵和一只手伸向花朵，可以联想到道歉时手势和姿态"
+ },
+ "apology": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的卡通人物表情悲伤，符合道歉的场景，有助于学习者联想到‘apology’表"
  },
  "appear": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了太阳从云层中出现的场景，符合'appear'表示‘出现’的含义"
+  "reason": "图片中的卡通形象戴着魔法帽，周围有星星和亮光效果，可以联想到‘出现’或‘显现’的"
  },
  "appearance": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了多个与外表相关的元素，如发型、面部护理、微笑等，有助于学习者联想到'a"
+  "reason": "图片中的月亮形象可爱且具有吸引力，可以激发学习者的兴趣和好奇心，帮助他们更好地理"
+ },
+ "approach": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一条通往小木屋的小路，可以联想到'接近'或'着手处理'的含义"
+ },
+ "approval": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "approve": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "arise": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一个人物在夜晚举起手臂，天空中有光束射向他的手部，这可以联想到‘出现"
+  "reason": "公鸡在黎明时啼叫，与‘出现’有关"
+ },
+ "around": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "arouse": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的角色表情和动作可以联想到引起某种情感或反应"
+  "reason": "图片中的猫似乎在警觉地观察周围环境，这可以与中国学习者联想到‘引起’某种反应的含"
  },
  "arrest": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中显示警察正在逮捕一名男子，这直接关联到单词'arrest'的含义"
+  "reason": "图片中展示了一辆警车，这可以帮助学习者联想到与警察、执法相关的场景，从而更容易记"
+ },
+ "art": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "ash": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片中的内容与单词 'ash' 的常见含义关联不大"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中有篝火和灰烬，可以帮助学习者联想到‘ash’的常见含义"
  },
  "ashamed": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中孩子的表情和姿势可以与中国学习者通常对‘惭愧’或‘感到难为情’的理解相关联"
  },
  "astonish": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的小男孩表情惊讶，与单词 'astonish' 的含义相符"
  },
  "astonished": {
   "fit": 80,
@@ -232,27 +367,47 @@
  "astonishing": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的表情和姿态能够有效传达出惊讶的情绪，与中国学习者已有的情感经验相匹配，有"
+  "reason": "图片中人物的表情和姿态能够直观地表现出惊讶的含义，有助于学习者将视觉信息与单词的"
  },
- "avoid": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片中的图标与单词的含义不直接相关"
- },
- "backward": {
+ "attached": {
   "fit": 0,
   "ok": false,
-  "reason": "图片内容与单词含义不相关"
+  "reason": "无图"
  },
- "bald": {
+ "availability": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "available": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "avoid": {
   "fit": 80,
   "ok": true,
-  "reason": "蓝天白云与‘秃’的概念有相似之处，可以帮助学习者联想到头部的毛发稀疏状态。"
+  "reason": "图片中显示一个小孩在池塘边行走，水面上有涟漪向外扩散。这可以让人联想到避免或避开"
+ },
+ "away": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "backward": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的蜗牛壳形状与单词'backward'的字形相似，可以帮助学习者通过视觉联"
+ },
+ "bald": {
+  "fit": 60,
+  "ok": true,
+  "reason": "蓝天白云可以让人联想到‘秃’的含义，因为云朵看起来像是没有树木或植被的头部。"
  },
  "ball": {
   "fit": 90,
   "ok": true,
-  "reason": "图片中有一个篮球，可以帮助学习者联想到'球'的含义"
+  "reason": "图片中有一个篮球，可以帮助学习者联想到单词'ball'的常见含义。"
  },
  "barber": {
   "fit": 90,
@@ -261,88 +416,168 @@
  },
  "basic": {
   "fit": 60,
-  "ok": true,
-  "reason": "电影海报上的“BASIC”字样与单词本身相关联"
- },
- "basically": {
-  "fit": 50,
   "ok": false,
   "reason": "图片与单词含义关联不明显"
+ },
+ "basically": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "basin": {
   "fit": 80,
   "ok": true,
-  "reason": "图片通过直观的画面展示了单词 'basin' 的含义，有助于学习者联想和记忆。"
+  "reason": "图片通过直观的画面展示了单词 'basin' 的含义，有助于学习者联想到其作为‘"
  },
  "basis": {
   "fit": 60,
-  "ok": true,
-  "reason": "图片展示了一所学校的介绍和基本信息，包括学校名称、学费、师生比等，这些信息可以帮"
+  "ok": false,
+  "reason": "图片展示的是贝赛思独立学校布鲁克林校区的信息，与单词'basis'的含义关联性不"
  },
  "bat": {
   "fit": 80,
   "ok": true,
   "reason": "图片中的蝙蝠形象直观地展示了单词'bat'的字面意思，有助于学习者记住其作为动物"
  },
- "bathe": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片展示了一条街道，与单词 'bathe' 的常见含义没有直接关联"
- },
  "battery": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一个电池，可以帮助学习者联想到‘battery’的常见含义。"
+  "reason": "图中展示了一个电池，可以帮助学习者联想到‘battery’的常见含义。"
  },
  "battle": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片内容与单词 'battle' 的常见含义不相关"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中展示了两个戴着皇冠的小人正在下棋，其中一方将对方的国王棋子移到了棋盘上，这"
  },
  "beard": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的胡须形象直接对应了单词'beard'的含义"
+ },
+ "beast": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中有一只狮子，可以联想到‘beast’这个词的含义为‘野兽’，符合常见含义"
+ },
+ "beat": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了两个孩子在敲鼓，可以联想到‘beat’作为动词时的‘敲打’含义，以及名"
+ },
+ "beautiful": {
   "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义不相关"
+  "reason": "无图"
+ },
+ "become": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "beg": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的人物正在跪地乞讨，与单词'beg'的含义相符"
+  "reason": "图片中的人物正在跪地乞讨，与单词‘beg’的含义相符"
  },
  "beggar": {
-  "fit": 50,
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的两个小男孩看起来很贫困，这与中国学习者对“乞丐”这一概念的联想相符。"
+ },
+ "beginning": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "reason": "无图"
  },
  "behave": {
   "fit": 80,
   "ok": true,
-  "reason": "图片通过放大镜展示单词'behave'及其释义，有助于学习者关注和记忆单词的含义"
+  "reason": "图片通过放大镜展示字典中的单词 'behave' 及其释义，有助于学习者理解单词"
  },
  "behavior": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的单词'BEHAVIOUR'和'CHANGE'可以帮助中国学习者联想到行为"
+  "reason": "图片中的单词“BEHAVIOUR”和“CHANGE”可以帮助中国学习者联想到行为"
+ },
+ "behind": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "believe": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "belt": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "beneath": {
   "fit": 80,
   "ok": true,
   "reason": "图片中有一艘船在水下部分浸没，可以联想到‘在……之下’的含义"
  },
- "blackboard": {
-  "fit": 60,
+ "better": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片展示的是一个登录界面，与‘黑板’这一含义相关度较低"
+  "reason": "无图"
+ },
+ "blackboard": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一个黑板，与中国学习者通常对'blackboard'的直观印象相符"
+ },
+ "body": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "boil": {
   "fit": 80,
   "ok": true,
   "reason": "图片显示了一个皮肤上的水疱，这可以与中国学习者熟悉的“水痘”等疾病相关联，从而帮"
  },
+ "bold": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的单词'BOLD'与它的常见含义“大胆的”相关联，有助于学习者通过视觉线索"
+ },
+ "boo": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "born": {
   "fit": 80,
   "ok": true,
   "reason": "图片中显示了一个刚出生的婴儿，这可以帮助学习者联想到‘born’这个词的含义。"
+ },
+ "bother": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的场景展示了一个人在打扰别人，这与中国学习者熟悉的“bother”一词的含"
+ },
+ "box": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "brave": {
+  "fit": 80,
+  "ok": true,
+  "reason": "狮子形象可以联想到勇敢"
+ },
+ "breadth": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一艘船在广阔的海面上航行，海面非常宽广，这可以帮助学习者联想到‘宽度’"
+ },
+ "bring": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "broad": {
   "fit": 80,
@@ -354,35 +589,85 @@
   "ok": true,
   "reason": "图片中有广播的场景"
  },
+ "build": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "burden": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中显示一个背着沉重背包的小男孩，这可以与中国学习者已有的经验相匹配，以帮助他"
+ },
+ "business": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "buy": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "buying": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "cable": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了缆绳，与单词 'cable' 的常见含义相符"
+ },
+ "calm": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一个宁静的自然场景，有湖泊、树木和阳光，符合‘calm’作为形容词的意"
+ },
  "camel": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中有一只骆驼，可以帮助中国学习者联想到单词'camel'及其常见含义。"
+  "reason": "图片中有一只骆驼，可以帮助中国学习者联想到'camel'这个词的常见含义。"
  },
  "camp": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了露营的场景，有助于学习者联想到'camp'的露营含义"
+  "reason": "图片展示了露营的场景，有助于学习者联想到'camp'的常见含义。"
+ },
+ "campaign": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了与'campaign'相关的场景，如会议、讨论和数据分析，有助于学习者"
  },
  "campus": {
-  "fit": 90,
+  "fit": 80,
   "ok": true,
-  "reason": "图片展示了一座具有典型校园建筑风格的建筑物，有助于学习者联想到‘校园’的概念。"
+  "reason": "图片展示了一座具有典型校园建筑风格的建筑物，有助于联想到学校场地的概念。"
+ },
+ "cancer": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "capacity": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了不同容器的容量，有助于理解'capacity'表示容量的概念"
+  "reason": "图片展示了不同容器的容量，有助于学习者理解'capacity'表示容量的概念。"
  },
  "capital": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的建筑和旗帜可以与中国首都北京联系起来，有助于学习者的联想记忆"
+  "reason": "图片展示了一座大型的建筑物，顶部有一个金色的圆顶和旗帜，周围环绕着绿色的树木和草"
  },
  "capture": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的人正在使用相机拍照，这可以与中国学习者的经验相关联，因为许多人都有过拍照"
+  "reason": "图片中展示了一个正在拍照的人，这可以帮助学习者联想到‘捕捉’的动作，与单词'ca"
+ },
+ "car": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "carbon": {
   "fit": 80,
@@ -392,12 +677,12 @@
  "care": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一个人在扶着另一个人的手，这可以联想到照顾和关心的概念，与单词'car"
+  "reason": "图片展示了一个人在扶着另一个人的手，这可以联想到照顾和关心的概念，有助于记忆单词"
  },
  "cash": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一卷美元纸币，能够帮助中国学习者联想到‘现金’的概念。"
+  "reason": "图中展示了一卷美元纸币，能够帮助中国学习者联想到‘现金’的含义。"
  },
  "cast": {
   "fit": 80,
@@ -405,9 +690,9 @@
   "reason": "图片中的角色有翅膀和角，可以联想到‘投射’或‘投掷’，与单词 'cast' 的含"
  },
  "castle": {
-  "fit": 90,
+  "fit": 100,
   "ok": true,
-  "reason": "图片展示了一座典型的城堡，有助于学习者联想到'castle'的常见含义"
+  "reason": "图片展示了一座典型的城堡，有助于学习者联想到单词'castle'的常见含义。"
  },
  "celebrate": {
   "fit": 80,
@@ -419,10 +704,30 @@
   "ok": true,
   "reason": "图片提供了清晰的音标和释义，有助于学习者理解和记忆单词的含义"
  },
+ "century": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "certain": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "champion": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一个拿着奖杯的小孩，符合单词'champion'作为名词的含义"
+  "reason": "图片中展示了一个拿着奖杯的小孩，符合单词'champion'作为名词时表示'冠军"
+ },
+ "chance": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "change": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "cheer": {
   "fit": 80,
@@ -430,29 +735,49 @@
   "reason": "图片中的人物正在欢呼，符合单词'cheer'的常见含义"
  },
  "cheerful": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了人们手持花球欢呼的场景，符合'快活的, 高兴的'的含义"
+ },
+ "children": {
   "fit": 0,
   "ok": false,
-  "reason": "图片内容与单词含义不相关"
+  "reason": "无图"
+ },
+ "choose": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "cities": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "city": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "clap": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的单词 'clap' 和其常见含义“拍手”直接相关，有助于学习者联想和记忆"
+  "reason": "图片中的单词 'clap' 和其常见含义“拍手”相关联，有助于学习者记忆。"
  },
  "clarification": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词的含义不相关"
+  "fit": 60,
+  "ok": true,
+  "reason": "图片中展示了一个小男孩坐在一本打开的书上，背景是草地和植物。这种场景可以让人联想"
  },
  "clarify": {
   "fit": 80,
   "ok": true,
-  "reason": "灯泡发光表示‘澄清’或‘明确’，与单词含义相关"
+  "reason": "图片中的灯泡发光表示‘澄清’或‘明确’，与单词'clarify'的含义相符"
  },
  "clarity": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了清晰的界面设计"
+  "reason": "图片展示了清晰的数据界面，有助于理解'clarity'表示的清晰和明晰的概念。"
  },
  "clash": {
   "fit": 80,
@@ -474,25 +799,70 @@
   "ok": true,
   "reason": "通过生物分类的例子来形象地展示单词的含义"
  },
+ "clean": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "climate": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "clothing": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "club": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "code": {
   "fit": 60,
-  "ok": true,
-  "reason": "图片中有三个卡通形象，分别是外星人、机器人和小猫，这些形象可能与编码或技术相关联"
+  "ok": false,
+  "reason": "图片中的元素与单词 'code' 的常见含义关联不明显"
+ },
+ "coffee": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "colleague": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "college": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "colleges": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "combination": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片展示的是组合公式和帕斯卡三角形，与单词 'combination' 的常见含"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了三种颜色的液体混合在一起，这可以与中国学习者熟悉的“组合”概念相关联。"
+ },
+ "combine": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的联合收割机可以帮助学习者联想到'combine'这个词的机械组合的含义"
  },
  "commonsense": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了与‘common sense’相关的实际应用场景"
+  "reason": "图片展示了与‘common sense’相关的实际应用场景，有助于学习者理解其含"
  },
  "communicate": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中有多个颜色鲜艳的对话框和一群人的剪影，可以联想到沟通和交流的场景"
+  "reason": "图片中有多个颜色鲜艳的对话框和一群人的剪影，可以联想到沟通和交流的场景，有助于记"
  },
  "communication": {
   "fit": 80,
@@ -502,27 +872,57 @@
  "community": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了人们手拉手围成一个圈，象征着团结和社区的概念，有助于学习者理解'com"
+  "reason": "图片展示了人们手拉手围成一个圈，直观地表达了社区、团体的概念"
+ },
+ "companies": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "companion": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "company": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "compare": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的天平平衡，两个苹果重量相同，可以联想到'比较'的含义。"
+  "reason": "图片中的天平两边放着两个苹果，平衡的状态暗示了比较的含义。"
  },
  "compete": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了多个小人在一起奔跑的场景，可以联想到竞争和对抗的概念"
+  "reason": "图片展示了多个小人在一起奔跑的场景，能够帮助学习者联想到竞争的含义。"
  },
  "competition": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了两个人在举着一个写有'CONTEST'的牌子，这与中国学习者常见的'比"
+  "reason": "图片中展示了两名男子举着写有'CONTEST'字样的牌子，这与中国学习者常见的'"
+ },
+ "competitor": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中显示了一个键盘和一个铅笔，上面写着'COMPETITOR ANALYSIS"
  },
  "complete": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的单词 'complete' 和其释义 '完成；完全的, 完整的' 直接相"
+  "reason": "图片中的单词'complete'和其释义直接相关，有助于学习者理解其含义。"
+ },
+ "composition": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "comprehension": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "concept": {
   "fit": 80,
@@ -530,19 +930,29 @@
   "reason": "灯泡通常象征着创意和想法，这与概念的形成有关。"
  },
  "conceptual": {
-  "fit": 60,
+  "fit": 80,
   "ok": true,
   "reason": "图片展示了概念的重新定义过程，有助于理解'conceptual'作为形容词的含义"
  },
  "confidence": {
   "fit": 80,
   "ok": true,
-  "reason": "图中人物双手叉腰的姿态和颜色可以联想到自信的形象"
+  "reason": "图中人物双手叉腰的姿态和自信的表情可以联想到'自信'的含义"
  },
  "confident": {
-  "fit": 50,
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的孩子表情自信，有助于联想到'自信的'含义"
+ },
+ "confirm": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "reason": "无图"
+ },
+ "conflict": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "congratulate": {
   "fit": 80,
@@ -552,67 +962,162 @@
  "congratulations": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的“Congratulations”字样和其常见的庆祝语境相匹配，有助于学"
+  "reason": "图片中的祝贺横幅可以帮助学习者联想到单词 'congratulations' 的"
+ },
+ "connect": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了多个设备通过线缆连接到一个中心点，直观地表达了'连接'的含义"
  },
  "connection": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了Wi-Fi连接的过程，可以帮助学习者联想到'connection'的物"
+  "reason": "图片展示了连接Wi-Fi的过程，与中国学习者的日常经验相关"
  },
  "construction": {
   "fit": 80,
   "ok": true,
   "reason": "图片展示了建筑工地的场景，与'construction'（建设）的含义相关"
  },
+ "consumption": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "content": {
   "fit": 80,
   "ok": true,
   "reason": "图片中的单词 'CONTENT' 被绘制在一个椭圆形中，周围有箭头指向它，这可以"
  },
- "corresponding": {
+ "cooperation": {
   "fit": 0,
   "ok": false,
-  "reason": "图片内容与单词含义不相关"
+  "reason": "无图"
+ },
+ "correction": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "correspond": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的钢笔和蜡封可以联想到书信交流的场景，有助于理解'correspond'表"
+ },
+ "corresponding": {
+  "fit": 80,
+  "ok": true,
+  "reason": "钢笔和蜡封可以象征书信往来，与'corresponding'的含义相关"
+ },
+ "cost": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "cottage": {
   "fit": 80,
   "ok": true,
   "reason": "小屋通常位于乡村地区，而恐龙也生活在史前时代的野外环境中，两者有一定的关联性"
  },
+ "cotton": {
+  "fit": 90,
+  "ok": true,
+  "reason": "图片中的棉花田与单词 'cotton' 的常见含义直接相关"
+ },
+ "countries": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "country": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "courage": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的海洋和船只可以让人联想到勇气，因为航海需要勇气面对未知的风险和挑战。"
+  "reason": "图片中的场景可以让人联想到勇气，因为船在开阔的海面上航行需要勇气和胆识。"
  },
  "courageous": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片展示的是一个汽车部件，与‘勇敢’的含义不直接相关"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的孩子们看起来很勇敢和自信，这可以帮助学习者联想到‘courageous’"
  },
  "cover": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中有一只被毯子覆盖的小熊，这可以与中国学习者的生活经验相联系，因为他们在家里"
  },
  "crash": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词的含义不直接相关"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中有一辆汽车撞上了墙壁，这可以与中国学习者的经验联系起来，因为“crash”"
  },
  "cream": {
   "fit": 80,
   "ok": true,
   "reason": "图片展示了一个玻璃碗中的奶油状物质，有助于学习者联想到'cream'作为'乳酪'"
  },
+ "create": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "created": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "credit": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了与信用评分相关的图标和元素，有助于学习者联想到'credit sco"
+  "reason": "图片展示了与信用评分相关的多个图标，如房子、地球仪、图表等，这些元素可以帮助学习"
+ },
+ "criticize": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "cube": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一个立方体的形状，有助于学习者通过直观的画面联想到‘cube’的几何意"
+  "reason": "图片展示了一个立方体的形状，有助于学习者通过视觉联想记住‘cube’作为‘立方体"
+ },
+ "cultural": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "culture": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "cupboard": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了碗柜的外观设计"
+ },
+ "cups": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "curiosity": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "cut": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "daily": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "dam": {
   "fit": 90,
@@ -622,27 +1127,37 @@
  "damage": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了明显的破坏场景，能够帮助学生联想到损害和损坏的含义"
+  "reason": "图片展示了明显的破坏场景，能够帮助学习者联想到损害和损坏的含义"
  },
  "damp": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了墙壁和地板上的明显潮湿迹象，如霉菌和污渍，这可以帮助学习者联想到‘da"
+  "reason": "图片展示了墙壁和地板上的明显潮湿迹象，有助于学习者联想到‘湿气’的含义"
  },
  "dash": {
-  "fit": 60,
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一个正在奔跑的人，与单词 'dash' 的含义 '猛冲, 猛撞' 相符"
+ },
+ "data": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片展示了一个带有按钮和指示器的设备图标，与单词 'dash' 的常见含义没有直"
+  "reason": "无图"
  },
  "daylight": {
-  "fit": 50,
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一个晴朗的天空和绿色的草地，符合‘日光’和‘白昼’的含义"
+ },
+ "decide": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义不直接相关"
+  "reason": "无图"
  },
  "deck": {
   "fit": 60,
   "ok": true,
-  "reason": "图片展示了与‘甲板’相关的项目，如U形甲板和凉亭甲板，有助于理解其含义"
+  "reason": "图片展示了与甲板相关的项目，有助于联想"
  },
  "delight": {
   "fit": 80,
@@ -652,47 +1167,92 @@
  "delighted": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中孩子高兴的表情和礼物可以让人联想到‘高兴’的含义"
+  "reason": "图片展示了一个孩子打开礼物盒的场景，符合‘高兴的,快乐的’的含义"
  },
  "deliver": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的人物正在骑摩托车 deliver pizza，这与中国学习者熟悉的“送披"
+  "reason": "图片中的人物正在骑摩托车 deliver pizza，这与中国学习者熟悉的“递送"
  },
  "delivery": {
-  "fit": 90,
+  "fit": 80,
   "ok": true,
-  "reason": "图片展示了一名骑摩托车的人正在将一个绿色塑料袋交给一名女性，这直接展示了送货的场"
+  "reason": "图片展示了一名骑摩托车的人正在将一个袋子交给一名女子，这与中国学习者在日常生活中"
+ },
+ "demand": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "department": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "despair": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中人物的表情和姿势能够直观地传达出绝望的情绪，有助于学习者将视觉信息与单词的"
  },
  "destroy": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中有一个巨大的红色球体撞向墙壁，导致墙壁破碎和烟雾四起，这直观地展示了‘破坏"
+  "reason": "图片展示了一个大铁球撞击墙壁的场景，与单词‘destroy’的含义相符"
+ },
+ "develop": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "development": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "devil": {
   "fit": 80,
   "ok": true,
   "reason": "图片中的“DEVIL”和“RED DEVIL”等字样可以帮助学习者联想到恶魔的形"
  },
+ "different": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "difficult": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "disabled": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "disadvantage": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中显示了一个键盘上的红色按键，上面写着“disadvantage”。这种视觉"
+  "reason": "通过将单词放在键盘上的“ disadvantage ”键上，可以形象地表示其含义"
  },
  "disappear": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片展示的是电路板，与单词 'disappear' 的常见含义没有直接关联"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中显示了一条消失在雾中的小路，可以联想到‘消失’的概念"
  },
- "discourage": {
+ "disapprove": {
   "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义不相关"
+  "reason": "无图"
+ },
+ "discourage": {
+  "fit": 60,
+  "ok": true,
+  "reason": "气球瘪掉可能暗示着失去希望或被打击信心，这可以与中国学习者对'discourag"
  },
  "discover": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一个小男孩在洞穴中发现了一簇水晶的场景，这符合'discover'一"
+  "reason": "图片中展示了一个探险家在洞穴中发现巨大水晶的场景，这与中国学习者在学习英语时通常"
  },
  "discovery": {
   "fit": 80,
@@ -702,47 +1262,137 @@
  "display": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一个现代化的展览空间，其中有一个巨大的屏幕显示着宇宙星空的画面。这种场"
+  "reason": "图片展示了显示屏的场景，有助于学习者联想到‘展示’和‘显示’的含义"
+ },
+ "distance": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "ditch": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片展示的是数学公式和图形，与中国学习者常见的对‘ditch’的理解不相关"
- },
- "dive": {
-  "fit": 90,
-  "ok": true,
-  "reason": "图片展示了潜水活动，与单词'dive'的常见含义直接相关"
- },
- "drown": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
- },
- "ease": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的孩子看起来很轻松、舒适，这与中国学习者对‘ease’作为名词时表示的‘容"
+  "reason": "图片展示了一个沟渠和一座小桥的场景，与单词'ditch'的含义相符"
+ },
+ "dive": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了潜水活动，与单词 'dive' 的常见含义相符"
+ },
+ "doll": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "domestic": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "drink": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "drinking": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "drive": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "driving": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "drown": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中展示了一只手正在水中制造涟漪，这可以与中国学习者熟悉的“溺水”场景相关联，"
+ },
+ "due": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "earthquake": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "ease": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "eating": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "economic": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "education": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "elderly": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "electric": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "elegance": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的芭蕾舞者展现了优雅的姿态和典雅的气质"
+  "reason": "图片中的芭蕾舞者展现了优雅的姿态和服装，有助于联想到‘elegance’的含义。"
  },
  "elegant": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一位穿着华丽礼服、手持香槟杯的女性，这符合‘优雅’的含义"
+  "reason": "图片中展示了一位穿着华丽礼服、手持香槟杯的女性，背景为模糊的光斑，营造出一种高雅"
+ },
+ "elements": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "emission": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "emphasis": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "emphasize": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "employ": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中显示两个人正在握手，这可以与中国学习者熟悉的“雇用”或“雇佣”的场景相关联"
+  "reason": "图片中显示两个人正在握手，这可以与中国学习者熟悉的“雇用”概念相关联。"
  },
  "employee": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了穿着正装的员工，符合'employee'作为职员的含义"
+  "reason": "图片展示了穿着职业装的人群，符合'employee'作为职员的含义"
  },
  "employer": {
   "fit": 80,
@@ -750,24 +1400,39 @@
   "reason": "图片中显示了一群穿着商务装的人，其中一人站在前面双手交叉，背景中有其他人站成一排"
  },
  "employment": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了两个人在握手，可能暗示着工作机会或雇佣关系"
  },
  "enable": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片内容与单词含义无关"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中展示了一只手正在操作一个按钮，这可以联想到‘使能够’的含义，因为按下按钮可"
+ },
+ "encourage": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一个人在鼓励另一个人继续前进的场景，符合单词'encourage'的常"
  },
  "enemy": {
   "fit": 80,
   "ok": true,
   "reason": "图片中有一个穿着婚纱的女人和一个坐在地上的男人，背景看起来像是一座废弃的建筑。这"
  },
+ "energy": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "english": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "enthusiasm": {
   "fit": 80,
   "ok": true,
-  "reason": "图中人物表现出热情和激动的表情，符合'enthusiasm'的含义"
+  "reason": "图片展示了两个人在庆祝成功的场景，符合'热情'和'积极向上'的含义"
  },
  "enthusiastic": {
   "fit": 80,
@@ -779,40 +1444,55 @@
   "ok": true,
   "reason": "图片中的孩子看着窗外的蛋糕，表情似乎有些羡慕，这可以与中国学习者的经验相关联，帮"
  },
+ "environment": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "environmental": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "equal": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了不同肤色的人物站在‘EQUALITY’这个词前面，有助于学习者联想到平"
+  "reason": "图片展示了不同种族和年龄的人站在一起，体现了平等的概念"
  },
  "equality": {
   "fit": 80,
   "ok": true,
-  "reason": "通过比较两张图片展示了平等和公平的概念"
+  "reason": "通过比较两张图片，左侧图中三个人站在不同高度的凳子上伸手摘苹果，而右侧图中三个人"
  },
  "equivalent": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片展示的是古代文物，与单词 'equivalent' 的常见含义关联不大"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了两个不同高度的杯子，一个装满了液体，另一个则没有。这可以用来解释'eq"
  },
  "error": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中显示了一个键盘上的键，上面写着'ERROR'，这可以帮助学习者将'erro"
+  "reason": "图片中显示了一个键盘上的键帽，上面写着'ERROR'，这可以帮助学习者将'err"
  },
  "escape": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片展示的是一个工具，与'逃跑'或'逃避'的含义不相关"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中有一只鸟从笼子里飞出来，周围有羽毛飘落，这与中国学习者通常理解的“逃脱”概"
  },
  "establish": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的图案和颜色可以激发学习者的想象力，帮助他们将单词与积极、创造性的场景联系"
+  "reason": "图片中的图案和颜色可以激发学习者的想象力，帮助他们将“Establish”与建立"
+ },
+ "established": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "establishment": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片展示的是橘子树，与‘建立’或‘企业’等常见含义不相关"
+  "fit": 80,
+  "ok": true,
+  "reason": "剪刀剪断丝带可以联想到‘建立’或‘成立’的概念"
  },
  "event": {
   "fit": 80,
@@ -820,24 +1500,54 @@
   "reason": "图片展示了一个活动场景，有助于联想到'event'作为事件的含义"
  },
  "eventually": {
-  "fit": 60,
+  "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "reason": "无图"
  },
  "evil": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片中的人物表情和场景与‘邪恶’的含义关联不强"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的恶魔形象与中国文化中邪恶、有害的概念相关联，有助于学习者联想到单词'ev"
  },
  "exact": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片展示了一艘船在蓝色的海面上航行的场景，与单词 'exact' 的含义没有直接"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一个人在测量布料，这可以与中国学习者已知的“精确”概念相关联。"
  },
  "exactly": {
-  "fit": 50,
+  "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "reason": "无图"
+ },
+ "example": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "exhibit": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一个展览场景，与单词'exhibit'的常见含义相符"
+ },
+ "expected": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "expensive": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "experience": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "explore": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "extreme": {
   "fit": 80,
@@ -847,57 +1557,132 @@
  "extremely": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了极限运动中的滑翔伞活动，可以联想到'extreme'表示极端、非常之意"
+  "reason": "图片展示了极限运动中的滑翔伞场景，可以联想到'extreme'表示极端、非常之意"
+ },
+ "eyesight": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的视力表和眼镜可以帮助中国学习者联想到'eyesight'这个词的常见含义"
+ },
+ "fair": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "family": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "fat": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "fate": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了《Fate/Grand Order》中的角色，可以帮助学习者通过游戏中"
+  "reason": "图片展示了《Fate/Grand Order》中的角色，可以帮助学习者通过游戏和"
  },
  "fault": {
   "fit": 80,
   "ok": true,
-  "reason": "通过展示故障可能导致错误，然后导致失败的过程，可以帮助学习者理解'fault'作"
+  "reason": "图片展示了Fault可能导致Error，而Error又可能导致Failure的过"
+ },
+ "feel": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "fell": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "female": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "fetch": {
   "fit": 80,
   "ok": true,
   "reason": "图片展示了fetch的优点，有助于理解其用法"
  },
+ "fewer": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "fiction": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "fight": {
   "fit": 80,
   "ok": true,
   "reason": "图片中的问题直接询问了单词的含义，有助于学习者思考和理解"
  },
- "final": {
-  "fit": 50,
+ "filled": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片展示的是一个机械零件，与'final'的常见含义没有直接关联"
+  "reason": "无图"
+ },
+ "final": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "finally": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的人物正在欢呼，与'FINALLY'表示终于完成某事的意思相符"
+  "reason": "图片中的人物正在庆祝胜利，与'FINALLY'表示终于完成某事的意思相关联"
+ },
+ "finish": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "firm": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "flagship": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "flash": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的字母'F'与单词'flash'的首字母相同，有助于学习者将两者联系起来。"
+  "reason": "图片中的字母 'F' 与单词 'flash' 的发音相似，可以帮助学习者建立联系"
  },
  "flexible": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片中没有直接与‘灵活’或‘柔韧性’相关的场景"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一个柔韧性很好的人在做瑜伽动作，这可以与中国学习者熟悉的“灵活”和“柔"
  },
  "flight": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中有一架飞机，可以联想到'flight'这个词"
+  "reason": "图片中有一架飞机，可以联想到'flight'这个词的常见含义"
  },
  "fly": {
-  "fit": 50,
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的蝴蝶和花朵可以让人联想到飞行和自然美景，有助于记忆单词'fly'的含义。"
+ },
+ "focus": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片中没有直接与‘fly’相关的直观画面"
+  "reason": "无图"
+ },
+ "food": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "forbid": {
   "fit": 80,
@@ -912,12 +1697,17 @@
  "forehead": {
   "fit": 90,
   "ok": true,
-  "reason": "图片清晰展示了额头部位，有助于学习者通过直观画面联想和记住单词 'forehea"
+  "reason": "图片清晰展示了额头部位，有助于学习者联想到单词 'forehead' 的常见含义"
+ },
+ "foreign": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "forth": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "fit": 80,
+  "ok": true,
+  "reason": "陀螺旋转时向前移动的形象可以帮助学习者联想到'forth'的含义。"
  },
  "fortunate": {
   "fit": 80,
@@ -925,79 +1715,104 @@
   "reason": "图片中有四叶草和马蹄铁，这些元素通常与好运和幸运相关联，可以帮助中国学习者联想到"
  },
  "fortunately": {
-  "fit": 50,
+  "fit": 60,
   "ok": false,
-  "reason": "图片是一只小猫，与单词'fortunately'的含义没有直接关联"
+  "reason": "图片中的元素与单词 'fortunately' 的常见含义关联不强"
  },
  "fortune": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了三个类似电子设备的物体，这些设备可能代表财富或好运，有助于联想单词'f"
+  "reason": "图片展示了三个类似电子设备的物体，这些设备可能代表财富和技术，有助于联想到'财富"
+ },
+ "forward": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "found": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中显示一个小孩正在用铲子建造砖墙，这可以与中国学习者熟悉的“建立”或“创建”"
+  "reason": "图片中的砖块和铲子可以联想到建造和基础工作，与‘建立’的含义相关联"
  },
  "foundation": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一个宇航员形象和“Foundation”字样，以及描述其为世界上最先进"
+  "reason": "图片展示了一个宇航员形象和星空背景，与'基础'的含义相关联"
  },
  "fountain": {
   "fit": 90,
   "ok": true,
   "reason": "图片中有一个喷泉，可以帮助学习者联想到单词 'fountain' 的常见含义。"
  },
- "frank": {
-  "fit": 60,
+ "four": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片中的直观画面与单词 'frank' 的常见含义关联不强"
+  "reason": "无图"
+ },
+ "frank": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中孩子们的表情和动作可以联想到坦率地交流的场景"
  },
  "frighten": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中人物的表情和动作可能让人联想到被惊吓的场景，有助于理解单词的含义"
+  "reason": "图中人物被阴影笼罩，看起来很害怕，可以联想到‘惊吓’的含义"
  },
  "frightening": {
   "fit": 80,
   "ok": true,
   "reason": "图片中人物的表情和姿势可以让人联想到'令人恐惧的'含义"
  },
+ "frugality": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "fulfill": {
   "fit": 60,
-  "ok": true,
-  "reason": "图片展示了一艘船在蓝色的海面上航行的场景，可以联想到实现目标、满足愿望等含义。"
+  "ok": false,
+  "reason": "图片展示了一艘船在蓝色的海面上航行的场景，与单词'fulfill'的含义没有直接"
  },
  "fulfilling": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的清单和勾选符号可以与中国学习者的经验相关联，帮助他们联想到'完成'或'实"
+  "reason": "图片中的清单和勾选符号可以与中国学习者的经验相关联，帮助他们联想到完成任务、实现"
  },
  "fulfillment": {
-  "fit": 50,
+  "fit": 60,
   "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "reason": "图片展示的是一个待办清单，与单词'fulfillment'的含义关联不大"
+ },
+ "gain": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "game": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "gene": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了DNA分子的结构，有助于学习者联想到基因的概念。"
+  "reason": "图片中的DNA双螺旋结构直观地展示了基因的概念"
  },
  "general": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中显示了一位身穿军装的军官，这可以帮助学习者联想到‘general’作为名词"
+  "reason": "图片中显示了一位身穿军装的将军，这有助于学习者将'general'与'将军'这一"
  },
  "generally": {
-  "fit": 60,
+  "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "reason": "无图"
  },
  "generate": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了两个孩子正在转动一个装置，这个装置上有一个灯泡亮着。这可以与中国学习者"
+  "reason": "图片展示了两个孩子正在转动一个装置，使灯泡发光，这与中国学习者在学习'gener"
  },
  "generation": {
   "fit": 80,
@@ -1012,12 +1827,27 @@
  "generous": {
   "fit": 60,
   "ok": true,
-  "reason": "图片中的船和海洋可能让人联想到慷慨地给予或分享资源，从而帮助学习者记住'gene"
+  "reason": "图片中的船和海洋可能让学习者在脑海中联想到慷慨地拥有丰富的资源或广阔的空间。"
  },
  "gift": {
   "fit": 80,
   "ok": true,
   "reason": "礼物"
+ },
+ "giving": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "global": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "government": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "grace": {
   "fit": 80,
@@ -1025,34 +1855,34 @@
   "reason": "图片中的单词'grace'和其释义'优雅,恩惠'直接相关，有助于学习者联想到其常"
  },
  "graceful": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片内容与单词含义关联不大"
+  "fit": 80,
+  "ok": true,
+  "reason": "天鹅通常被认为是优雅的象征，这可以帮助学习者联想到'graceful'的含义。"
  },
  "gradual": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的楼梯形状与单词'gradual'的含义相符，可以帮助学习者联想到逐渐上升"
  },
  "gradually": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一个人逐渐增加杠铃重量的过程，体现了从轻到重的逐步变化，与'gradu"
+  "reason": "图片展示了一个人逐渐增加重量进行举重的过程，与'gradually'表示的逐渐变"
  },
  "grant": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片中的单词'GRANTS'与单词'grant'的含义相关，但图片背景为皱巴巴的"
+  "fit": 80,
+  "ok": true,
+  "reason": "图中展示了一双手将一颗星星递给另一只手，可以联想到‘授予’的含义。"
  },
  "grateful": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的心形图案和双手托举的动作可以与中国学习者已知的“爱”、“关怀”等概念联系"
+  "reason": "图片中的心形图案和双手托举的动作可以与中国学习者已有的文化背景知识相联系，帮助他"
  },
  "gratitude": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的花朵和双手传达了感激和感恩的情感，与中国学习者对'gratitude'的"
  },
  "grave": {
   "fit": 90,
@@ -1065,14 +1895,19 @@
   "reason": "图片展示了宇航员在太空中失重的场景，与中国学习者熟悉的重力概念相关联"
  },
  "great": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片中没有直观的画面来帮助学习者联想单词的含义"
+  "fit": 80,
+  "ok": true,
+  "reason": "图中展示了一只跃出水面的鲸鱼，可以联想到‘伟大’的含义"
  },
  "greedy": {
-  "fit": 60,
+  "fit": 80,
+  "ok": true,
+  "reason": "松鼠和坚果的组合可以让人联想到‘贪婪’的行为，因为人们常说‘贪婪的松鼠’，这有助"
+ },
+ "green": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片展示的是贪婪算法的相关证明，与单词的含义关联性不大"
+  "reason": "无图"
  },
  "greet": {
   "fit": 80,
@@ -1084,20 +1919,135 @@
   "ok": true,
   "reason": "图片展示了多种语言的‘你好’问候语，有助于学习者联想到问候的含义"
  },
- "headache": {
-  "fit": 50,
+ "gust": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "reason": "无图"
+ },
+ "half": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "hand": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "handmade": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "happiness": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "happy": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "hard": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "headache": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中展示了一个头痛的人，能够帮助学习者联想到'headache'的含义"
+ },
+ "health": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "healthy": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "heart": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "heighten": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "help": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "history": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "hit": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "home": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "hospital": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "hot": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "hour": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "however": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "huge": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "human": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "idea": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "identify": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "image": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一幅美丽的自然风景画，可以让人联想到‘image’作为‘图像’的含义。"
+  "reason": "图片展示了美丽的自然风景，可以联想到‘image’作为‘图像’的含义"
  },
  "imaginary": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片展示了一辆面包车，与'imaginary'（虚构的）的含义相关联度不高"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的人物正在阅读一本书，这可以联想到“想象”和“虚构”的概念，有助于理解单词"
  },
  "imagination": {
   "fit": 80,
@@ -1105,29 +2055,59 @@
   "reason": "图片展示了自然景观，可以联想到想象中的美丽景色"
  },
  "imagine": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片中的单词与想象的概念相关，但不是直接展示单词的含义"
- },
- "imaging": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片内容与单词 'imaging' 的常见含义关联不大"
- },
- "immature": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
- },
- "inadequate": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片展示了一幅美丽的自然风景画，与单词'inadequate'的含义没有直接关联"
- },
- "incident": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的日落场景和水面反射可能让学习者在看到'Incident'时联想到自然现象"
+  "reason": "图片中的卡通形象眼睛大而有神，表情可爱，可以让人联想到想象和幻想的场景。"
+ },
+ "imaging": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的龙和绘画用品可以联想到‘成像’的概念"
+ },
+ "immature": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片展示的是成熟的苹果，与'不成熟'的含义相关"
+ },
+ "important": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "improve": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "inadequate": {
+  "fit": 80,
+  "ok": true,
+  "reason": "伞没有完全遮住雨水，暗示保护不充分"
+ },
+ "incident": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的场景与单词'incident'的含义关联不强"
+ },
+ "including": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "incorrect": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "increase": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "increasing": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "individual": {
   "fit": 80,
@@ -1135,14 +2115,19 @@
   "reason": "图中展示了众多灰色人物和一个穿着彩色衣服的人物，突出了个体的独特性，符合单词 '"
  },
  "indoors": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片与单词含义不相关"
- },
- "insight": {
   "fit": 80,
   "ok": true,
-  "reason": "灯塔的光束照射到水中的钥匙，象征着通过洞察力可以发现隐藏的事物。"
+  "reason": "图片中有沙发、窗户和书等典型的室内元素，可以帮助学习者联想到'在室内'的含义。"
+ },
+ "insight": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "instead": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "intense": {
   "fit": 80,
@@ -1150,74 +2135,104 @@
   "reason": "图片中的日落和海景可以让人联想到‘强烈的’光线和色彩"
  },
  "intensive": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片内容与单词 'intensive' 无关"
- },
- "intensively": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
- },
- "invent": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的灯泡可以联想到‘发明’的概念，因为灯泡是一种被发明的物品，有助于记忆单词"
+  "reason": "图片中的场景可以联想到密集的医疗护理"
+ },
+ "intensively": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了运动员在赛道上密集地奔跑的场景，可以联想到'密集地'的含义。"
+ },
+ "interest": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "interested": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "international": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "invention": {
   "fit": 80,
   "ok": true,
   "reason": "图片展示了现代中国的伟大发明，包括共享单车、飞机、高速列车、冰箱、空调和洗衣机，"
  },
+ "inward": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "item": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一艘船在蓝色的海面上，可以联想到物品或项目"
+  "reason": "图片展示了一艘船在海洋上的场景，可以联想到‘物品’和‘项目’，但与‘条款’关联性"
  },
  "jealous": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片展示了一艘船在蓝色的海面上航行的场景，与单词'jealous'的含义没有直接"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中有一只小猫看着鱼缸里的金鱼，可以联想到‘嫉妒’的含义。"
  },
  "jet": {
-  "fit": 90,
+  "fit": 80,
   "ok": true,
-  "reason": "图片中展示了三架喷气式飞机，能够很好地帮助学习者联想到'jet'的常见含义。"
+  "reason": "图片中有三架喷气式飞机，能够帮助学习者联想到'jet'的常见含义。"
+ },
+ "job": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "join": {
   "fit": 80,
   "ok": true,
-  "reason": "通过直观的画面展示了SQL中的JOIN操作的概念"
+  "reason": "通过图示展示了SQL中的JOIN操作的概念"
  },
  "joint": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片仅显示单词本身，没有直观的画面或相关场景，难以帮助学习者联想其含义"
- },
- "journey": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片中的图案与单词 'journey' 的常见含义关联不明显"
- },
- "judge": {
-  "fit": 90,
-  "ok": true,
-  "reason": "图片中的人物穿着法官袍，佩戴着典型的法官饰品，能够帮助中国学习者联想到‘judg"
- },
- "judgement": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
- },
- "junior": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中显示一个年轻的男孩和一个女孩在桌子两边坐着，男孩看起来像是在面试或者询问女"
+  "reason": "图片中两个人相互拥抱的形象可以联想到“共同”的含义，符合单词'joint'的常见"
+ },
+ "journey": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一条蜿蜒的道路和远处的山脉，以及一个人在旅途中行走，能够帮助学习者联想"
+ },
+ "judge": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的人物穿着法官袍，佩戴着典型的法官饰品，有助于联想到'judge'作为名词"
+ },
+ "judgement": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的法槌和天平与司法判决相关，有助于学习者联想到'judgement'的常见"
+ },
+ "july": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "june": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "junior": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "just": {
   "fit": 80,
   "ok": true,
-  "reason": "天平代表公正和公平，与'just'作为副词时的含义“刚刚”没有直接联系，但可以联"
+  "reason": "图片中的天平与公正、公平的概念相关联，可以帮助学习者联想到'just'作为副词时"
  },
  "justice": {
   "fit": 80,
@@ -1225,9 +2240,29 @@
   "reason": "图片展示了三个品牌的名称和成立时间，其中一个是Justice，这可以帮助学习者将"
  },
  "justify": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的积木排列整齐，与单词'justify'的含义相呼应，有助于学习者联想到整"
+ },
+ "keep": {
   "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义不相关"
+  "reason": "无图"
+ },
+ "ken": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "kind": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "lab": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "labor": {
   "fit": 80,
@@ -1239,130 +2274,345 @@
   "ok": true,
   "reason": "图中显示了一个实验室的场景，有助于学习者联想到'laboratory'的常见含义"
  },
+ "language": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "lead": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "leading": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "learn": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "learned": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "learning": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "least": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "less": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "life": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "lightning": {
   "fit": 90,
   "ok": true,
   "reason": "图片展示了闪电的自然现象，与中国学习者熟悉的闪电概念相符"
+ },
+ "like": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "likely": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "link": {
   "fit": 80,
   "ok": true,
   "reason": "图中人物为《塞尔达传说》中的林克，与“link”有直接关联"
  },
+ "list": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "literary": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "live": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "living": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "local": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "loose": {
   "fit": 60,
   "ok": true,
-  "reason": "图片中的船似乎没有系缆绳，可以联想到“松的”含义"
+  "reason": "图片中的船似乎没有系缆绳，可以联想到‘松的’含义"
  },
  "loosen": {
   "fit": 80,
   "ok": true,
   "reason": "图片通过直观的画面展示了'loose'作为形容词的含义，即不紧绷或不牢固的状态，"
  },
- "lower": {
-  "fit": 60,
+ "love": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片展示了一艘在海洋上航行的船，与单词'lower'的含义没有直接关联"
+  "reason": "无图"
+ },
+ "lower": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "lucky": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "major": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "male": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "manage": {
   "fit": 80,
   "ok": true,
-  "reason": "图片通过人物与单词MANAGE的结合，形象地展示了管理的概念。"
+  "reason": "图片通过人物与单词“MANAGE”互动的场景，直观地展示了管理的概念，有助于学习"
  },
  "management": {
   "fit": 80,
   "ok": true,
-  "reason": "图中展示了办公室环境，有电脑、图表和办公桌等元素，符合‘管理’的场景"
+  "reason": "图中展示了办公室环境，有电脑、图表和办公桌等元素，符合'管理'的场景"
  },
  "manager": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的角色穿着类似经理的服装，有助于联想到‘经理’的含义"
+  "reason": "图片中的人物穿着西装打着领带，手持指挥棒，背景为浅色。这与中国学习者对‘经理’这"
+ },
+ "mark": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "market": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "martial": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "mask": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一个戴着口罩的人，这可以帮助中国学习者联想到‘mask’这个词的常见"
+  "reason": "图片中展示了一个戴着口罩的人，这直接关联到了'mask'这个词的常见含义——防护"
  },
  "mature": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一位看起来成熟的女性，这有助于学习者联想到'mature'的成熟含义"
+  "reason": "图片中展示了一位看起来成熟的女性，这可以帮助中国学习者联想到'mature'的常"
+ },
+ "meals": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "meaning": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "measures": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "medical": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "meet": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "mend": {
-  "fit": 60,
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中展示了一只手正在缝补一只泰迪熊，这直接与'mend'作为动词的含义“修理”"
+ },
+ "mental": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片展示了一艘船在海上，与‘ mend’ 这个单词的含义没有直接关联"
+  "reason": "无图"
  },
  "merit": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中有几只可爱的猫咪，它们看起来都很开心和友善。这种场景可以让人联想到‘优点’"
+  "reason": "图片中有几只可爱的猫咪，它们身上都有铃铛和领结等装饰品，这些装饰品可以被视为一种"
  },
  "merry": {
   "fit": 80,
   "ok": true,
-  "reason": "通过圣诞节祝福语和例句帮助理解"
+  "reason": "图中展示了一个充满节日气氛的场景，人们穿着厚重的冬装，街道上挂满了彩灯，背景中有"
+ },
+ "miles": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "million": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "modern": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "moist": {
   "fit": 60,
   "ok": false,
-  "reason": "图片中的草莓可能让学习者联想到‘新鲜’或‘多汁’，但与‘微湿的’这一含义关联不大"
+  "reason": "图片中的草莓可能让学习者联想到水分较多的水果，但与‘微湿的’这一含义关联不够直接"
  },
  "moisture": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中有雨水和植物，可以联想到水分"
+ },
+ "money": {
   "fit": 0,
   "ok": false,
-  "reason": "图片内容与单词含义不相关"
+  "reason": "无图"
  },
  "moonlight": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图中狼仰头望向明亮的月亮，符合月光的概念"
+ },
+ "mother": {
   "fit": 0,
   "ok": false,
-  "reason": "图片与单词无关联"
+  "reason": "无图"
  },
  "mount": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中显示一个小孩骑在马上，可以联想到'mount'作为动词时的含义是‘登上’。"
+  "reason": "图片中显示一个小孩骑在马上，可以联想到'mount'这个词表示‘登上’的含义。"
  },
  "mountain": {
   "fit": 90,
   "ok": true,
   "reason": "图片中是一座雪山，符合'mountain'（山）的含义"
  },
- "mutual": {
+ "move": {
   "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义不相关"
+  "reason": "无图"
  },
- "nearby": {
+ "mutual": {
   "fit": 80,
   "ok": true,
-  "reason": "树下的长椅和周围的绿色植物让人联想到‘附近’的概念。"
+  "reason": "图片展示了两个人互相赠送礼物和花朵的场景，可以联想到'相互的'含义。"
+ },
+ "natural": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "nearby": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "nearly": {
   "fit": 80,
   "ok": true,
   "reason": "图片中的两个圆圈代表“almost”和“nearly”，这两个词在意思上非常接近"
  },
- "nonsense": {
+ "newly": {
   "fit": 0,
   "ok": false,
-  "reason": "图片为纯黑色背景，没有直观的画面或者相关联的信息"
+  "reason": "无图"
+ },
+ "nonsense": {
+  "fit": 60,
+  "ok": true,
+  "reason": "拼图的碎片可以象征无序或不相关的部分组合在一起，这与‘胡说’或‘废话’的概念相呼"
+ },
+ "number": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "occupy": {
   "fit": 80,
   "ok": true,
   "reason": "图片中显示了一大群人聚集在一起，这可以与中国学习者熟悉的“占领”一词相关联，帮助"
  },
+ "october": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "office": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "officer": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一名身穿制服、佩戴徽章和帽子的军官，与单词 'officer' 的常"
+  "reason": "图片中展示了一名身穿制服、佩戴徽章和帽子的军官，与单词'officer'的含义相"
  },
  "official": {
   "fit": 80,
   "ok": true,
   "reason": "图片中的红色印章图案和“IT'S OFFICIAL”字样可以帮助中国学习者联想到"
+ },
+ "once": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "open": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "others": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "outdoors": {
   "fit": 80,
@@ -1370,29 +2620,59 @@
   "reason": "图片展示了户外的自然风景，有助于学习者联想到‘outdoors’的常见含义。"
  },
  "outward": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片中的箭头指向外部，与单词'outward'的含义相符"
- },
- "owe": {
   "fit": 0,
   "ok": false,
-  "reason": "图片内容与单词含义无直接关联"
+  "reason": "无图"
+ },
+ "owe": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中展示了两只手在处理一张纸和硬币的场景，这可以与中国学习者熟悉的‘欠款’概念"
+ },
+ "pain": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "painful": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "parents": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "part": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "passion": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的文字“人生就是要充满 Passion”能够帮助中国学习者联想到单词“Pa"
+  "reason": "图片中的文字“人生就是要充满 Passion”能够帮助中国学习者联想到单词'Pa"
  },
  "passionate": {
   "fit": 80,
   "ok": true,
   "reason": "图中人物表现出热情和激动的表情，符合'passionate'的含义"
  },
+ "past": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "pat": {
   "fit": 80,
   "ok": true,
   "reason": "图片中的人物在空中跳跃，可能暗示着轻松、愉快和简单的氛围，这与单词 'pat' "
+ },
+ "patterns": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "peas": {
   "fit": 80,
@@ -1402,87 +2682,282 @@
  "peasant": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了几个穿着传统服装的人，其中一个人在跳舞，其他人坐在桌子旁喝酒和吃东西"
+  "reason": "图片中展示了穿着传统服装的人们在乡村环境中聚集的场景，有助于联想到‘农夫’或‘乡"
+ },
+ "percent": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "personal": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片中的单词'personal'和其释义清晰可见，有助于学习者理解其含义。"
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的单词 'personal' 没有直观的画面辅助记忆，且没有显示其常见含义"
+ },
+ "pet": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "philosophy": {
   "fit": 80,
   "ok": true,
   "reason": "图片展示了单词'philosophy'及其定义，有助于学习者理解其含义。"
  },
+ "physical": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "pine": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "place": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "places": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "plan": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "planning": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "please": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "plot": {
-  "fit": 80,
+  "fit": 60,
   "ok": true,
-  "reason": "图表展示了多个散点图，每个图都有一个标题和两个轴标签，这可以帮助学习者联想到'p"
+  "reason": "图片展示了六个不同的折线图，每个图表都显示了随时间变化的某种数据趋势。这些图表可"
  },
  "plough": {
   "fit": 90,
   "ok": true,
-  "reason": "图片展示了一名男子正在使用犁耕地，直观地展示了'plough'作为农具和动词的含"
+  "reason": "图片展示了一名男子正在使用犁耕地，直观展示了'plough'作为名词和动词的含义"
  },
  "plunge": {
   "fit": 80,
   "ok": true,
   "reason": "图片中的箭头指向下方，与单词“plunge”的含义相符，有助于学习者联想到“纵身"
  },
+ "policy": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "poor": {
   "fit": 80,
   "ok": true,
   "reason": "图片中的碗和袋子可能让学习者联想到贫穷的状态"
  },
+ "popular": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "popularity": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "positive": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "possible": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "post": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "postage": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的邮票和信封与邮费相关"
+  "reason": "图片中展示了邮票和信封，能够帮助学习者联想到邮费的概念"
+ },
+ "potential": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "poverty": {
-  "fit": 50,
+  "fit": 80,
+  "ok": true,
+  "reason": "图中展示了一只破旧的鞋子、一个陶碗和一个狗屋，这些元素可以与中国学习者通常对贫穷"
+ },
+ "power": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片与单词的含义关联不明显"
+  "reason": "无图"
+ },
+ "practice": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "praise": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一群人鼓掌的场景，能够帮助中国学习者联想到‘称赞’、‘赞美’等积极正"
+  "reason": "图片中展示了一群人鼓掌的场景，能够帮助中国学习者联想到‘称赞’、‘赞美’等含义"
  },
  "precise": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了精确度的计算公式和概念解释"
+  "reason": "图片展示了精确度的计算方法和相关概念，有助于理解'precise'表示'精确的,"
  },
  "precisely": {
-  "fit": 50,
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一个人在用放大镜观察齿轮，这可以联想到“精确”的概念，有助于记忆单词'"
+ },
+ "prefer": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义不相关"
+  "reason": "无图"
  },
  "present": {
-  "fit": 60,
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的人物正在挥手打招呼，可以联想到赠送礼物时的场景，有助于记忆单词的含义。"
+ },
+ "pressure": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片展示了一个挥手的小男孩，与单词'present'的含义关联不大"
+  "reason": "无图"
  },
  "prevent": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的单词'PREVENTION!'与单词'prevent'相关联，有助于学习"
+  "reason": "图片中有一个卡通人物正在说‘PREVENTION!’，这个词与预防、阻止相关，符"
  },
- "prize": {
+ "principle": {
   "fit": 0,
   "ok": false,
-  "reason": "图片内容与单词含义不相关"
+  "reason": "无图"
+ },
+ "prize": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中有转盘和礼物盒，符合奖品的概念"
+ },
+ "probably": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "problem": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "process": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "products": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "professional": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "prohibit": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中有一个喇叭和“禁止”的字样，可以与中国学习者已有的知识相联系，帮助他们理解"
+  "reason": "图片中有一个喇叭和“PROHIBITED”字样，可以联想到禁止的意思"
+ },
+ "project": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "promote": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "proof": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "property": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "protect": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "protection": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "prove": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "provide": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "providing": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "public": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "quality": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "quarrel": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "race": {
   "fit": 80,
   "ok": true,
   "reason": "图片展示了一场赛车比赛，能够帮助学习者联想到‘race’作为‘赛跑’的含义"
+ },
+ "railway": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "raise": {
   "fit": 80,
@@ -1507,12 +2982,37 @@
  "reactor": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一个反应堆的核心部件，有助于学习者联想到'反应堆'的含义。"
+  "reason": "图片展示了一个反应堆的一部分，有助于学习者联想到'反应堆'的含义"
+ },
+ "read": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "readers": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "reading": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "real": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "rear": {
   "fit": 80,
   "ok": true,
   "reason": "图片展示了一个汽车尾灯的特写，尾灯位于车辆的后部，与单词'rear'的含义相符。"
+ },
+ "reason": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "receipt": {
   "fit": 80,
@@ -1522,12 +3022,17 @@
  "receive": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一个礼物盒被递送的场景，这与中国学习者通常理解的'receive'（"
+  "reason": "图片中展示了一个礼物盒从一个手传递到另一个手的场景，这可以与中国学习者熟悉的收到"
  },
  "receiver": {
   "fit": 80,
   "ok": true,
   "reason": "图片展示了无线接收器的内部结构和工作原理，有助于学习者理解'receiver'作"
+ },
+ "recent": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "reception": {
   "fit": 80,
@@ -1537,47 +3042,87 @@
  "recover": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一个数据恢复软件的界面，直观地展示了数据恢复的功能和过程，有助于学习者"
+  "reason": "图片展示了一个数据恢复软件的界面，直观地展示了如何通过软件来恢复误删除的文件、误"
  },
  "recovery": {
-  "fit": 60,
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的叶子图案和治愈、复苏的概念相关联，有助于学习者将'healing'与'r"
+ },
+ "reduce": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "reason": "无图"
  },
  "reflect": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片展示的是Reflect提供的静态方法列表，与单词'reflect'的含义无直"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的湖泊反射了山脉和树木，直观地展示了'reflect'（反射）的含义"
  },
  "reflection": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了两个小孩坐在地上面对面，背景有窗户和阳光。这可以让人联想到反射的概念，"
+  "reason": "图片展示了两个小孩坐在地上面对面，背景有窗户和阳光。这可以让人联想到‘反射’的概"
+ },
+ "related": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "relationship": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "relax": {
-  "fit": 80,
+  "fit": 90,
   "ok": true,
-  "reason": "图片中展示了一个孩子在吊床上放松的场景，这与中国学习者通常对'relax'的理解"
+  "reason": "图片中展示了一个孩子在吊床上放松的场景，与单词'relax'的含义相符"
+ },
+ "renowned": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "reply": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片内容与单词含义关联不大"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的信封和箭头可以让人联想到回复邮件的场景，有助于记忆单词 'reply' "
  },
  "represent": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片展示了一座红色的小屋和周围的自然风景，与单词'represent'的含义没有"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的人物举着旗帜，可以联想到‘代表’的含义"
  },
  "representative": {
   "fit": 60,
   "ok": true,
-  "reason": "图片中的西兰花和葱可以联想到'representative'这个词的含义，因为它"
+  "reason": "图片中的西兰花和葱可以象征性地代表蔬菜，而‘representative’作为‘"
+ },
+ "required": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "research": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "reservoir": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "resources": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "response": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了两个孩子正在阅读一本书，这可以与中国学习者的经验产生共鸣，因为许多人都"
+  "reason": "图片中的字符和人物形象可以引导学习者联想到单词“response”的含义"
  },
  "responsibility": {
   "fit": 80,
@@ -1587,12 +3132,17 @@
  "responsible": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的单词“Responsibility”与“responsible”同根，有"
+  "reason": "图片中的单词“Responsibility”与目标单词“responsible”"
  },
  "rest": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的海豚形象可能与‘rest’的休息含义相关联"
+  "reason": "图片中的海豚形象可能与‘rest’的含义相关联，因为海豚通常与海洋和放松有关。"
+ },
+ "reward": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "rich": {
   "fit": 80,
@@ -1602,37 +3152,42 @@
  "rise": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的单词'Rise'与太阳升起的概念相关联，这可以帮助学习者联想到其常见的含"
+  "reason": "图片中的单词'Rise'与太阳升起的概念相关联，这可以帮助中国学习者联想到其常见"
+ },
+ "risk": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "road": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一条道路，有助于学习者联想到'road'的常见含义"
+  "reason": "图片展示了一条道路，能够帮助学习者联想到'road'的常见含义"
  },
  "routine": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片展示的是一个日记应用的界面，虽然与日常习惯有关，但未能直接关联到单词 'ro"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的闹钟和清单可以联想到日常生活中的例行公事"
  },
  "rush": {
-  "fit": 60,
+  "fit": 80,
   "ok": true,
-  "reason": "图片中有一些与时间相关的元素，如时钟和大脑，可以与中国学习者的经验产生联系，帮助"
+  "reason": "图片中有与时间相关的元素，如时钟和大脑，可以联想到匆忙或紧急的情况，有助于理解单"
  },
  "sail": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中有多个帆船在海上航行的场景，能够帮助学习者联想到‘航行’和‘驾驶帆船’的含"
+  "reason": "图片中有多个帆船在海上航行的场景，能够帮助中国学习者联想到‘航行’和‘驾驶帆船’"
  },
  "sailor": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中有船和海洋，与'sailor'（水手）相关"
+  "reason": "图片中有船和海洋，与'sailor'（水手）相关联"
  },
  "salt": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中用盐粒拼写出“Salt”一词，直观且相关"
+  "reason": "图片中用盐粒拼出了单词“Salt”，直观地展示了单词的含义，有助于学习者联想到其"
  },
  "satisfaction": {
   "fit": 80,
@@ -1642,12 +3197,12 @@
  "satisfactory": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的小女孩看起来很开心和满足，这可以与中国学习者的情感联系在一起，帮助他们联"
+  "reason": "图片中的小女孩和两个小生物看起来很开心，这可以与中国学习者对“令人满意”的含义进"
  },
  "satisfy": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了单词'satisfy'及其形容词和副词形式，有助于学习者理解其含义。"
+  "reason": "图片中有直观的画面和相关的文字解释，有助于学习者理解单词的含义。"
  },
  "scare": {
   "fit": 80,
@@ -1657,7 +3212,12 @@
  "scared": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中女孩的表情和姿势可以与中国学习者通常对“害怕”的反应相联系"
+  "reason": "图片中显示一个看起来害怕的小女孩，这与中国学习者的经验匹配，可以帮助他们联想到'"
+ },
+ "scenery": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "schedule": {
   "fit": 80,
@@ -1669,100 +3229,210 @@
   "ok": true,
   "reason": "图片展示了Schema文档作为模式文档的概念，可以帮助学习者理解'scheme'"
  },
+ "school": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "science": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "scissors": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了剪刀的外观，有助于学习者联想到其常见含义。"
+  "reason": "图片展示了剪刀的特写，有助于学习者联想到'剪刀'这一工具"
  },
  "scream": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中有一个穿着黑色连帽衫的人站在一个红色的背景前，手里拿着一把刀。这种场景通常"
+  "reason": "图片中显示了一个穿着黑色连帽衫的人站在一个红色的背景前，手里拿着一把刀。这种场景"
  },
  "screen": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一个屏幕，可以帮助学习者联想到单词'screen'的常见含义。"
+  "reason": "图片中显示了一个屏幕，这可以帮助中国学习者联想到'屏幕'的含义。"
+ },
+ "see": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "seeing": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "send": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "senior": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的人物穿着正式服装，手持红酒杯，符合‘高级’的含义"
+  "reason": "图中人物穿着正式西装，手持红酒杯，符合‘高级’的含义"
  },
  "sense": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了五种感官，有助于学习者联想到'sense'这个词的常见含义。"
+  "reason": "图片展示了五种感官器官，有助于学习者联想到单词'sense'的含义"
  },
  "sensible": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了高度敏感的人的特点，这些特点与'sensible'的含义有一定的关联性"
+  "reason": "图片展示了高度敏感人群的特点，这些特点与‘明智’和‘合情理’的概念相关联。"
  },
  "sensitive": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的人物似乎在因为冷而发抖，这与'sensitive'（敏感的）这个词的含义"
+  "reason": "图片中的人物似乎因为吃冰淇淋而感到牙疼，这可以与中国学习者已有的经验相关联，帮助"
  },
  "sent": {
+  "fit": 80,
+  "ok": true,
+  "reason": "鸽子叼着信封的画面可以让人联想到'send'（发送）的动作，有助于记忆其作为‘发"
+ },
+ "service": {
   "fit": 0,
   "ok": false,
-  "reason": "图片与单词 'sent' 无关"
+  "reason": "无图"
+ },
+ "set": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "severe": {
-  "fit": 50,
+  "fit": 60,
   "ok": false,
-  "reason": "图片展示了一艘船在平静的海面上航行的场景，与‘严重’的含义没有直接关联"
+  "reason": "图片中的尺子可能让学习者联想到'severe'作为'严格'的含义，但未能直接关联"
  },
  "shame": {
   "fit": 80,
   "ok": true,
-  "reason": "图片通过卡通形象展示了‘羞’的含义"
+  "reason": "图片中的人物表情和场景可以与中国学习者熟悉的羞愧、尴尬的情感相关联"
+ },
+ "sheet": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "shell": {
   "fit": 80,
   "ok": true,
   "reason": "图片展示了Shell终端、Bash和系统内核的关系，有助于理解Shell作为操作"
  },
- "shoulder": {
+ "shift": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "shopping": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "shortcoming": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了肩膀的解剖结构，有助于学习者联想到' shoulder '这个词的常见"
+  "reason": "图片展示了不同高度的彩色立方体，可以联想到‘缺点’或‘短处’的概念。"
+ },
+ "shoulder": {
+  "fit": 90,
+  "ok": true,
+  "reason": "图片展示了肩膀的解剖结构，有助于学习者联想到' shoulder '的常见含义。"
+ },
+ "show": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "shower": {
   "fit": 90,
   "ok": true,
-  "reason": "图片中有一个淋浴间，可以帮助学习者联想到单词的常见含义。"
+  "reason": "图片中展示了淋浴设施，有助于学习者联想到单词的常见含义。"
  },
  "sight": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的大眼睛和微笑表情可以与中国学习者对'sight'一词的常见含义产生关联"
+  "reason": "图片中的大眼睛和微笑表情可以与中国学习者熟悉的“视力”概念相关联，帮助他们记住单"
  },
  "sightseeing": {
-  "fit": 80,
+  "fit": 90,
   "ok": true,
-  "reason": "图片展示了两个人在欣赏城市风景，符合'sightseeing'（观光）的含义"
+  "reason": "图片展示了两个人在欣赏城市风景，符合'sightseeing'的含义"
  },
  "silk": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一块丝绸布料，能够帮助学习者联想到'丝绸'这一含义。"
+  "reason": "图片展示了一块丝绸布料，能够帮助学习者联想到'蚕丝'和'丝绸'的含义"
+ },
+ "similar": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "simulated": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "sit": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "skills": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "skin": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "sleep": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "slight": {
   "fit": 60,
-  "ok": false,
-  "reason": "图片展示的是一个人在玩纸牌游戏，与单词'slight'的含义没有直接关联"
+  "ok": true,
+  "reason": "图片中的风景画可以让人联想到‘轻微’或‘微不足道’的感觉，从而帮助学习者理解's"
  },
  "slightly": {
   "fit": 80,
   "ok": true,
-  "reason": "通过灯光的比喻帮助记忆"
+  "reason": "通过灯光的形象化比喻帮助记忆"
+ },
+ "smart": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "smash": {
-  "fit": 50,
+  "fit": 80,
+  "ok": true,
+  "reason": "西瓜被砸开的场景与'smash'（打碎）的含义相关"
+ },
+ "soap": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "reason": "无图"
+ },
+ "social": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "software": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "soil": {
   "fit": 80,
@@ -1772,10 +3442,25 @@
  "solar": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的太阳能板和太阳直接关联了'solar'这个词的含义"
+  "reason": "图片展示了太阳能板和太阳，有助于联想到‘太阳能’的概念"
+ },
+ "sometimes": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "special": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "spend": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "sphere": {
-  "fit": 80,
+  "fit": 90,
   "ok": true,
   "reason": "图片展示了一个红色的球体和一个六边形的几何图形，能够帮助学习者联想到'spher"
  },
@@ -1790,34 +3475,49 @@
   "reason": "图片中的图案是一只猪，与单词'spite'的含义相关联，可以帮助学习者联想到恶意"
  },
  "split": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片展示了一个城市景观，与单词'split'的含义没有直接关联"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的香蕉被分成两半，与中国学习者常见的“banana split”甜点的联想"
  },
  "spoil": {
-  "fit": 50,
+  "fit": 80,
+  "ok": true,
+  "reason": "苹果被破坏了"
+ },
+ "sports": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片展示了一个产品广告，与单词 'spoil' 的含义关联不大"
+  "reason": "无图"
  },
  "spread": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的“SPREAD”和“移动数字传媒”可以帮助学习者联想到这个词的含义是“传"
+  "reason": "图片中的英文单词 'SPREAD' 和中文解释 '移动数字传媒' 可以帮助学习者"
+ },
+ "spring": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "square": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的图形和单词直接相关，有助于学习者通过视觉联想记住‘square’的含义。"
+  "reason": "图片展示了一个正方形的标志和单词'square'，有助于学习者通过视觉联想记住其"
  },
  "stability": {
   "fit": 60,
   "ok": false,
-  "reason": "图片展示了一棵树，但与单词 'stability' 的直接关联不明显"
+  "reason": "图片展示了一棵树，但与单词 'stability' 的常见含义没有直接关联"
  },
  "stable": {
   "fit": 60,
   "ok": false,
-  "reason": "图片展示的是三个孩子在玩耍的场景，与单词'stable'的含义没有直接关联"
+  "reason": "图片展示的是三个孩子在玩耍的场景，与单词 'stable' 的常见含义没有直接关"
+ },
+ "stadium": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "stage": {
   "fit": 80,
@@ -1827,42 +3527,102 @@
  "stand": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一个展位，可以联想到‘站’的含义"
+  "reason": "图片展示了一个展位，可以联想到'stand'作为名词时的意思，即‘立场’或‘看台"
  },
  "starve": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中有一碗粥和一只饥饿的小鸟，能够帮助中国学习者联想到‘挨饿’的含义。"
+ },
+ "statement": {
   "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义不相关"
+  "reason": "无图"
+ },
+ "stay": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "steady": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了四个人在平衡木上保持平衡的场景，这可以与中国学习者已知的“steady"
+  "reason": "图片展示了四个人在平衡木上保持平衡的场景，可以联想到‘稳定的’和‘平稳的’含义。"
+ },
+ "still": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "store": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "stores": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "straight": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "stream": {
-  "fit": 50,
+  "fit": 90,
+  "ok": true,
+  "reason": "图片展示了一条小溪，与单词 'stream' 的常见含义相符"
+ },
+ "strong": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片中包含多个游戏封面，与单词 'stream' 的常见含义关联不明显"
+  "reason": "无图"
  },
  "struggle": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
- },
- "sturdy": {
   "fit": 80,
   "ok": true,
-  "reason": "书桌上的书籍排列整齐且稳固，可以联想到‘强健的’和‘结实的’含义。"
+  "reason": "图片中蚂蚁努力搬动树叶的场景可以与中国学习者联想到'努力'和'挣扎'的含义相关联"
+ },
+ "student": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "study": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "sturdy": {
+  "fit": 60,
+  "ok": true,
+  "reason": "书桌稳固"
  },
  "sugar": {
   "fit": 80,
   "ok": true,
   "reason": "图片中有白糖和药片，可以帮助学习者联想到‘糖’的含义"
  },
+ "suggestion": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "suicide": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "summer": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "sunlight": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一个相机镜头，可以让人联想到阳光透过镜头的光线，从而与'sunlig"
+  "reason": "图片中展示了一个相机镜头，可以让人联想到阳光透过镜头拍摄的场景，从而与'sunl"
  },
  "sunrise": {
   "fit": 90,
@@ -1879,10 +3639,20 @@
   "ok": true,
   "reason": "图片中有一个明亮的太阳图案和单词'sunshine'，这有助于学习者联想到阳光。"
  },
- "swear": {
-  "fit": 60,
+ "supply": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片中的场景与单词 'swear' 的常见含义没有直接关联"
+  "reason": "无图"
+ },
+ "sustainable": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "swear": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中有一只手放在一本打开的书上，可以联想到发誓和书本上的誓言相关"
  },
  "sweat": {
   "fit": 80,
@@ -1895,24 +3665,44 @@
   "reason": "图片展示了一件毛衣，可以帮助学习者联想到单词 'sweater' 的常见含义。"
  },
  "sweep": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的卡通形象手持扫帚和簸箕，直观地展示了打扫卫生的场景，有助于学习者联想到'"
  },
  "sweet": {
   "fit": 80,
   "ok": true,
   "reason": "图片中有各种颜色的糖果，能够帮助学生联想到‘甜品’的含义"
  },
- "tap": {
-  "fit": 50,
+ "symbol": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片中没有与'tap'相关的直观元素"
+  "reason": "无图"
+ },
+ "system": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "tap": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一只手正在轻敲手机屏幕，这直接对应了'tap'作为动词的含义，即轻击或"
+ },
+ "tea": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "tear": {
   "fit": 80,
   "ok": true,
   "reason": "图片中的泪水与单词'tear'的含义相关联"
+ },
+ "technology": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "tense": {
   "fit": 80,
@@ -1927,57 +3717,127 @@
  "thankful": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了两个人拥抱的场景，其中一个人拿着花和书，背景中有鲜花装饰，这些元素都"
+  "reason": "图片中展示了两个人拥抱的场景，其中一个人拿着花和书，背景温馨，有助于联想到‘感谢"
  },
  "thirsty": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的人物似乎处于一个充满烟雾和火光的环境中，这可能让人联想到口渴或渴望的状态"
+  "reason": "图片中的人物似乎处于一个充满烟雾和火光的环境中，这可能会让学习者在脑海中联想到口"
+ },
+ "though": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "threat": {
   "fit": 80,
   "ok": true,
-  "reason": "通过图画和助记法帮助理解"
+  "reason": "通过图画和文字解释帮助理解单词含义"
  },
  "threaten": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片展示的是一个穿着橙色外套、戴着帽子的小动物形象，与单词'threaten'的"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的小女孩表情看起来有些害怕和担忧，这与单词'threaten'的含义相符。"
  },
- "throw": {
+ "three": {
   "fit": 0,
   "ok": false,
-  "reason": "图片内容与单词含义不相关"
+  "reason": "无图"
+ },
+ "throw": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一个小孩正在扔篮球的场景，能够帮助学习者联想到'throw'的投掷含义"
  },
  "thrust": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片展示了一艘船在海面上行驶的场景，与单词'thrust'的含义没有直接关联"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片展示了一名击剑运动员进行刺击的动作，可以与中国学习者熟悉的击剑运动联系起来，"
  },
  "thunder": {
   "fit": 80,
   "ok": true,
-  "reason": "图中闪电与英文单词'thunder'相关联，能够帮助学习者联想到其常见含义"
+  "reason": "图片展示了闪电和雷声的场景，能够帮助学习者联想到‘thunder’的常见含义。"
  },
- "torch": {
+ "title": {
   "fit": 0,
   "ok": false,
-  "reason": "图片内容与单词无关"
+  "reason": "无图"
+ },
+ "today": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "too": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "topic": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "torch": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的火焰和木柴可以帮助中国学习者联想到单词'torch'的含义，因为火炬通常"
  },
  "tour": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了雪山和两个人在雪地里玩耍的场景，可以联想到旅游和游览的含义。"
+  "reason": "图片展示了在雪山上滑雪的场景，可以联想到旅游和游览的含义。"
+ },
+ "tourism": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "tourist": {
-  "fit": 90,
+  "fit": 80,
   "ok": true,
-  "reason": "图中展示了多个游客在著名地标前拍照的场景，直观地体现了‘游客’的含义。"
+  "reason": "图中展示了多个游客在著名景点前拍照的场景，符合'tourist'作为游客的含义"
+ },
+ "tourists": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "trade": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "traditional": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "training": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "translate": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "travel": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "tree": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "trial": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一个法庭的场景，这与单词'trial'作为名词时的含义“审判”非常相"
+  "reason": "图片中展示了一个法庭场景，与单词'trial'的含义相关联"
  },
  "triangle": {
   "fit": 80,
@@ -1987,77 +3847,127 @@
  "trip": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了与旅行相关的场景，有助于学习者联想到单词' trip '的常见含义。"
+  "reason": "图片展示了与旅行相关的场景，有助于学习者联想到单词' trip' 的旅行含义"
  },
  "trouble": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一个卡通人物正在检查一辆车的引擎盖，这可以与中国学习者在遇到“tro"
+  "reason": "图片中显示一个人正在修理汽车引擎盖打开的情景，这可以与中国学习者熟悉的“修理车子"
  },
  "trust": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了一只手正在触摸字母'TRUST'，这可以引导学习者在看到这个词时联想"
+  "reason": "图片中展示了一只手正在触摸字母'TRUST'，这可以引导学习者联想到信任的概念。"
+ },
+ "two": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "type": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "types": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "undergo": {
   "fit": 60,
-  "ok": true,
-  "reason": "图片中的船只在海上航行，可以联想到经历、承受某种过程或挑战的含义。"
+  "ok": false,
+  "reason": "图片展示了一艘船在海面上航行的场景，与单词'undergo'的含义没有直接关联。"
  },
  "underneath": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中显示了一个女人和一个小孩在床下，这可以帮助学习者联想到'underneat"
+  "reason": "图片中显示了一个女人和一个小孩在床下，这可以用来帮助学生理解'underneat"
  },
- "undertake": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
- },
- "uneasy": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
- },
- "unjustified": {
+ "understand": {
   "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义无关联"
+  "reason": "无图"
  },
- "up-to-date": {
+ "understanding": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "undertake": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "uneasy": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中的电影《Up》展示了现代和最新的元素"
+  "reason": "图片中人物的表情符合'心神不安的, 忧虑的'这一含义"
+ },
+ "unjustified": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的箭头和红色的叉号未能直接关联到'未被证明为正当的, 不合理的'这一含义"
+ },
+ "up-to-date": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片与单词含义关联不明显"
  },
  "upset": {
   "fit": 80,
   "ok": true,
-  "reason": "图中人物表情和动作可以让人联想到情绪上的困扰或不愉快，有助于记忆单词'upset"
+  "reason": "图中人物表情和动作可以联想到'心烦'的含义"
+ },
+ "usually": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "vacation": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一个海滩度假的场景，有助于学习者联想到假期和休闲的概念。"
+  "reason": "图片展示了一个海滩度假的场景，有助于学习者联想到假期和休闲的概念"
  },
  "vanish": {
   "fit": 80,
   "ok": true,
-  "reason": "图中人物似乎正在消失，与单词 'vanish' 的含义相符"
+  "reason": "图中人物消失在斗篷中，与单词'vanish'的含义相符"
+ },
+ "vocational": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "voyage": {
   "fit": 80,
   "ok": true,
   "reason": "图片展示了多个世界著名的地标性建筑和飞行器，能够帮助学习者联想到旅行和航行的概念"
  },
+ "walking": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "wander": {
   "fit": 80,
   "ok": true,
   "reason": "图片展示了一个孩子在森林小径上漫步的场景，与单词‘wander’的含义相符。"
  },
+ "water": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "waterproof": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "weak": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了一个正在举重的人，表情吃力，汗流浃背，这与中国学习者熟悉的“虚弱”的含"
+  "reason": "图片展示了一个看起来很虚弱的人正在举重物，这与中国学习者通常对'weak'的理解"
  },
  "weakness": {
   "fit": 80,
@@ -2067,22 +3977,37 @@
  "wealth": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中有大量硬币，可以联想到财富的概念"
+  "reason": "图片中展示了一堆硬币，可以联想到财富的概念"
  },
  "wealthy": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中有大量纸币和一个人张开双臂的形象，能够帮助学习者联想到财富和富有的概念"
+  "reason": "图片中有钱雨和穿风衣的人，能够帮助学习者联想到财富和有钱的概念"
  },
  "wear": {
   "fit": 80,
   "ok": true,
   "reason": "图片展示了一个人在穿衣服和戴领带的场景，这可以帮助学习者联想到'wear'作为动"
  },
+ "well": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "western": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
  "wet": {
   "fit": 80,
   "ok": true,
   "reason": "图片中有一只小猫在雨水中玩耍，这可以帮助学习者联想到‘wet’这个词与潮湿、下雨"
+ },
+ "whether": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "whip": {
   "fit": 80,
@@ -2090,188 +4015,73 @@
   "reason": "图片展示了一个小孩在玩跳绳，绳子在空中快速移动，符合'快速移动'的含义"
  },
  "wide": {
-  "fit": 0,
-  "ok": false,
-  "reason": "图片中没有与单词 'wide' 相关的内容"
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的孩子张开双臂，与'wide'（宽的）的含义相关联，有助于学习者通过视觉联"
  },
  "widespread": {
   "fit": 80,
   "ok": true,
-  "reason": "图片中展示了许多飞翔在天空中的鸟类，可以联想到这些鸟分布广泛，符合单词 'wid"
+  "reason": "图片中展示了许多飞翔在天空中的鸟类，这种场景可以与中国学习者联想到‘广泛分布’或"
  },
  "width": {
   "fit": 80,
   "ok": true,
-  "reason": "图中显示一个小孩用卷尺测量门的宽度，这直接展示了'width'（宽度）的含义。"
+  "reason": "图片展示了一个小孩用卷尺测量门的宽度，直观地展示了'width'的含义"
+ },
+ "wind": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
  },
  "wool": {
   "fit": 80,
   "ok": true,
-  "reason": "图片展示了羊毛材质的纺织品，有助于学习者联想到'wool'的实际外观和用途。"
+  "reason": "图片展示了羊毛材质的纺织品，有助于学习者联想到'wool'的常见含义。"
  },
- "ability": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图中展示了多种能力和技能的图标，有助于联想到'ability'的含义"
- },
- "able": {
-  "fit": 60,
-  "ok": true,
-  "reason": "图片中的柳树可能让学习者联想到'能够'地生长和摇摆"
- },
- "accomplishment": {
-  "fit": 50,
-  "ok": false,
-  "reason": "图片展示了一架飞机，与单词 'accomplishment' 的常见含义没有直接"
- },
- "addition": {
+ "works": {
   "fit": 0,
   "ok": false,
-  "reason": "图片内容与单词 'addition' 无关"
+  "reason": "无图"
  },
- "additional": {
+ "workshop": {
   "fit": 0,
   "ok": false,
-  "reason": "图片与单词无关"
+  "reason": "无图"
  },
- "adventure": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片展示了露营场景，与冒险相关"
- },
- "airline": {
-  "fit": 90,
-  "ok": true,
-  "reason": "图中显示了几架飞机，这可以帮助中国学习者联想到航空公司的概念。"
- },
- "aloud": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片展示的是人体喉部结构，与单词 'aloud' 的常见含义关联不大"
- },
- "amuse": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片展示的是食物，与单词 'amuse' 的含义不直接相关"
- },
- "angle": {
-  "fit": 60,
-  "ok": true,
-  "reason": "图片中有一艘船在海面上行驶，可以联想到'角度'的概念，因为船与海面形成了一个角。"
- },
- "apology": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片中的卡通人物正在道歉，与单词 'apology' 的常见含义相符"
- },
- "approach": {
-  "fit": 80,
-  "ok": true,
-  "reason": "齿轮象征着协作和功能性方法"
- },
- "beast": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片中有一只狮子，可以联想到‘beast’这个词的含义是‘野兽’，符合常见含义"
- },
- "beat": {
-  "fit": 60,
-  "ok": false,
-  "reason": "图片与单词含义关联不明显"
- },
- "bold": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片中的单词'BOLD'与释义'adj. 大胆的, 粗体的'相关，有助于学习者通"
- },
- "bother": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片中的场景展示了一个人在打扰其他人，这与中国学习者熟悉的“bother”一词的"
- },
- "brave": {
-  "fit": 80,
-  "ok": true,
-  "reason": "狮子形象与勇敢的概念相关联"
- },
- "breadth": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片展示了一艘船在广阔的海面上航行，海面非常宽广，这可以帮助学习者联想到‘宽度’"
- },
- "burden": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片中显示一个背着沉重背包的小男孩，这可以与中国学习者已有的经验相联系，帮助他们"
- },
- "cable": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片展示了缆绳，与单词 'cable' 的常见含义相符"
- },
- "calm": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片展示了一个宁静的自然场景，有湖泊、树木和阳光，符合‘calm’作为形容词的意"
- },
- "campaign": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片展示了与'campaign'相关的场景，有助于学习者联想到其作为‘运动’或‘"
- },
- "combine": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片中的联合收割机可以帮助学习者联想到'combine'这个词，因为它展示了不同"
- },
- "competitor": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片中显示了一个键盘和一个铅笔，上面写着'COMPETITOR ANALYSIS"
- },
- "connect": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片展示了多个设备通过线缆连接到一个中心点，符合'连接'的含义"
- },
- "correspond": {
+ "workshops": {
   "fit": 0,
   "ok": false,
-  "reason": "图片内容与单词 'correspond' 无关"
+  "reason": "无图"
  },
- "cotton": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片中的棉花田与单词 'cotton' 的常见含义直接相关"
- },
- "cupboard": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片展示了碗柜的外观设计"
- },
- "despair": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片中人物的表情和姿势能够直观地传达出绝望和痛苦的情感，有助于学习者将视觉信息与"
- },
- "encourage": {
+ "world": {
   "fit": 0,
   "ok": false,
-  "reason": "图片与单词含义不相关"
+  "reason": "无图"
  },
- "exhibit": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片展示了一个展览场景，与单词'exhibit'的常见含义相符"
- },
- "eyesight": {
-  "fit": 80,
-  "ok": true,
-  "reason": "图片中的视力表和眼镜与'eyesight'的含义相关"
- },
- "shortcoming": {
-  "fit": 50,
+ "writing": {
+  "fit": 0,
   "ok": false,
-  "reason": "图片展示了一台笔记本电脑，屏幕上显示着蓝色的光点和线条图案。"
+  "reason": "无图"
+ },
+ "written": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "young": {
+  "fit": 0,
+  "ok": false,
+  "reason": "无图"
+ },
+ "bathe": {
+  "fit": 80,
+  "ok": true,
+  "reason": "图片中的黄色橡皮鸭在装满水的木桶中洗澡，直观地展示了‘bath’和‘洗浴’的概念"
+ },
+ "invent": {
+  "fit": 80,
+  "ok": true,
+  "reason": "灯泡代表创意和想法，可以帮助学习者联想到‘发明’的含义。"
  }
 }

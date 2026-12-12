@@ -1,0 +1,102 @@
+{
+ "achievement": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片与单词含义关联不明显"
+ },
+ "actual": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片展示的是一个台灯，与单词 'actual' 的常见含义关联不大"
+ },
+ "additional": {
+  "fit": 50,
+  "ok": false,
+  "reason": "图片与单词含义关联不明显"
+ },
+ "ahead": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的路标显示‘NEORH’，与单词‘ahead’没有直接关联"
+ },
+ "basic": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片与单词含义关联不明显"
+ },
+ "basis": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片展示的是贝赛思独立学校布鲁克林校区的信息，与单词'basis'的含义关联性不"
+ },
+ "code": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的元素与单词 'code' 的常见含义关联不明显"
+ },
+ "fortunately": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的元素与单词 'fortunately' 的常见含义关联不强"
+ },
+ "fulfill": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片展示了一艘船在蓝色的海面上航行的场景，与单词'fulfill'的含义没有直接"
+ },
+ "fulfillment": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片展示的是一个待办清单，与单词'fulfillment'的含义关联不大"
+ },
+ "immature": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片展示的是成熟的苹果，与'不成熟'的含义相关"
+ },
+ "incident": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的场景与单词'incident'的含义关联不强"
+ },
+ "moist": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的草莓可能让学习者联想到水分较多的水果，但与‘微湿的’这一含义关联不够直接"
+ },
+ "personal": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的单词 'personal' 没有直观的画面辅助记忆，且没有显示其常见含义"
+ },
+ "severe": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的尺子可能让学习者联想到'severe'作为'严格'的含义，但未能直接关联"
+ },
+ "stability": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片展示了一棵树，但与单词 'stability' 的常见含义没有直接关联"
+ },
+ "stable": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片展示的是三个孩子在玩耍的场景，与单词 'stable' 的常见含义没有直接关"
+ },
+ "undergo": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片展示了一艘船在海面上航行的场景，与单词'undergo'的含义没有直接关联。"
+ },
+ "unjustified": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片中的箭头和红色的叉号未能直接关联到'未被证明为正当的, 不合理的'这一含义"
+ },
+ "up-to-date": {
+  "fit": 60,
+  "ok": false,
+  "reason": "图片与单词含义关联不明显"
+ }
+}
