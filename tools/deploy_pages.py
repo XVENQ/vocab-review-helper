@@ -130,6 +130,11 @@ def sync_html():
             wl = sorted({os.path.splitext(os.path.basename(f))[0].lower()
                          for ext in ("*.webp", "*.jpg")
                          for f in glob.glob(os.path.join(wdir, ext))})
+            # 仅 jpg 词清单：这些词没有 webp，前端直接请求 jpg，消除 webp->jpg 双请求回退
+            wset_webp = {os.path.splitext(os.path.basename(f))[0].lower() for f in glob.glob(os.path.join(wdir, "*.webp"))}
+            wset_jpg = {os.path.splitext(os.path.basename(f))[0].lower() for f in glob.glob(os.path.join(wdir, "*.jpg"))}
+            jl = sorted(wset_jpg - wset_webp)
+            s = s.replace("/*__WORDS_JPG_ONLY__*/[]", json.dumps(jl, ensure_ascii=False))
             s = s.replace("/*__WORDS_IMG__*/[]", json.dumps(wl, ensure_ascii=False))
             print("有图词清单注入:", len(wl), "词")
         except Exception as e:
