@@ -1,0 +1,2465 @@
+{
+ "shame": {
+  "ok": false,
+  "word": "shame",
+  "form": "shame",
+  "sense": "遗憾",
+  "en": "It is a shame that so many people are unemployed.",
+  "zh": "这么多人失业真是太遗憾了。",
+  "reason": "原句固定搭配译法不准"
+ },
+ "upset": {
+  "ok": true
+ },
+ "up-to-date": {
+  "ok": true
+ },
+ "sense": {
+  "ok": true
+ },
+ "sensitive": {
+  "ok": true
+ },
+ "sensible": {
+  "ok": true
+ },
+ "commonsense": {
+  "ok": true
+ },
+ "dash": {
+  "ok": true
+ },
+ "rush": {
+  "ok": true
+ },
+ "thrust": {
+  "ok": true
+ },
+ "trust": {
+  "ok": true
+ },
+ "dive": {
+  "ok": true
+ },
+ "drown": {
+  "ok": true
+ },
+ "ash": {
+  "ok": true
+ },
+ "clash": {
+  "ok": true
+ },
+ "crash": {
+  "ok": true
+ },
+ "smash": {
+  "ok": true
+ },
+ "ashamed": {
+  "ok": true
+ },
+ "steady": {
+  "ok": true
+ },
+ "stability": {
+  "ok": true
+ },
+ "establish": {
+  "ok": true
+ },
+ "nonsense": {
+  "ok": true
+ },
+ "tense": {
+  "ok": true
+ },
+ "intense": {
+  "ok": true
+ },
+ "intensive": {
+  "ok": true
+ },
+ "intensively": {
+  "ok": true
+ },
+ "sturdy": {
+  "ok": true
+ },
+ "found": {
+  "ok": true
+ },
+ "foundation": {
+  "ok": true
+ },
+ "construction": {
+  "ok": true
+ },
+ "fountain": {
+  "ok": true
+ },
+ "mountain": {
+  "ok": true
+ },
+ "mount": {
+  "ok": true
+ },
+ "amount": {
+  "ok": true
+ },
+ "beg": {
+  "ok": true
+ },
+ "beggar": {
+  "ok": true
+ },
+ "bold": {
+  "ok": true
+ },
+ "bald": {
+  "ok": true
+ },
+ "ball": {
+  "ok": true
+ },
+ "actual": {
+  "ok": true
+ },
+ "actually": {
+  "ok": true
+ },
+ "exact": {
+  "ok": true
+ },
+ "exactly": {
+  "ok": true
+ },
+ "precise": {
+  "ok": true
+ },
+ "precisely": {
+  "ok": true
+ },
+ "ability": {
+  "ok": true
+ },
+ "enable": {
+  "ok": true
+ },
+ "cable": {
+  "ok": true
+ },
+ "capacity": {
+  "ok": true
+ },
+ "capital": {
+  "ok": true
+ },
+ "capture": {
+  "ok": true
+ },
+ "react": {
+  "ok": true
+ },
+ "reaction": {
+  "ok": true
+ },
+ "reactor": {
+  "ok": true
+ },
+ "behave": {
+  "ok": true
+ },
+ "behavior": {
+  "ok": true
+ },
+ "able": {
+  "ok": true
+ },
+ "act": {
+  "ok": true
+ },
+ "action": {
+  "ok": true
+ },
+ "active": {
+  "ok": true
+ },
+ "activity": {
+  "ok": true
+ },
+ "actor": {
+  "ok": true
+ },
+ "actress": {
+  "ok": true
+ },
+ "escape": {
+  "ok": true
+ },
+ "avoid": {
+  "ok": true
+ },
+ "labor": {
+  "ok": true
+ },
+ "sweat": {
+  "ok": true
+ },
+ "sweet": {
+  "ok": true
+ },
+ "sweater": {
+  "ok": true
+ },
+ "salt": {
+  "ok": true
+ },
+ "sugar": {
+  "ok": true
+ },
+ "calm": {
+  "ok": true
+ },
+ "mature": {
+  "ok": true
+ },
+ "immature": {
+  "ok": true
+ },
+ "item": {
+  "ok": true
+ },
+ "champion": {
+  "ok": true
+ },
+ "camp": {
+  "ok": true
+ },
+ "campaign": {
+  "ok": true
+ },
+ "campus": {
+  "ok": true
+ },
+ "tent": {
+  "ok": true
+ },
+ "content": {
+  "ok": true
+ },
+ "satisfy": {
+  "ok": true
+ },
+ "satisfactory": {
+  "ok": true
+ },
+ "satisfaction": {
+  "ok": true
+ },
+ "classic": {
+  "ok": true
+ },
+ "classical": {
+  "ok": true
+ },
+ "classify": {
+  "ok": true
+ },
+ "community": {
+  "ok": true
+ },
+ "barber": {
+  "ok": true
+ },
+ "beard": {
+  "ok": true
+ },
+ "tear": {
+  "ok": true
+ },
+ "bathe": {
+  "ok": true
+ },
+ "loose": {
+  "ok": true
+ },
+ "loosen": {
+  "ok": true
+ },
+ "code": {
+  "ok": true
+ },
+ "communicate": {
+  "ok": true
+ },
+ "communication": {
+  "ok": true
+ },
+ "mutual": {
+  "ok": true
+ },
+ "clarify": {
+  "ok": true
+ },
+ "clarification": {
+  "ok": true
+ },
+ "clarity": {
+  "ok": true
+ },
+ "officer": {
+  "ok": true
+ },
+ "official": {
+  "ok": true
+ },
+ "combine": {
+  "ok": true
+ },
+ "combination": {
+  "ok": true
+ },
+ "connect": {
+  "ok": true
+ },
+ "connection": {
+  "ok": true
+ },
+ "link": {
+  "ok": true
+ },
+ "join": {
+  "ok": true
+ },
+ "joint": {
+  "ok": true
+ },
+ "basin": {
+  "ok": true
+ },
+ "shower": {
+  "ok": true
+ },
+ "basis": {
+  "ok": true
+ },
+ "basic": {
+  "ok": true
+ },
+ "basically": {
+  "ok": true
+ },
+ "backward": {
+  "ok": true
+ },
+ "beneath": {
+  "ok": true
+ },
+ "underneath": {
+  "ok": true
+ },
+ "lower": {
+  "ok": true
+ },
+ "undergo": {
+  "ok": true
+ },
+ "undertake": {
+  "ok": true
+ },
+ "cast": {
+  "ok": true
+ },
+ "inward": {
+  "ok": true
+ },
+ "outward": {
+  "ok": true
+ },
+ "outdoors": {
+  "ok": true
+ },
+ "indoors": {
+  "ok": true
+ },
+ "nearby": {
+  "ok": true
+ },
+ "nearly": {
+  "ok": true
+ },
+ "broad": {
+  "ok": true
+ },
+ "road": {
+  "ok": true
+ },
+ "breadth": {
+  "ok": true
+ },
+ "broadcast": {
+  "ok": true
+ },
+ "width": {
+  "ok": true
+ },
+ "wide": {
+  "ok": true
+ },
+ "forth": {
+  "ok": true
+ },
+ "forecast": {
+  "ok": true
+ },
+ "forehead": {
+  "ok": true
+ },
+ "ahead": {
+  "ok": true
+ },
+ "shoulder": {
+  "ok": true
+ },
+ "abroad": {
+  "ok": true
+ },
+ "blackboard": {
+  "ok": true
+ },
+ "cupboard": {
+  "ok": true
+ },
+ "aboard": {
+  "ok": true
+ },
+ "deck": {
+  "ok": true
+ },
+ "ditch": {
+  "ok": true
+ },
+ "receive": {
+  "ok": true
+ },
+ "receiver": {
+  "ok": true
+ },
+ "reception": {
+  "ok": true
+ },
+ "receipt": {
+  "ok": true
+ },
+ "accept": {
+  "ok": true
+ },
+ "concept": {
+  "ok": true
+ },
+ "conceptual": {
+  "ok": true
+ },
+ "accident": {
+  "ok": true
+ },
+ "incident": {
+  "ok": true
+ },
+ "eventually": {
+  "ok": true
+ },
+ "prevent": {
+  "ok": true
+ },
+ "prohibit": {
+  "ok": true
+ },
+ "exhibit": {
+  "ok": true
+ },
+ "display": {
+  "ok": true
+ },
+ "forbid": {
+  "ok": true
+ },
+ "adventure": {
+  "ok": true
+ },
+ "invent": {
+  "ok": true
+ },
+ "invention": {
+  "ok": true
+ },
+ "gradual": {
+  "ok": true
+ },
+ "event": {
+  "ok": true
+ },
+ "adopt": {
+  "ok": true
+ },
+ "adapt": {
+  "ok": true
+ },
+ "adjust": {
+  "ok": true
+ },
+ "justify": {
+  "ok": true
+ },
+ "just": {
+  "ok": true
+ },
+ "unjustified": {
+  "ok": true
+ },
+ "justice": {
+  "ok": true
+ },
+ "judge": {
+  "ok": true
+ },
+ "judgement": {
+  "ok": true
+ },
+ "sunlight": {
+  "ok": true
+ },
+ "solar": {
+  "ok": true
+ },
+ "sunset": {
+  "ok": true
+ },
+ "sunrise": {
+  "ok": true
+ },
+ "sunshine": {
+  "ok": true
+ },
+ "moonlight": {
+  "ok": true
+ },
+ "merit": {
+  "ok": true
+ },
+ "gradually": {
+  "ok": true
+ },
+ "final": {
+  "ok": true
+ },
+ "finally": {
+  "ok": true
+ },
+ "ache": {
+  "ok": true
+ },
+ "headache": {
+  "ok": true
+ },
+ "owe": {
+  "ok": true
+ },
+ "advantage": {
+  "ok": true
+ },
+ "disadvantage": {
+  "ok": true
+ },
+ "weak": {
+  "ok": true
+ },
+ "weakness": {
+  "ok": true
+ },
+ "shortcoming": {
+  "ok": true
+ },
+ "enemy": {
+  "ok": true
+ },
+ "envious": {
+  "ok": true
+ },
+ "jealous": {
+  "ok": true
+ },
+ "grateful": {
+  "ok": true
+ },
+ "thankful": {
+  "ok": true
+ },
+ "gratitude": {
+  "ok": true
+ },
+ "grave": {
+  "ok": true
+ },
+ "ancient": {
+  "ok": true
+ },
+ "angle": {
+  "ok": true
+ },
+ "triangle": {
+  "ok": true
+ },
+ "square": {
+  "ok": true
+ },
+ "cube": {
+  "ok": true
+ },
+ "reply": {
+  "ok": true
+ },
+ "severe": {
+  "ok": true
+ },
+ "grant": {
+  "ok": true
+ },
+ "aloud": {
+  "ok": true
+ },
+ "junior": {
+  "ok": true
+ },
+ "senior": {
+  "ok": true
+ },
+ "response": {
+  "ok": true
+ },
+ "responsible": {
+  "ok": true
+ },
+ "responsibility": {
+  "ok": true
+ },
+ "correspond": {
+  "ok": true
+ },
+ "corresponding": {
+  "ok": true
+ },
+ "apologize": {
+  "ok": true
+ },
+ "graceful": {
+  "ok": true
+ },
+ "compete": {
+  "ok": true
+ },
+ "competitor": {
+  "ok": true
+ },
+ "competition": {
+  "ok": true
+ },
+ "complete": {
+  "ok": true
+ },
+ "compare": {
+  "ok": true
+ },
+ "apology": {
+  "ok": true
+ },
+ "approach": {
+  "ok": true
+ },
+ "elegant": {
+  "ok": true
+ },
+ "elegance": {
+  "ok": true
+ },
+ "grace": {
+  "ok": true
+ },
+ "race": {
+  "ok": true
+ },
+ "despair": {
+  "ok": true
+ },
+ "appear": {
+  "ok": true
+ },
+ "appearance": {
+  "ok": true
+ },
+ "disappear": {
+  "ok": true
+ },
+ "vanish": {
+  "ok": true
+ },
+ "astonish": {
+  "ok": true
+ },
+ "camel": {
+  "ok": true
+ },
+ "carbon": {
+  "ok": true
+ },
+ "born": {
+  "ok": true
+ },
+ "castle": {
+  "ok": true
+ },
+ "merry": {
+  "ok": true
+ },
+ "cheer": {
+  "ok": true
+ },
+ "astonished": {
+  "ok": true
+ },
+ "astonishing": {
+  "ok": true
+ },
+ "amuse": {
+  "ok": true
+ },
+ "amusement": {
+  "ok": true
+ },
+ "amaze": {
+  "ok": true
+ },
+ "amazing": {
+  "ok": true
+ },
+ "arrest": {
+  "ok": true
+ },
+ "rest": {
+  "ok": true
+ },
+ "ambition": {
+  "ok": true
+ },
+ "bother": {
+  "ok": true
+ },
+ "trouble": {
+  "ok": true
+ },
+ "burden": {
+  "ok": true
+ },
+ "cheerful": {
+  "ok": true
+ },
+ "clap": {
+  "ok": true
+ },
+ "celebrate": {
+  "ok": true
+ },
+ "congratulate": {
+  "ok": true
+ },
+ "congratulations": {
+  "ok": true
+ },
+ "greet": {
+  "ok": true
+ },
+ "wealthy": {
+  "ok": true
+ },
+ "rich": {
+  "ok": true
+ },
+ "poor": {
+  "ok": true
+ },
+ "poverty": {
+  "ok": true
+ },
+ "employ": {
+  "ok": true
+ },
+ "employment": {
+  "ok": true
+ },
+ "employee": {
+  "ok": true
+ },
+ "employer": {
+  "ok": true
+ },
+ "spite": {
+  "ok": true
+ },
+ "spit": {
+  "ok": true
+ },
+ "split": {
+  "ok": true
+ },
+ "swear": {
+  "ok": true
+ },
+ "great": {
+  "ok": true
+ },
+ "greeting": {
+  "ok": true
+ },
+ "fortunate": {
+  "ok": true
+ },
+ "fortunately": {
+  "ok": true
+ },
+ "fortune": {
+  "ok": true
+ },
+ "wealth": {
+  "ok": true
+ },
+ "wear": {
+  "ok": true
+ },
+ "spoil": {
+  "ok": true
+ },
+ "destroy": {
+  "ok": true
+ },
+ "boil": {
+  "ok": true
+ },
+ "spread": {
+  "ok": true
+ },
+ "widespread": {
+  "ok": true
+ },
+ "stream": {
+  "ok": true
+ },
+ "scream": {
+  "ok": true
+ },
+ "cream": {
+  "ok": true
+ },
+ "sweep": {
+  "ok": true
+ },
+ "scissors": {
+  "ok": true
+ },
+ "sphere": {
+  "ok": true
+ },
+ "shell": {
+  "ok": true
+ },
+ "scare": {
+  "ok": true
+ },
+ "care": {
+  "ok": true
+ },
+ "scared": {
+  "ok": true
+ },
+ "threat": {
+  "ok": true
+ },
+ "throw": {
+  "ok": true
+ },
+ "threaten": {
+  "ok": true
+ },
+ "fight": {
+  "ok": true
+ },
+ "frighten": {
+  "ok": true
+ },
+ "frightening": {
+  "ok": true
+ },
+ "beast": {
+  "ok": true
+ },
+ "bat": {
+  "ok": true
+ },
+ "battle": {
+  "ok": true
+ },
+ "battery": {
+  "ok": true
+ },
+ "struggle": {
+  "ok": true
+ },
+ "pat": {
+  "ok": true
+ },
+ "tap": {
+  "ok": true
+ },
+ "alarm": {
+  "ok": true
+ },
+ "thirsty": {
+  "ok": true
+ },
+ "courage": {
+  "ok": true
+ },
+ "courageous": {
+  "ok": true
+ },
+ "brave": {
+  "ok": true
+ },
+ "encourage": {
+  "ok": true
+ },
+ "discourage": {
+  "ok": true
+ },
+ "stage": {
+  "ok": true
+ },
+ "postage": {
+  "ok": true
+ },
+ "moisture": {
+  "ok": true
+ },
+ "wet": {
+  "ok": true
+ },
+ "damage": {
+  "ok": true
+ },
+ "imaging": {
+  "ok": true
+ },
+ "imagine": {
+  "ok": true
+ },
+ "manage": {
+  "ok": true
+ },
+ "manager": {
+  "ok": true
+ },
+ "management": {
+  "ok": true
+ },
+ "dam": {
+  "ok": true
+ },
+ "damp": {
+  "ok": true
+ },
+ "moist": {
+  "ok": true
+ },
+ "mask": {
+  "ok": true
+ },
+ "screen": {
+  "ok": true
+ },
+ "cover": {
+  "ok": true
+ },
+ "discover": {
+  "ok": true
+ },
+ "discovery": {
+  "ok": true
+ },
+ "recover": {
+  "ok": true
+ },
+ "silk": {
+  "ok": true
+ },
+ "credit": {
+  "ok": true
+ },
+ "evil": {
+  "ok": true
+ },
+ "deliver": {
+  "ok": true
+ },
+ "delivery": {
+  "ok": true
+ },
+ "devil": {
+  "ok": true
+ },
+ "imagination": {
+  "ok": true
+ },
+ "imaginary": {
+  "ok": true
+ },
+ "mend": {
+  "ok": true
+ },
+ "cottage": {
+  "ok": true
+ },
+ "cotton": {
+  "ok": true
+ },
+ "wool": {
+  "ok": true
+ },
+ "fault": {
+  "ok": true
+ },
+ "trial": {
+  "ok": true
+ },
+ "laboratory": {
+  "ok": true
+ },
+ "fate": {
+  "ok": true
+ },
+ "fetch": {
+  "ok": true
+ },
+ "torch": {
+  "ok": true
+ },
+ "accomplish": {
+  "ok": true
+ },
+ "accomplishment": {
+  "ok": true
+ },
+ "accomplished": {
+  "ok": true
+ },
+ "achieve": {
+  "ok": true
+ },
+ "achievement": {
+  "ok": true
+ },
+ "fulfill": {
+  "ok": true
+ },
+ "recovery": {
+  "ok": true
+ },
+ "enthusiasm": {
+  "ok": true
+ },
+ "enthusiastic": {
+  "ok": true
+ },
+ "passion": {
+  "ok": true
+ },
+ "passionate": {
+  "ok": true
+ },
+ "error": {
+  "ok": true
+ },
+ "fulfillment": {
+  "ok": true
+ },
+ "fulfilling": {
+  "ok": true
+ },
+ "occupy": {
+  "ok": true
+ },
+ "equal": {
+  "ok": true
+ },
+ "equality": {
+  "ok": true
+ },
+ "adequate": {
+  "ok": true
+ },
+ "inadequate": {
+  "ok": true
+ },
+ "absolute": {
+  "ok": true
+ },
+ "cent": {
+  "ok": true
+ },
+ "absolutely": {
+  "ok": true
+ },
+ "extreme": {
+  "ok": true
+ },
+ "extremely": {
+  "ok": true
+ },
+ "flexible": {
+  "ok": true
+ },
+ "reflect": {
+  "ok": true
+ },
+ "reflection": {
+  "ok": true
+ },
+ "flight": {
+  "ok": true
+ },
+ "fly": {
+  "ok": true
+ },
+ "airline": {
+  "ok": true
+ },
+ "lightning": {
+  "ok": true
+ },
+ "slight": {
+  "ok": true
+ },
+ "slightly": {
+  "ok": true
+ },
+ "delight": {
+  "ok": true
+ },
+ "delighted": {
+  "ok": true
+ },
+ "gene": {
+  "ok": true
+ },
+ "generate": {
+  "ok": true
+ },
+ "greedy": {
+  "ok": true
+ },
+ "confidence": {
+  "ok": true
+ },
+ "confident": {
+  "ok": true
+ },
+ "philosophy": {
+  "ok": true
+ },
+ "schedule": {
+  "ok": true
+ },
+ "routine": {
+  "ok": true
+ },
+ "rat": {
+  "ok": true
+ },
+ "generator": {
+  "ok": true
+ },
+ "generation": {
+  "ok": true
+ },
+ "general": {
+  "ok": true
+ },
+ "generally": {
+  "ok": true
+ },
+ "generous": {
+  "ok": true
+ },
+ "raise": {
+  "ok": true
+ },
+ "praise": {
+  "ok": true
+ },
+ "prize": {
+  "ok": true
+ },
+ "add": {
+  "ok": true
+ },
+ "addition": {
+  "ok": true
+ },
+ "additional": {
+  "ok": true
+ },
+ "scheme": {
+  "ok": true
+ },
+ "plot": {
+  "ok": true
+ },
+ "plough": {
+  "ok": true
+ },
+ "rise": {
+  "ok": true
+ },
+ "arise": {
+  "ok": true
+ },
+ "arouse": {
+  "ok": true
+ },
+ "individual": {
+  "ok": true
+ },
+ "personal": {
+  "ok": true
+ },
+ "journey": {
+  "ok": true
+ },
+ "tour": {
+  "ok": true
+ },
+ "tourist": {
+  "ok": true
+ },
+ "vacation": {
+  "ok": true
+ },
+ "trip": {
+  "ok": true
+ },
+ "voyage": {
+  "ok": true
+ },
+ "sail": {
+  "ok": true
+ },
+ "sailor": {
+  "ok": true
+ },
+ "sight": {
+  "ok": true
+ },
+ "sightseeing": {
+  "ok": true
+ },
+ "eyesight": {
+  "ok": true
+ },
+ "insight": {
+  "ok": true
+ },
+ "wander": {
+  "ok": true
+ },
+ "gift": {
+  "ok": true
+ },
+ "present": {
+  "ok": true
+ },
+ "peasant": {
+  "ok": true
+ },
+ "peas": {
+  "ok": true
+ },
+ "absent": {
+  "ok": true
+ },
+ "absence": {
+  "ok": true
+ },
+ "represent": {
+  "ok": true
+ },
+ "representative": {
+  "ok": true
+ },
+ "company": {
+  "ok": true
+ },
+ "accompany": {
+  "ok": true
+ },
+ "companion": {
+  "ok": true
+ },
+ "college": {
+  "ok": true
+ },
+ "colleague": {
+  "ok": true
+ },
+ "firm": {
+  "ok": true
+ },
+ "confirm": {
+  "ok": true
+ },
+ "proof": {
+  "ok": true
+ },
+ "waterproof": {
+  "ok": true
+ },
+ "analyse": {
+  "ok": true
+ },
+ "analysis": {
+  "ok": true
+ },
+ "emphasis": {
+  "ok": true
+ },
+ "emphasize": {
+  "ok": true
+ },
+ "quarrel": {
+  "ok": true
+ },
+ "conflict": {
+  "ok": true
+ },
+ "prove": {
+  "ok": true
+ },
+ "approve": {
+  "ok": true
+ },
+ "approval": {
+  "ok": true
+ },
+ "disapprove": {
+  "ok": true
+ },
+ "absorb": {
+  "ok": true
+ },
+ "gain": {
+  "ok": true
+ },
+ "pain": {
+  "ok": true
+ },
+ "painful": {
+  "ok": true
+ },
+ "available": {
+  "ok": true
+ },
+ "availability": {
+  "ok": true
+ },
+ "apart": {
+  "ok": true
+ },
+ "part": {
+  "ok": true
+ },
+ "apartment": {
+  "ok": true
+ },
+ "department": {
+  "ok": true
+ },
+ "straight": {
+  "ok": true
+ },
+ "tree": {
+  "ok": true
+ },
+ "learned": {
+  "ok": true
+ },
+ "local": {
+  "ok": true
+ },
+ "cooperation": {
+  "ok": true
+ },
+ "pine": {
+  "ok": true
+ },
+ "sit": {
+  "ok": true
+ },
+ "gust": {
+  "ok": true
+ },
+ "important": {
+  "ok": true
+ },
+ "human": {
+  "ok": true
+ },
+ "less": {
+  "ok": true
+ },
+ "stores": {
+  "ok": true
+ },
+ "environment": {
+  "ok": true
+ },
+ "traditional": {
+  "ok": true
+ },
+ "well": {
+  "ok": true
+ },
+ "foreign": {
+  "ok": true
+ },
+ "study": {
+  "ok": true
+ },
+ "electric": {
+  "ok": true
+ },
+ "tourism": {
+  "ok": true
+ },
+ "example": {
+  "ok": true
+ },
+ "number": {
+  "ok": true
+ },
+ "choose": {
+  "ok": true
+ },
+ "science": {
+  "ok": true
+ },
+ "promote": {
+  "ok": true
+ },
+ "still": {
+  "ok": true
+ },
+ "popularity": {
+  "ok": true
+ },
+ "health": {
+  "ok": true
+ },
+ "reading": {
+  "ok": true
+ },
+ "global": {
+  "ok": true
+ },
+ "history": {
+  "ok": true
+ },
+ "fiction": {
+  "ok": true
+ },
+ "martial": {
+  "ok": true
+ },
+ "companies": {
+  "ok": true
+ },
+ "research": {
+  "ok": true
+ },
+ "power": {
+  "ok": true
+ },
+ "decide": {
+  "ok": true
+ },
+ "city": {
+  "ok": true
+ },
+ "country": {
+  "ok": true
+ },
+ "feel": {
+  "ok": true
+ },
+ "system": {
+  "ok": true
+ },
+ "market": {
+  "ok": true
+ },
+ "sustainable": {
+  "ok": true
+ },
+ "healthy": {
+  "ok": true
+ },
+ "once": {
+  "ok": true
+ },
+ "live": {
+  "ok": true
+ },
+ "change": {
+  "ok": true
+ },
+ "read": {
+  "ok": true
+ },
+ "statement": {
+  "ok": true
+ },
+ "home": {
+  "ok": true
+ },
+ "least": {
+  "ok": true
+ },
+ "others": {
+  "ok": true
+ },
+ "business": {
+  "ok": true
+ },
+ "learn": {
+  "ok": true
+ },
+ "modern": {
+  "ok": true
+ },
+ "meaning": {
+  "ok": true
+ },
+ "idea": {
+  "ok": true
+ },
+ "climate": {
+  "ok": true
+ },
+ "vocational": {
+  "ok": true
+ },
+ "flagship": {
+  "ok": true
+ },
+ "open": {
+  "ok": true
+ },
+ "mother": {
+  "ok": true
+ },
+ "lab": {
+  "ok": true
+ },
+ "food": {
+  "ok": true
+ },
+ "strong": {
+  "ok": true
+ },
+ "reservoir": {
+  "ok": true
+ },
+ "service": {
+  "ok": true
+ },
+ "art": {
+  "ok": true
+ },
+ "created": {
+  "ok": true
+ },
+ "increase": {
+  "ok": true
+ },
+ "meet": {
+  "ok": true
+ },
+ "composition": {
+  "ok": true
+ },
+ "reason": {
+  "ok": true
+ },
+ "probably": {
+  "ok": true
+ },
+ "problem": {
+  "ok": true
+ },
+ "software": {
+  "ok": true
+ },
+ "demand": {
+  "ok": true
+ },
+ "interested": {
+  "ok": true
+ },
+ "recent": {
+  "ok": true
+ },
+ "cost": {
+  "ok": true
+ },
+ "children": {
+  "ok": true
+ },
+ "hard": {
+  "ok": true
+ },
+ "positive": {
+  "ok": true
+ },
+ "buy": {
+  "ok": true
+ },
+ "measures": {
+  "ok": true
+ },
+ "natural": {
+  "ok": true
+ },
+ "summer": {
+  "ok": true
+ },
+ "environmental": {
+  "ok": true
+ },
+ "energy": {
+  "ok": true
+ },
+ "whether": {
+  "ok": true
+ },
+ "different": {
+  "ok": true
+ },
+ "today": {
+  "ok": true
+ },
+ "school": {
+  "ok": true
+ },
+ "list": {
+  "ok": true
+ },
+ "happiness": {
+  "ok": true
+ },
+ "spend": {
+  "ok": true
+ },
+ "boo": {
+  "ok": true
+ },
+ "sheet": {
+  "ok": true
+ },
+ "show": {
+  "ok": true
+ },
+ "behind": {
+  "ok": true
+ },
+ "government": {
+  "ok": true
+ },
+ "policy": {
+  "ok": true
+ },
+ "training": {
+  "ok": true
+ },
+ "provide": {
+  "ok": true
+ },
+ "supply": {
+  "ok": true
+ },
+ "hour": {
+  "ok": true
+ },
+ "century": {
+  "ok": true
+ },
+ "away": {
+  "ok": true
+ },
+ "hand": {
+  "ok": true
+ },
+ "too": {
+  "ok": true
+ },
+ "office": {
+  "ok": true
+ },
+ "potential": {
+  "ok": true
+ },
+ "type": {
+  "ok": true
+ },
+ "due": {
+  "ok": true
+ },
+ "beautiful": {
+  "ok": true
+ },
+ "domestic": {
+  "ok": true
+ },
+ "language": {
+  "ok": true
+ },
+ "drive": {
+  "ok": true
+ },
+ "male": {
+  "ok": true
+ },
+ "female": {
+  "ok": true
+ },
+ "please": {
+  "ok": true
+ },
+ "improve": {
+  "ok": true
+ },
+ "clothing": {
+  "ok": true
+ },
+ "workshop": {
+  "ok": true
+ },
+ "consumption": {
+  "ok": true
+ },
+ "emission": {
+  "ok": true
+ },
+ "experience": {
+  "ok": true
+ },
+ "possible": {
+  "ok": true
+ },
+ "lead": {
+  "ok": true
+ },
+ "cancer": {
+  "ok": true
+ },
+ "suicide": {
+  "ok": true
+ },
+ "sleep": {
+  "ok": true
+ },
+ "handmade": {
+  "ok": true
+ },
+ "real": {
+  "ok": true
+ },
+ "simulated": {
+  "ok": true
+ },
+ "physical": {
+  "ok": true
+ },
+ "major": {
+  "ok": true
+ },
+ "percent": {
+  "ok": true
+ },
+ "buying": {
+  "ok": true
+ },
+ "symbol": {
+  "ok": true
+ },
+ "medical": {
+  "ok": true
+ },
+ "planning": {
+  "ok": true
+ },
+ "lucky": {
+  "ok": true
+ },
+ "popular": {
+  "ok": true
+ },
+ "forward": {
+  "ok": true
+ },
+ "hot": {
+  "ok": true
+ },
+ "place": {
+  "ok": true
+ },
+ "kind": {
+  "ok": true
+ },
+ "build": {
+  "ok": true
+ },
+ "focus": {
+  "ok": true
+ },
+ "practice": {
+  "ok": true
+ },
+ "job": {
+  "ok": true
+ },
+ "interest": {
+  "ok": true
+ },
+ "happy": {
+  "ok": true
+ },
+ "travel": {
+  "ok": true
+ },
+ "understand": {
+  "ok": true
+ },
+ "resources": {
+  "ok": true
+ },
+ "july": {
+  "ok": true
+ },
+ "providing": {
+  "ok": true
+ },
+ "already": {
+  "ok": true
+ },
+ "set": {
+  "ok": true
+ },
+ "renowned": {
+  "ok": true
+ },
+ "shopping": {
+  "ok": true
+ },
+ "reward": {
+  "ok": true
+ },
+ "protect": {
+  "ok": true
+ },
+ "seeing": {
+  "ok": true
+ },
+ "hospital": {
+  "ok": true
+ },
+ "though": {
+  "ok": true
+ },
+ "places": {
+  "ok": true
+ },
+ "however": {
+  "ok": true
+ },
+ "translate": {
+  "ok": true
+ },
+ "public": {
+  "ok": true
+ },
+ "june": {
+  "ok": true
+ },
+ "create": {
+  "ok": true
+ },
+ "family": {
+  "ok": true
+ },
+ "meals": {
+  "ok": true
+ },
+ "identify": {
+  "ok": true
+ },
+ "incorrect": {
+  "ok": true
+ },
+ "scenery": {
+  "ok": true
+ },
+ "fat": {
+  "ok": true
+ },
+ "expensive": {
+  "ok": true
+ },
+ "love": {
+  "ok": true
+ },
+ "miles": {
+  "ok": true
+ },
+ "pet": {
+  "ok": true
+ },
+ "huge": {
+  "ok": true
+ },
+ "mental": {
+  "ok": true
+ },
+ "increasing": {
+  "ok": true
+ },
+ "student": {
+  "ok": true
+ },
+ "added": {
+  "ok": true
+ },
+ "ago": {
+  "ok": true
+ },
+ "game": {
+  "ok": true
+ },
+ "daily": {
+  "ok": true
+ },
+ "spring": {
+  "ok": true
+ },
+ "filled": {
+  "ok": true
+ },
+ "suggestion": {
+  "ok": true
+ },
+ "send": {
+  "ok": true
+ },
+ "cups": {
+  "ok": false,
+  "word": "cups",
+  "form": "cups",
+  "sense": "杯子",
+  "en": "She has three cups of tea every morning.",
+  "zh": "她每天早上喝三杯茶。",
+  "reason": "原句中cups应指代茶杯，而非拨火罐（器具）"
+ },
+ "likely": {
+  "ok": true
+ },
+ "believe": {
+  "ok": true
+ },
+ "principle": {
+  "ok": true
+ },
+ "attached": {
+  "ok": true
+ },
+ "across": {
+  "ok": true
+ },
+ "newly": {
+  "ok": true
+ },
+ "stadium": {
+  "ok": true
+ },
+ "literary": {
+  "ok": true
+ },
+ "social": {
+  "ok": true
+ },
+ "elements": {
+  "ok": true
+ },
+ "hit": {
+  "ok": true
+ },
+ "cities": {
+  "ok": true
+ },
+ "belt": {
+  "ok": true
+ },
+ "protection": {
+  "ok": true
+ },
+ "shift": {
+  "ok": true
+ },
+ "data": {
+  "ok": true
+ },
+ "economic": {
+  "ok": true
+ },
+ "skills": {
+  "ok": true
+ },
+ "expected": {
+  "ok": true
+ },
+ "established": {
+  "ok": true
+ },
+ "plan": {
+  "ok": true
+ },
+ "keep": {
+  "ok": true
+ },
+ "stay": {
+  "ok": true
+ },
+ "patterns": {
+  "ok": true
+ },
+ "certain": {
+  "ok": true
+ },
+ "usually": {
+  "ok": true
+ },
+ "property": {
+  "ok": true
+ },
+ "title": {
+  "ok": true
+ },
+ "frugality": {
+  "ok": true
+ },
+ "railway": {
+  "ok": true
+ },
+ "store": {
+  "ok": true
+ },
+ "driving": {
+  "ok": true
+ },
+ "finish": {
+  "ok": true
+ },
+ "process": {
+  "ok": true
+ },
+ "parents": {
+  "ok": true
+ },
+ "related": {
+  "ok": true
+ },
+ "chance": {
+  "ok": true
+ },
+ "elderly": {
+  "ok": true
+ },
+ "disabled": {
+  "ok": true
+ },
+ "similar": {
+  "ok": true
+ },
+ "topic": {
+  "ok": true
+ },
+ "eating": {
+  "ok": true
+ },
+ "criticize": {
+  "ok": true
+ },
+ "correction": {
+  "ok": true
+ },
+ "clean": {
+  "ok": true
+ },
+ "cut": {
+  "ok": true
+ },
+ "sometimes": {
+  "ok": true
+ },
+ "earthquake": {
+  "ok": true
+ },
+ "doll": {
+  "ok": true
+ },
+ "giving": {
+  "ok": true
+ },
+ "types": {
+  "ok": true
+ },
+ "learning": {
+  "ok": true
+ },
+ "prefer": {
+  "ok": true
+ },
+ "explore": {
+  "ok": true
+ },
+ "instead": {
+  "ok": true
+ },
+ "distance": {
+  "ok": true
+ },
+ "trade": {
+  "ok": true
+ },
+ "written": {
+  "ok": true
+ },
+ "ken": {
+  "ok": true
+ },
+ "special": {
+  "ok": true
+ },
+ "readers": {
+  "ok": true
+ },
+ "understanding": {
+  "ok": true
+ },
+ "american": {
+  "ok": true
+ },
+ "fewer": {
+  "ok": true
+ },
+ "skin": {
+  "ok": true
+ },
+ "heart": {
+  "ok": true
+ },
+ "heighten": {
+  "ok": true
+ },
+ "post": {
+  "ok": true
+ },
+ "drinking": {
+  "ok": true
+ },
+ "walking": {
+  "ok": true
+ },
+ "tea": {
+  "ok": true
+ },
+ "life": {
+  "ok": true
+ },
+ "soap": {
+  "ok": true
+ },
+ "money": {
+  "ok": true
+ },
+ "move": {
+  "ok": true
+ },
+ "coffee": {
+  "ok": true
+ },
+ "four": {
+  "ok": true
+ },
+ "young": {
+  "ok": true
+ },
+ "around": {
+  "ok": true
+ },
+ "water": {
+  "ok": true
+ },
+ "cultural": {
+  "ok": true
+ },
+ "products": {
+  "ok": true
+ },
+ "development": {
+  "ok": true
+ },
+ "reduce": {
+  "ok": true
+ },
+ "culture": {
+  "ok": true
+ },
+ "wind": {
+  "ok": true
+ },
+ "english": {
+  "ok": true
+ },
+ "drink": {
+  "ok": true
+ },
+ "mark": {
+  "ok": true
+ },
+ "better": {
+  "ok": true
+ },
+ "required": {
+  "ok": true
+ },
+ "help": {
+  "ok": true
+ },
+ "car": {
+  "ok": true
+ },
+ "like": {
+  "ok": true
+ },
+ "green": {
+  "ok": true
+ },
+ "million": {
+  "ok": true
+ },
+ "world": {
+  "ok": true
+ },
+ "become": {
+  "ok": true
+ },
+ "education": {
+  "ok": true
+ },
+ "accent": {
+  "ok": true
+ },
+ "jet": {
+  "ok": true
+ },
+ "thunder": {
+  "ok": true
+ },
+ "frank": {
+  "ok": true
+ },
+ "curiosity": {
+  "ok": true
+ },
+ "international": {
+  "ok": true
+ },
+ "stand": {
+  "ok": true
+ },
+ "stable": {
+  "ok": true
+ },
+ "establishment": {
+  "ok": true
+ },
+ "rear": {
+  "ok": true
+ },
+ "daylight": {
+  "ok": true
+ },
+ "gravity": {
+  "ok": true
+ },
+ "soil": {
+  "ok": true
+ },
+ "beat": {
+  "ok": true
+ },
+ "whip": {
+  "ok": true
+ },
+ "starve": {
+  "ok": true
+ },
+ "image": {
+  "ok": true
+ },
+ "equivalent": {
+  "ok": true
+ },
+ "plunge": {
+  "ok": true
+ },
+ "cash": {
+  "ok": true
+ },
+ "flash": {
+  "ok": true
+ },
+ "uneasy": {
+  "ok": true
+ },
+ "ease": {
+  "ok": true
+ },
+ "relax": {
+  "ok": true
+ },
+ "fair": {
+  "ok": true
+ },
+ "body": {
+  "ok": true
+ },
+ "past": {
+  "ok": true
+ },
+ "western": {
+  "ok": true
+ },
+ "comprehension": {
+  "ok": true
+ },
+ "sports": {
+  "ok": true
+ },
+ "two": {
+  "ok": true
+ },
+ "club": {
+  "ok": true
+ },
+ "technology": {
+  "ok": true
+ },
+ "three": {
+  "ok": true
+ },
+ "tourists": {
+  "ok": true
+ },
+ "countries": {
+  "ok": true
+ },
+ "see": {
+  "ok": true
+ },
+ "develop": {
+  "ok": true
+ },
+ "living": {
+  "ok": true
+ },
+ "quality": {
+  "ok": true
+ },
+ "difficult": {
+  "ok": true
+ },
+ "writing": {
+  "ok": true
+ },
+ "box": {
+  "ok": true
+ },
+ "project": {
+  "ok": true
+ },
+ "risk": {
+  "ok": true
+ },
+ "workshops": {
+  "ok": true
+ },
+ "october": {
+  "ok": true
+ },
+ "colleges": {
+  "ok": true
+ },
+ "professional": {
+  "ok": true
+ },
+ "half": {
+  "ok": true
+ },
+ "leading": {
+  "ok": true
+ },
+ "fell": {
+  "ok": true
+ },
+ "beginning": {
+  "ok": true
+ },
+ "pressure": {
+  "ok": true
+ },
+ "including": {
+  "ok": true
+ },
+ "relationship": {
+  "ok": true
+ },
+ "bring": {
+  "ok": true
+ },
+ "smart": {
+  "ok": true
+ },
+ "works": {
+  "ok": true
+ },
+ "sent": {
+  "ok": true
+ }
+}

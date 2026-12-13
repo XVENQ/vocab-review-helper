@@ -1,0 +1,5721 @@
+{
+ "thrust": {
+  "word": "thrust",
+  "form": "thrust",
+  "sense": "猛推",
+  "en": "He thrust open the door and entered the room.",
+  "zh": "他猛地推开门，走进了房间。"
+ },
+ "trust": {
+  "word": "trust",
+  "form": "trust",
+  "sense": "信任",
+  "en": "Can you trust your instincts in this situation?",
+  "zh": "在这种情况下，你能信任你的直觉吗？"
+ },
+ "plunge": {
+  "word": "plunge",
+  "form": "plunged",
+  "sense": "骤降",
+  "en": "The temperature plunged below zero last night.",
+  "zh": "昨夜气温骤降到零度以下。"
+ },
+ "dive": {
+  "word": "dive",
+  "form": "dive",
+  "sense": "跳水，潜水，俯冲",
+  "en": "The fish made a sudden dive into the depths of the lake.",
+  "zh": "鱼突然潜入湖的深处。"
+ },
+ "ash": {
+  "word": "ash",
+  "form": "ash",
+  "sense": "灰",
+  "en": "The ancient city was buried under layers of ash.",
+  "zh": "古城被层层灰烬所掩埋。"
+ },
+ "dash": {
+  "word": "dash",
+  "form": "dash",
+  "sense": "猛冲",
+  "en": "The athlete dashed to the finish line.",
+  "zh": "运动员猛冲向终点线。"
+ },
+ "rush": {
+  "word": "rush",
+  "form": "rush",
+  "sense": "冲",
+  "en": "She rushed to the store to buy the last ticket.",
+  "zh": "她急忙冲向商店买最后一张票。"
+ },
+ "drown": {
+  "word": "drown",
+  "form": "drown",
+  "sense": "淹死",
+  "en": "The child was almost drowned in the pool.",
+  "zh": "这个孩子几乎在游泳池里淹死。"
+ },
+ "clash": {
+  "word": "clash",
+  "form": "clash",
+  "sense": "冲突",
+  "en": "There was a clash between the two teams over the project.",
+  "zh": "两个团队在项目上发生了冲突。"
+ },
+ "smash": {
+  "word": "smash",
+  "form": "smash",
+  "sense": "打碎",
+  "en": "He smashed the vase against the wall in anger.",
+  "zh": "他愤怒地用力把花瓶摔在墙上。"
+ },
+ "ashamed": {
+  "word": "ashamed",
+  "form": "ashamed",
+  "sense": "感到羞愧的",
+  "en": "She felt ashamed to have failed the exam.",
+  "zh": "她为考试不及格感到羞愧。"
+ },
+ "shame": {
+  "word": "shame",
+  "form": "shame",
+  "sense": "遗憾",
+  "en": "It is a shame that so many people are unemployed.",
+  "zh": "这么多人失业真是太遗憾了。"
+ },
+ "crash": {
+  "word": "crash",
+  "form": "crash",
+  "sense": "撞碎",
+  "en": "The glass crashed to the ground when it fell.",
+  "zh": "玻璃杯掉下来时摔碎了。"
+ },
+ "cash": {
+  "word": "cash",
+  "form": "cash",
+  "sense": "现金",
+  "en": "I need to cash my paycheck before the bank closes.",
+  "zh": "我需要在银行关闭前把薪水换成现金。"
+ },
+ "flash": {
+  "word": "flash",
+  "form": "flashed",
+  "sense": "闪光",
+  "en": "The camera flashed as the model walked down the runway.",
+  "zh": "模特走下T台时，相机闪光灯闪了一下。"
+ },
+ "uneasy": {
+  "word": "uneasy",
+  "form": "uneasy",
+  "sense": "心神不安的",
+  "en": "He felt uneasy about the upcoming exam.",
+  "zh": "他对即将到来的考试感到不安。"
+ },
+ "ease": {
+  "word": "ease",
+  "form": "eased",
+  "sense": "减轻",
+  "en": "The new medication has eased his pain.",
+  "zh": "新药减轻了他的痛苦。"
+ },
+ "relax": {
+  "word": "relax",
+  "form": "relaxes",
+  "sense": "放松",
+  "en": "Let's go for a walk to relax after work.",
+  "zh": "下班后我们去散步放松一下。"
+ },
+ "upset": {
+  "word": "upset",
+  "form": "upset",
+  "sense": "心烦",
+  "en": "The news of the company's layoff upset the employees.",
+  "zh": "公司裁员的消息让员工们心烦。"
+ },
+ "up-to-date": {
+  "word": "up-to-date",
+  "form": "up-to-date",
+  "sense": "最新的",
+  "en": "The library has all the up-to-date books on the subject.",
+  "zh": "图书馆有这个主题的所有最新书籍。"
+ },
+ "sense": {
+  "word": "sense",
+  "form": "sensed",
+  "sense": "感觉",
+  "en": "She sensed a change in the atmosphere.",
+  "zh": "她感觉到气氛有变化。"
+ },
+ "sensitive": {
+  "word": "sensitive",
+  "form": "sensitive",
+  "sense": "敏感的",
+  "en": "She is sensitive to criticism.",
+  "zh": "她对批评很敏感。"
+ },
+ "sensible": {
+  "word": "sensible",
+  "form": "sensible",
+  "sense": "明智的",
+  "en": "It was a sensible decision to cancel the trip.",
+  "zh": "取消旅行是个明智的决定。"
+ },
+ "commonsense": {
+  "word": "commonsense",
+  "form": "commonsense",
+  "sense": "常识",
+  "en": "It's commonsense to wear a helmet when riding a bike.",
+  "zh": "骑自行车时戴头盔是常识。"
+ },
+ "nonsense": {
+  "word": "nonsense",
+  "form": "nonsense",
+  "sense": "胡说",
+  "en": "That's just nonsense; it can't be true.",
+  "zh": "那只是胡说，不可能是真的。"
+ },
+ "tense": {
+  "word": "tense",
+  "form": "tense",
+  "sense": "紧张的",
+  "en": "The students were tense before the exam.",
+  "zh": "考试前学生们都很紧张。"
+ },
+ "intense": {
+  "word": "intense",
+  "form": "intense",
+  "sense": "强烈的",
+  "en": "The pain was intense after the operation.",
+  "zh": "手术后疼痛非常强烈。"
+ },
+ "intensive": {
+  "word": "intensive",
+  "form": "intensive",
+  "sense": "加强的",
+  "en": "She received intensive language training before the interview.",
+  "zh": "面试前她接受了加强的语言训练。"
+ },
+ "intensively": {
+  "word": "intensively",
+  "form": "intensively",
+  "sense": "密集地",
+  "en": "The crops were cultivated intensively on the small farm.",
+  "zh": "在这小块农场上密集地耕种庄稼。"
+ },
+ "sturdy": {
+  "word": "sturdy",
+  "form": "sturdy",
+  "sense": "强健的，结实的",
+  "en": "The sturdy little boy carried the heavy box.",
+  "zh": "那个健壮的小男孩搬起了那个沉重的箱子。"
+ },
+ "stand": {
+  "word": "stand",
+  "form": "stand",
+  "sense": "站立",
+  "en": "Please stand up when the teacher enters the classroom.",
+  "zh": "老师进教室时请起立。"
+ },
+ "steady": {
+  "word": "steady",
+  "form": "steady",
+  "sense": "稳定的，平稳的；使稳定",
+  "en": "The boat was steady in the calm sea.",
+  "zh": "船在平静的海面上稳定行驶。"
+ },
+ "stable": {
+  "word": "stable",
+  "form": "stable",
+  "sense": "稳定的",
+  "en": "The patient's condition is stable after the operation.",
+  "zh": "患者术后的情况稳定。"
+ },
+ "stability": {
+  "word": "stability",
+  "form": "stability",
+  "sense": "稳定",
+  "en": "The economy showed signs of increased stability.",
+  "zh": "经济显示出增长的稳定迹象。"
+ },
+ "establish": {
+  "word": "establish",
+  "form": "established",
+  "sense": "建立，设立，确立",
+  "en": "The company was established with a clear mission and vision.",
+  "zh": "该公司以明确的使命和愿景成立。"
+ },
+ "establishment": {
+  "word": "establishment",
+  "form": "establishment",
+  "sense": "建立",
+  "en": "The establishment of the new hospital improved local health care.",
+  "zh": "新医院的建立改善了当地的医疗条件。"
+ },
+ "foundation": {
+  "word": "foundation",
+  "form": "n.",
+  "sense": "基础",
+  "en": "The strong foundation of the building is essential for its stability.",
+  "zh": "这座建筑稳固的基础是至关重要的。"
+ },
+ "construction": {
+  "word": "construction",
+  "form": "n.",
+  "sense": "建设，建筑物，结构",
+  "en": "The construction of the new library is expected to be completed by the end of this year.",
+  "zh": "新图书馆的建设预计将在今年年底完成。"
+ },
+ "fountain": {
+  "word": "fountain",
+  "form": "n.",
+  "sense": "喷泉，泉水",
+  "en": "The beautiful fountain in the park is a popular spot for relaxation.",
+  "zh": "公园里那美丽的喷泉是休闲的热门地点。"
+ },
+ "mountain": {
+  "word": "mountain",
+  "form": "n.",
+  "sense": "山",
+  "en": "The mountain range stretches across the horizon, offering a breathtaking view.",
+  "zh": "山脉横跨地平线，提供了令人叹为观止的景色。"
+ },
+ "mount": {
+  "word": "mount",
+  "form": "v./n.",
+  "sense": "登上，增加；山（峰）",
+  "en": "The climber successfully mounted the peak of the mountain.",
+  "zh": "登山者成功登上了山顶。"
+ },
+ "amount": {
+  "word": "amount",
+  "form": "n./v.",
+  "sense": "数量，总额；总计，等于",
+  "en": "The amount of rainfall this year has been significantly higher than last year.",
+  "zh": "今年的降雨量比去年显著增加。"
+ },
+ "beg": {
+  "word": "beg",
+  "form": "v.",
+  "sense": "乞讨，恳求",
+  "en": "She begged the shopkeeper for a discount on the groceries.",
+  "zh": "她恳求店主在杂货上打折。"
+ },
+ "beggar": {
+  "word": "beggar",
+  "form": "n./vt.",
+  "sense": "乞丐；使贫穷",
+  "en": "The beggar's outstretched hand sought alms from passersby.",
+  "zh": "乞丐伸出求助的手向路人乞讨。"
+ },
+ "cable": {
+  "word": "cable",
+  "form": "cable",
+  "sense": "缆, 索",
+  "en": "The cable TV service provides numerous channels.",
+  "zh": "有线电视服务提供了众多频道。"
+ },
+ "capacity": {
+  "word": "capacity",
+  "form": "capacity",
+  "sense": "容量, 能力",
+  "en": "The bottle's capacity is only half a liter.",
+  "zh": "这个瓶子的容量只有半升。"
+ },
+ "capture": {
+  "word": "capture",
+  "form": "capture",
+  "sense": "捕获, 俘获",
+  "en": "The police captured the thief red-handed.",
+  "zh": "警察当场抓住了小偷。"
+ },
+ "escape": {
+  "word": "escape",
+  "form": "escape",
+  "sense": "逃跑, 逃避；逃跑",
+  "en": "He managed to escape from the burning building.",
+  "zh": "他设法逃离了燃烧的大楼。"
+ },
+ "avoid": {
+  "word": "avoid",
+  "form": "avoid",
+  "sense": "避免, 避开",
+  "en": "She tried to avoid making mistakes in her work.",
+  "zh": "她尽力避免在工作中犯错误。"
+ },
+ "sweat": {
+  "word": "sweat",
+  "form": "sweat",
+  "sense": "汗；出汗",
+  "en": "He sweated profusely during the hot summer day.",
+  "zh": "在炎热的夏日，他汗流浃背。"
+ },
+ "actor": {
+  "word": "actor",
+  "form": "actor",
+  "sense": "演员",
+  "en": "He dreamed of becoming an actor until he discovered stage fright.",
+  "zh": "他一直梦想成为一名演员，直到他发现自己有舞台恐惧症。"
+ },
+ "actress": {
+  "word": "actress",
+  "form": "actress",
+  "sense": "女演员",
+  "en": "The young actress won the award for her role in the war film.",
+  "zh": "那位年轻女演员因在战争片中的角色而获奖。"
+ },
+ "actual": {
+  "word": "actual",
+  "form": "actual",
+  "sense": "真实的，实际的",
+  "en": "The bill was twice the actual cost — the waiter had made a mistake.",
+  "zh": "账单是实际成本的两倍——服务员弄错了。"
+ },
+ "actually": {
+  "word": "actually",
+  "form": "actually",
+  "sense": "实际上",
+  "en": "Actually, I wanted to say sorry, not laugh at you.",
+  "zh": "实际上，我是想道歉，而不是嘲笑你。"
+ },
+ "exact": {
+  "word": "exact",
+  "form": "exact",
+  "sense": "准确的，精确的",
+  "en": "Nobody knows the exact number of stars in our galaxy.",
+  "zh": "没有人知道我们银河系中恒星的确切数量。"
+ },
+ "exactly": {
+  "word": "exactly",
+  "form": "exactly",
+  "sense": "确切地",
+  "en": "The train left at exactly nine o'clock, and we nearly missed it.",
+  "zh": "火车正好在九点发车，我们差点没赶上。"
+ },
+ "precise": {
+  "word": "precise",
+  "form": "precise",
+  "sense": "精确的，准确的",
+  "en": "Nobody remembers the precise date the two countries signed the treaty.",
+  "zh": "没有人记得两国签署条约的确切日期。"
+ },
+ "precisely": {
+  "word": "precisely",
+  "form": "precisely",
+  "sense": "精确地，恰好",
+  "en": "The train arrived at precisely four o'clock, not a minute late.",
+  "zh": "火车正好在四点到达，没有迟到一分钟。"
+ },
+ "found": {
+  "word": "found",
+  "form": "found",
+  "sense": "创立，建立",
+  "en": "The school was founded by a village teacher in 1952.",
+  "zh": "这所学校由一位乡村教师创建于 1952 年。"
+ },
+ "bold": {
+  "word": "bold",
+  "form": "bold",
+  "sense": "大胆的",
+  "en": "It was a bold decision to quit a stable job and go traveling.",
+  "zh": "辞掉稳定工作去旅行是个大胆的决定。"
+ },
+ "bald": {
+  "word": "bald",
+  "form": "bald",
+  "sense": "秃的，秃头的",
+  "en": "The bald man in the photo is my grandfather at thirty.",
+  "zh": "照片里秃顶的是我三十岁的爷爷。"
+ },
+ "ball": {
+  "word": "ball",
+  "form": "ball",
+  "sense": "球，舞会",
+  "en": "The dog ran across the field to catch the ball.",
+  "zh": "狗跑过草地接球。"
+ },
+ "act": {
+  "word": "act",
+  "form": "act",
+  "sense": "行动，表演",
+  "en": "We must act now, before the problem gets out of control.",
+  "zh": "必须趁问题还没失控立刻行动。"
+ },
+ "action": {
+  "word": "action",
+  "form": "action",
+  "sense": "行动，作用，情节",
+  "en": "The government finally took action to protect the ancient temple.",
+  "zh": "政府终于采取行动保护那座古庙。"
+ },
+ "active": {
+  "word": "active",
+  "form": "active",
+  "sense": "积极的，活跃的，主动的",
+  "en": "My grandmother stays active by swimming every morning at seventy.",
+  "zh": "我奶奶七十岁了还每天早上游泳，保持活力。"
+ },
+ "activity": {
+  "word": "activity",
+  "form": "activity",
+  "sense": "活动，活跃",
+  "en": "Camping is my favorite outdoor activity in spring.",
+  "zh": "野营是我春天最喜欢的户外活动。"
+ },
+ "sweet": {
+  "word": "sweet",
+  "form": "sweet",
+  "sense": "甜的，甜美的",
+  "en": "The cake tastes very sweet.",
+  "zh": "蛋糕尝起来非常甜。"
+ },
+ "sweater": {
+  "word": "sweater",
+  "form": "sweater",
+  "sense": "厚运动衫，毛线衫",
+  "en": "She wore a cozy sweater over her shirt.",
+  "zh": "她在外面套了一件舒适的毛衣。"
+ },
+ "salt": {
+  "word": "salt",
+  "form": "salt",
+  "sense": "盐；咸的；腌",
+  "en": "Salt is essential for flavoring food.",
+  "zh": "盐是调味食品的必需品。"
+ },
+ "sugar": {
+  "word": "sugar",
+  "form": "sugar",
+  "sense": "糖；加糖",
+  "en": "She added sugar to her coffee.",
+  "zh": "她往咖啡里加了糖。"
+ },
+ "calm": {
+  "word": "calm",
+  "form": "calm",
+  "sense": "平静的，镇静的；使平静",
+  "en": "The calm sea was perfect for sailing.",
+  "zh": "平静的大海非常适合航海。"
+ },
+ "mature": {
+  "word": "mature",
+  "form": "mature",
+  "sense": "成熟的；成熟",
+  "en": "The fruit has ripened and is now mature.",
+  "zh": "水果已经成熟了。"
+ },
+ "immature": {
+  "word": "immature",
+  "form": "immature",
+  "sense": "不成熟的",
+  "en": "Her ideas are still very immature.",
+  "zh": "她的想法仍然很不成熟。"
+ },
+ "item": {
+  "word": "item",
+  "form": "item",
+  "sense": "物品，项目，条款",
+  "en": "Please check all the items on the list.",
+  "zh": "请检查清单上的所有项目。"
+ },
+ "satisfaction": {
+  "word": "satisfaction",
+  "form": "satisfaction",
+  "sense": "满意, 满足",
+  "en": "Nothing gives a teacher more satisfaction than seeing students succeed.",
+  "zh": "没有什么比看到学生成功更让老师感到满意。"
+ },
+ "classic": {
+  "word": "classic",
+  "form": "classic",
+  "sense": "经典的；经典作品",
+  "en": "The novel is a classic of English literature, translated into forty languages.",
+  "zh": "这部小说是英国文学的经典之作，已被译成 40 种语言。"
+ },
+ "classical": {
+  "word": "classical",
+  "form": "classical",
+  "sense": "古典的, 传统的",
+  "en": "My father plays classical music on the piano every Sunday morning.",
+  "zh": "我爸每周日早上在钢琴上演奏古典音乐。"
+ },
+ "classify": {
+  "word": "classify",
+  "form": "classify",
+  "sense": "分类",
+  "en": "The library classifies books by subject and then by author.",
+  "zh": "图书馆按照学科和作者对书籍进行分类。"
+ },
+ "clarify": {
+  "word": "clarify",
+  "form": "clarify",
+  "sense": "澄清",
+  "en": "Could you clarify the second point? I didn't quite follow you.",
+  "zh": "你能澄清第二点吗？我没完全听懂。"
+ },
+ "clarification": {
+  "word": "clarification",
+  "form": "clarification",
+  "sense": "澄清",
+  "en": "The confusing rule was dropped after we asked for clarification.",
+  "zh": "在要求澄清后，那条令人困惑的规则被取消了。"
+ },
+ "clarity": {
+  "word": "clarity",
+  "form": "clarity",
+  "sense": "清晰, 明晰",
+  "en": "Her explanation brought clarity to a very confusing contract.",
+  "zh": "她的解释使那份令人困惑的合同变得清晰。"
+ },
+ "officer": {
+  "word": "officer",
+  "form": "officer",
+  "sense": "军官, 官员",
+  "en": "The officer checked every passenger's passport before boarding began.",
+  "zh": "登机前，警官检查了每位乘客的护照。"
+ },
+ "champion": {
+  "word": "champion",
+  "form": "champion",
+  "sense": "冠军，拥护者",
+  "en": "She became the national champion at sixteen and turned professional a year later.",
+  "zh": "她16岁成为全国冠军，一年后转为职业选手。"
+ },
+ "camp": {
+  "word": "camp",
+  "form": "camp",
+  "sense": "营地，露营",
+  "en": "We set up camp by the river and cooked dinner over a fire.",
+  "zh": "我们在河边扎营，生火做晚饭。"
+ },
+ "campaign": {
+  "word": "campaign",
+  "form": "campaign",
+  "sense": "运动，战役",
+  "en": "The city started a campaign to encourage people to sort their rubbish.",
+  "zh": "市里发起了一场鼓励垃圾分类的运动。"
+ },
+ "campus": {
+  "word": "campus",
+  "form": "campus",
+  "sense": "校园，学校场地",
+  "en": "It takes ten minutes to walk from my dorm to the library on campus.",
+  "zh": "从宿舍走到校内图书馆要十分钟。"
+ },
+ "tent": {
+  "word": "tent",
+  "form": "tent",
+  "sense": "帐篷",
+  "en": "Put up a tent.",
+  "zh": "搭帐篷。"
+ },
+ "content": {
+  "word": "content",
+  "form": "content",
+  "sense": "内容，目录；满意的",
+  "en": "The teacher cares more about the content of your essay than its length.",
+  "zh": "老师更在意作文的内容而非长度。"
+ },
+ "satisfy": {
+  "word": "satisfy",
+  "form": "satisfy",
+  "sense": "满足，使满意",
+  "en": "A quick snack won't satisfy your hunger after a whole morning's climbing.",
+  "zh": "爬了一上午山，零食满足不了你的肚子。"
+ },
+ "satisfactory": {
+  "word": "satisfactory",
+  "form": "satisfactory",
+  "sense": "令人满意的",
+  "en": "His answer was satisfactory, but far from the best in the class.",
+  "zh": "他的回答尚可，但远非全班最佳。"
+ },
+ "official": {
+  "word": "official",
+  "form": "official",
+  "sense": "官方的，正式的",
+  "en": "The official statement was released by the government.",
+  "zh": "政府发布了官方声明。"
+ },
+ "combine": {
+  "word": "combine",
+  "form": "combine",
+  "sense": "结合，联合",
+  "en": "The company combines technology and design to create innovative products.",
+  "zh": "这家公司结合技术和设计来创造创新产品。"
+ },
+ "combination": {
+  "word": "combination",
+  "form": "combination",
+  "sense": "结合，联合",
+  "en": "A combination of exercise and a healthy diet is important for good health.",
+  "zh": "运动和健康饮食的结合对健康很重要。"
+ },
+ "connect": {
+  "word": "connect",
+  "form": "connect",
+  "sense": "连接，联系",
+  "en": "The new road will connect the city center to the airport.",
+  "zh": "这条新路将市中心与机场连接起来。"
+ },
+ "connection": {
+  "word": "connection",
+  "form": "connection",
+  "sense": "连接，关系",
+  "en": "There is a direct connection between the two train stations.",
+  "zh": "这两个火车站之间有直达的连接。"
+ },
+ "link": {
+  "word": "link",
+  "form": "link",
+  "sense": "连接，联系",
+  "en": "The link between the two computers was established through a cable.",
+  "zh": "两台电脑通过电缆建立了连接。"
+ },
+ "join": {
+  "word": "join",
+  "form": "join",
+  "sense": "参加，连接",
+  "en": "She decided to join the hiking group for the weekend trip.",
+  "zh": "她决定加入周末徒步旅行的小组。"
+ },
+ "loose": {
+  "word": "loose",
+  "form": "loose",
+  "sense": "宽松的",
+  "en": "The dress is too loose for the party.",
+  "zh": "这件连衣裙派对上太宽松了。"
+ },
+ "loosen": {
+  "word": "loosen",
+  "form": "loosen",
+  "sense": "解开",
+  "en": "He loosened his tie before entering the meeting.",
+  "zh": "他进入会议室前解开了领带。"
+ },
+ "code": {
+  "word": "code",
+  "form": "code",
+  "sense": "代码",
+  "en": "The software requires a specific code to activate the new feature.",
+  "zh": "该软件需要特定的代码来激活新功能。"
+ },
+ "communicate": {
+  "word": "communicate",
+  "form": "communicate",
+  "sense": "交流",
+  "en": "We need to communicate our ideas clearly to the team.",
+  "zh": "我们需要清楚地与团队交流我们的想法。"
+ },
+ "communication": {
+  "word": "communication",
+  "form": "communication",
+  "sense": "交流",
+  "en": "Effective communication is essential in a team environment.",
+  "zh": "在团队环境中，有效的交流是必不可少的。"
+ },
+ "mutual": {
+  "word": "mutual",
+  "form": "mutual",
+  "sense": "相互的",
+  "en": "They have a mutual understanding of each other's needs.",
+  "zh": "他们相互理解对方的需求。"
+ },
+ "community": {
+  "word": "community",
+  "form": "community",
+  "sense": "社区",
+  "en": "The local community is organizing a charity event this weekend.",
+  "zh": "本周末当地社区将举办一场慈善活动。"
+ },
+ "barber": {
+  "word": "barber",
+  "form": "barber",
+  "sense": "理发师",
+  "en": "The barber gave me a quick trim before my big day.",
+  "zh": "理发师在我大日子前给我做了个快速修剪。"
+ },
+ "beard": {
+  "word": "beard",
+  "form": "beard",
+  "sense": "胡须",
+  "en": "The man has a long, full beard.",
+  "zh": "这个男人长着一长满的胡须。"
+ },
+ "rear": {
+  "word": "rear",
+  "form": "rear",
+  "sense": "后部",
+  "en": "There is enough space at the rear of the car for two bags.",
+  "zh": "汽车后部有足够空间放两个包。"
+ },
+ "bathe": {
+  "word": "bathe",
+  "form": "bathe",
+  "sense": "洗澡",
+  "en": "He likes to bathe in the morning sun.",
+  "zh": "他喜欢在早晨的阳光下沐浴。"
+ },
+ "basin": {
+  "word": "basin",
+  "form": "basin",
+  "sense": "盆，水池",
+  "en": "The basin is full of dirty water.",
+  "zh": "盆里装满了脏水。"
+ },
+ "shower": {
+  "word": "shower",
+  "form": "shower",
+  "sense": "淋浴；阵雨",
+  "en": "She took a quick shower before going to work.",
+  "zh": "她在去上班前洗了个快淋浴。"
+ },
+ "basic": {
+  "word": "basic",
+  "form": "basic",
+  "sense": "基本的",
+  "en": "We need to understand the basic principles of physics to solve the problem.",
+  "zh": "我们需要了解物理的基本原理来解决这个问题。"
+ },
+ "beneath": {
+  "word": "beneath",
+  "form": "beneath",
+  "sense": "在…之下",
+  "en": "The treasure box was buried beneath the old apple tree.",
+  "zh": "宝箱埋在那棵老苹果树的下方。"
+ },
+ "underneath": {
+  "word": "underneath",
+  "form": "underneath",
+  "sense": "在…下面",
+  "en": "The cat loves sleeping underneath the warm blanket in winter.",
+  "zh": "猫喜欢在温暖的毯子下面过冬。"
+ },
+ "lower": {
+  "word": "lower",
+  "form": "lower",
+  "sense": "较低的；降低",
+  "en": "The shop lowered its prices to compete with the online store.",
+  "zh": "为了与网店竞争，商店降低了价格。"
+ },
+ "undergo": {
+  "word": "undergo",
+  "form": "undergo",
+  "sense": "经历；经受",
+  "en": "The bridge must undergo a safety check before reopening.",
+  "zh": "大桥在重新开放前必须进行安全检查。"
+ },
+ "cast": {
+  "word": "cast",
+  "form": "cast",
+  "sense": "投，抛，投射；演员阵容",
+  "en": "The old tree cast a long shadow across the playground at sunset.",
+  "zh": "夕阳下，老树在操场上投下了长长的影子。"
+ },
+ "forth": {
+  "word": "forth",
+  "form": "forth",
+  "sense": "向前",
+  "en": "The pendulum swung back and forth, counting the quiet seconds.",
+  "zh": "钟摆来回摆动，计算着安静的秒数。"
+ },
+ "forecast": {
+  "word": "forecast",
+  "form": "forecast",
+  "sense": "预报，预测",
+  "en": "The weather forecast says it will snow heavily this weekend.",
+  "zh": "天气预报显示这周末将有大量降雪。"
+ },
+ "basically": {
+  "word": "basically",
+  "form": "basically",
+  "sense": "基本上",
+  "en": "He is basically a good student, but he needs to work harder.",
+  "zh": "他基本上是个好学生，但他需要更加努力。"
+ },
+ "backward": {
+  "word": "backward",
+  "form": "backward",
+  "sense": "向后的，落后的；向后",
+  "en": "The child took a backward step when he saw the dog.",
+  "zh": "孩子看到狗时向后退了一步。"
+ },
+ "inward": {
+  "word": "inward",
+  "form": "inward",
+  "sense": "向内的，内心的；向内",
+  "en": "She felt an inward sense of peace after the long journey.",
+  "zh": "长途旅行后，她感到内心有一种平静感。"
+ },
+ "outward": {
+  "word": "outward",
+  "form": "outward",
+  "sense": "向外的，外表的；向外",
+  "en": "The outward appearance of the house is quite old, but it's been recently renovated inside.",
+  "zh": "这所房子的外观相当古老，但内部最近已经翻新了。"
+ },
+ "outdoors": {
+  "word": "outdoors",
+  "form": "outdoors",
+  "sense": "在户外；户外",
+  "en": "We decided to have the barbecue outdoors because of the nice weather.",
+  "zh": "由于天气好，我们决定在户外举行烧烤。"
+ },
+ "indoors": {
+  "word": "indoors",
+  "form": "indoors",
+  "sense": "在室内，在屋里",
+  "en": "The children are playing indoors because it's raining outside.",
+  "zh": "孩子们在室内玩，因为外面在下雨。"
+ },
+ "nearby": {
+  "word": "nearby",
+  "form": "nearby",
+  "sense": "附近的；在附近",
+  "en": "There's a park nearby where we can go for a walk.",
+  "zh": "附近有个公园，我们可以去那里散步。"
+ },
+ "nearly": {
+  "word": "nearly",
+  "form": "nearly",
+  "sense": "差不多",
+  "en": "I nearly missed the bus this morning.",
+  "zh": "今天早上我差点错过了公交车。"
+ },
+ "forehead": {
+  "word": "forehead",
+  "form": "forehead",
+  "sense": "额, 前额",
+  "en": "The teacher's forehead was furrowed with concern.",
+  "zh": "老师的额头因担忧而皱起。"
+ },
+ "ahead": {
+  "word": "ahead",
+  "form": "ahead",
+  "sense": "向前, 提前；领先的",
+  "en": "We need to plan ahead for the upcoming project.",
+  "zh": "我们需要提前规划即将到来的项目。"
+ },
+ "shoulder": {
+  "word": "shoulder",
+  "form": "shoulder",
+  "sense": "肩；肩负, 承担",
+  "en": "She shouldered the responsibility for the team's failure.",
+  "zh": "她承担了团队失败的责任。"
+ },
+ "abroad": {
+  "word": "abroad",
+  "form": "abroad",
+  "sense": "在国外, 到海外",
+  "en": "Many students choose to study abroad for better opportunities.",
+  "zh": "许多学生选择出国留学以获得更好的机会。"
+ },
+ "broad": {
+  "word": "broad",
+  "form": "broad",
+  "sense": "宽的, 广泛的",
+  "en": "The broad street was lined with tall buildings.",
+  "zh": "宽阔的街道两旁是高楼大厦。"
+ },
+ "road": {
+  "word": "road",
+  "form": "road",
+  "sense": "路, 道路, 途径",
+  "en": "The road is closed due to construction work.",
+  "zh": "这条路因施工而关闭。"
+ },
+ "breadth": {
+  "word": "breadth",
+  "form": "breadth",
+  "sense": "宽度",
+  "en": "The breadth of the river was impressive.",
+  "zh": "这条河的宽度令人印象深刻。"
+ },
+ "broadcast": {
+  "word": "broadcast",
+  "form": "broadcast",
+  "sense": "广播, 播放；广播",
+  "en": "The news of the victory was broadcast to the entire nation.",
+  "zh": "胜利的消息被广播给整个国家。"
+ },
+ "receiver": {
+  "word": "receiver",
+  "form": "receiver",
+  "sense": "接收器",
+  "en": "The new model of receiver offers better sound quality.",
+  "zh": "这款新型接收器提供了更好的音质。"
+ },
+ "reception": {
+  "word": "reception",
+  "form": "reception",
+  "sense": "接待",
+  "en": "The hotel staff provided excellent reception services.",
+  "zh": "酒店员工提供了出色的接待服务。"
+ },
+ "receipt": {
+  "word": "receipt",
+  "form": "receipt",
+  "sense": "收据",
+  "en": "Please keep the receipt for your records.",
+  "zh": "请保留收据以备记录。"
+ },
+ "accept": {
+  "word": "accept",
+  "form": "accept",
+  "sense": "接受",
+  "en": "She accepted the job offer with great enthusiasm.",
+  "zh": "她热情地接受了工作邀请。"
+ },
+ "concept": {
+  "word": "concept",
+  "form": "concept",
+  "sense": "观念",
+  "en": "The concept of global warming is widely accepted now.",
+  "zh": "全球变暖的观念现在被广泛接受。"
+ },
+ "conceptual": {
+  "word": "conceptual",
+  "form": "conceptual",
+  "sense": "概念的",
+  "en": "The artist's work is highly conceptual and thought-provoking.",
+  "zh": "艺术家的作品非常概念化且发人深省。"
+ },
+ "accident": {
+  "word": "accident",
+  "form": "accident",
+  "sense": "事故",
+  "en": "An accident at the construction site caused a traffic jam.",
+  "zh": "建筑工地的意外事故造成交通堵塞。"
+ },
+ "incident": {
+  "word": "incident",
+  "form": "incident",
+  "sense": "事件",
+  "en": "The minor incident was quickly resolved by the authorities.",
+  "zh": "这个小事件很快就被当局解决了。"
+ },
+ "width": {
+  "word": "width",
+  "form": "width",
+  "sense": "宽度",
+  "en": "The width of the desk is 1 meter.",
+  "zh": "桌子的宽度是1米。"
+ },
+ "wide": {
+  "word": "wide",
+  "form": "wide",
+  "sense": "宽的",
+  "en": "The wide street is lined with trees on both sides.",
+  "zh": "这条宽阔的街道两旁种满了树。"
+ },
+ "blackboard": {
+  "word": "blackboard",
+  "form": "blackboard",
+  "sense": "黑板",
+  "en": "The teacher wrote the key points on the blackboard.",
+  "zh": "老师把要点写在黑板上。"
+ },
+ "cupboard": {
+  "word": "cupboard",
+  "form": "cupboard",
+  "sense": "碗柜",
+  "en": "She kept her dishes in the cupboard.",
+  "zh": "她把餐具放在碗柜里。"
+ },
+ "aboard": {
+  "word": "aboard",
+  "form": "aboard",
+  "sense": "在船上",
+  "en": "We will set sail as soon as everyone is aboard.",
+  "zh": "等所有人都上船后，我们就会起航。"
+ },
+ "deck": {
+  "word": "deck",
+  "form": "deck",
+  "sense": "甲板",
+  "en": "Passengers can relax on the sun deck.",
+  "zh": "乘客可以在阳光甲板上休息。"
+ },
+ "ditch": {
+  "word": "ditch",
+  "form": "ditch",
+  "sense": "沟渠",
+  "en": "The farmer dug a new ditch to drain the field.",
+  "zh": "农民挖了一条新沟渠来排干田地。"
+ },
+ "receive": {
+  "word": "receive",
+  "form": "receive",
+  "sense": "收到",
+  "en": "I received a gift from my friend.",
+  "zh": "我收到了朋友送的礼物。"
+ },
+ "judge": {
+  "word": "judge",
+  "form": "judge",
+  "sense": "判断（人）",
+  "en": "Please don't judge people by their appearance.",
+  "zh": "请不要以外貌判断人。"
+ },
+ "judgement": {
+  "word": "judgement",
+  "form": "judgement",
+  "sense": "判断",
+  "en": "In my judgement, the evidence is not enough to make a decision.",
+  "zh": "依我看，证据不足以做出决定。"
+ },
+ "sunlight": {
+  "word": "sunlight",
+  "form": "sunlight",
+  "sense": "日光",
+  "en": "The sunlight is too bright for me to read outside.",
+  "zh": "阳光太亮，我无法在外面阅读。"
+ },
+ "solar": {
+  "word": "solar",
+  "form": "solar",
+  "sense": "太阳的，日光的",
+  "en": "The solar panels convert sunlight into electricity.",
+  "zh": "太阳能板将阳光转化为电能。"
+ },
+ "sunset": {
+  "word": "sunset",
+  "form": "sunset",
+  "sense": "日落",
+  "en": "The sunset painted the sky in shades of orange and pink.",
+  "zh": "日落将天空染成了橙色和粉色。"
+ },
+ "sunrise": {
+  "word": "sunrise",
+  "form": "sunrise",
+  "sense": "日出",
+  "en": "The sunrise was a beautiful sight to behold.",
+  "zh": "日出是一幅美丽的景象。"
+ },
+ "sunshine": {
+  "word": "sunshine",
+  "form": "sunshine",
+  "sense": "阳光",
+  "en": "The sunshine felt warm and inviting on my skin.",
+  "zh": "阳光温暖而宜人地洒在我的皮肤上。"
+ },
+ "daylight": {
+  "word": "daylight",
+  "form": "daylight",
+  "sense": "日光",
+  "en": "We left early and traveled in daylight.",
+  "zh": "我们早早出发，在日光下行进。"
+ },
+ "event": {
+  "word": "event",
+  "form": "event",
+  "sense": "事件",
+  "en": "The sports meeting is the biggest event of the school year.",
+  "zh": "运动会是一学年里最重要的活动。"
+ },
+ "adopt": {
+  "word": "adopt",
+  "form": "adopt",
+  "sense": "采用",
+  "en": "The couple decided to adopt a child after years of trying.",
+  "zh": "经过多年的努力，这对夫妇决定收养一个孩子。"
+ },
+ "adapt": {
+  "word": "adapt",
+  "form": "adapt",
+  "sense": "适应",
+  "en": "It takes months for animals to adapt to life in a zoo.",
+  "zh": "动物需要几个月的时间来适应动物园的生活。"
+ },
+ "adjust": {
+  "word": "adjust",
+  "form": "adjust",
+  "sense": "调整",
+  "en": "Please adjust your seat upright before the plane lands.",
+  "zh": "飞机降落前，请调整您的座椅至直立状态。"
+ },
+ "justify": {
+  "word": "justify",
+  "form": "justify",
+  "sense": "证明正当",
+  "en": "How can you justify spending a whole month's pay on a game console?",
+  "zh": "你怎么能证明花一个月工资买游戏机的合理性呢？"
+ },
+ "just": {
+  "word": "just",
+  "form": "just",
+  "sense": "公正的",
+  "en": "She had just fallen asleep when the alarm went off.",
+  "zh": "她刚入睡，警报就响了。"
+ },
+ "unjustified": {
+  "word": "unjustified",
+  "form": "unjustified",
+  "sense": "未被证明正当的",
+  "en": "The criticism was unjustified — we followed every rule in the book.",
+  "zh": "批评是没有根据的——我们遵守了书中的每一条规则。"
+ },
+ "justice": {
+  "word": "justice",
+  "form": "justice",
+  "sense": "正义",
+  "en": "The court brought the criminal to justice after twelve years on the run.",
+  "zh": "逃亡 12 年后，法庭将罪犯绳之以法。"
+ },
+ "eventually": {
+  "word": "eventually",
+  "form": "eventually",
+  "sense": "最终",
+  "en": "The three brothers eventually agreed to divide the family farm equally.",
+  "zh": "三兄弟最终同意平分家里的农场。"
+ },
+ "prevent": {
+  "word": "prevent",
+  "form": "prevent",
+  "sense": "防止",
+  "en": "Washing hands often can prevent the spread of many diseases.",
+  "zh": "勤洗手能防止许多疾病的传播。"
+ },
+ "prohibit": {
+  "word": "prohibit",
+  "form": "prohibit",
+  "sense": "禁止",
+  "en": "Cars are prohibited from entering the old town on weekends.",
+  "zh": "周末禁止汽车进入老城。"
+ },
+ "exhibit": {
+  "word": "exhibit",
+  "form": "exhibit",
+  "sense": "展出",
+  "en": "The gallery will exhibit the painter's early works next month.",
+  "zh": "画廊下月将展出这位画家的早期作品。"
+ },
+ "display": {
+  "word": "display",
+  "form": "display",
+  "sense": "展示",
+  "en": "Rare coins from the Ming Dynasty are on display in the museum.",
+  "zh": "博物馆正展出明代珍稀钱币。"
+ },
+ "adventure": {
+  "word": "adventure",
+  "form": "adventure",
+  "sense": "冒险",
+  "en": "Traveling alone across the desert was the greatest adventure of his life.",
+  "zh": "独自穿越沙漠是他一生最伟大的冒险。"
+ },
+ "invent": {
+  "word": "invent",
+  "form": "invent",
+  "sense": "发明",
+  "en": "Edison did not invent the light bulb overnight — it took thousands of trials.",
+  "zh": "爱迪生不是一夜之间发明电灯的——试验了上千次。"
+ },
+ "invention": {
+  "word": "invention",
+  "form": "invention",
+  "sense": "发明",
+  "en": "The printing press is often called the greatest invention in history.",
+  "zh": "印刷机常被称为历史上最伟大的发明。"
+ },
+ "gradual": {
+  "word": "gradual",
+  "form": "gradual",
+  "sense": "逐渐的",
+  "en": "There has been a gradual improvement in his spoken English.",
+  "zh": "他的英语口语在逐渐提高。"
+ },
+ "gradually": {
+  "word": "gradually",
+  "form": "gradually",
+  "sense": "逐渐地",
+  "en": "The medicine worked gradually — the pain faded over three days.",
+  "zh": "药效逐渐显现，疼痛三天里慢慢消退。"
+ },
+ "final": {
+  "word": "final",
+  "form": "final",
+  "sense": "最后的",
+  "en": "The final exam covers everything learned this term.",
+  "zh": "期末考试涵盖本学期所学内容。"
+ },
+ "finally": {
+  "word": "finally",
+  "form": "finally",
+  "sense": "终于",
+  "en": "After three failed attempts, the rocket finally reached space.",
+  "zh": "三次失败后，火箭终于飞入太空。"
+ },
+ "ache": {
+  "word": "ache",
+  "form": "ache",
+  "sense": "疼痛",
+  "en": "After carrying the boxes all day, my back ached.",
+  "zh": "搬了一天箱子，我的后背疼。"
+ },
+ "headache": {
+  "word": "headache",
+  "form": "headache",
+  "sense": "头痛",
+  "en": "The noise from the construction site gives me a headache every afternoon.",
+  "zh": "工地的噪音每天下午都让我头疼。"
+ },
+ "owe": {
+  "word": "owe",
+  "form": "owe",
+  "sense": "欠",
+  "en": "I owe you ten dollars.",
+  "zh": "我欠你十美元。"
+ },
+ "cube": {
+  "word": "cube",
+  "form": "cube",
+  "sense": "立方体",
+  "en": "The child built a cube with blocks.",
+  "zh": "孩子用积木搭了一个立方体。"
+ },
+ "reply": {
+  "word": "reply",
+  "form": "reply",
+  "sense": "回答",
+  "en": "She replied to the question with a smile.",
+  "zh": "她微笑着回答了问题。"
+ },
+ "response": {
+  "word": "response",
+  "form": "response",
+  "sense": "反应",
+  "en": "The audience's response was overwhelmingly positive.",
+  "zh": "观众们的反应非常积极。"
+ },
+ "responsible": {
+  "word": "responsible",
+  "form": "responsible",
+  "sense": "负责的",
+  "en": "She is responsible for the project's success.",
+  "zh": "她对该项目的成功负责。"
+ },
+ "responsibility": {
+  "word": "responsibility",
+  "form": "responsibility",
+  "sense": "责任",
+  "en": "He took full responsibility for his actions.",
+  "zh": "他为自己的行为承担全部责任。"
+ },
+ "correspond": {
+  "word": "correspond",
+  "form": "corresponds",
+  "sense": "符合，通信",
+  "en": "The numbers correspond to the data on the chart.",
+  "zh": "这些数字与图表上的数据相符。"
+ },
+ "corresponding": {
+  "word": "corresponding",
+  "form": "corresponding",
+  "sense": "相应的，对应的",
+  "en": "The corresponding department will handle the matter.",
+  "zh": "相应的部门将处理此事。"
+ },
+ "apologize": {
+  "word": "apologize",
+  "form": "apologized",
+  "sense": "道歉，辩解",
+  "en": "He apologized for his mistake and promised to improve.",
+  "zh": "他为错误道歉，并承诺改进。"
+ },
+ "moonlight": {
+  "word": "moonlight",
+  "form": "moonlight",
+  "sense": "月光",
+  "en": "The moonlight illuminated the garden, creating a serene atmosphere.",
+  "zh": "月光照亮了花园，营造出一种宁静的氛围。"
+ },
+ "merit": {
+  "word": "merit",
+  "form": "merit",
+  "sense": "优点",
+  "en": "Hard work is a merit that is often overlooked in today's fast-paced world.",
+  "zh": "努力工作是当今快节奏世界中常被忽视的优点。"
+ },
+ "advantage": {
+  "word": "advantage",
+  "form": "advantage",
+  "sense": "优势",
+  "en": "Having a good education is a significant advantage in the job market.",
+  "zh": "拥有良好的教育在就业市场上是一个显著的优势。"
+ },
+ "disadvantage": {
+  "word": "disadvantage",
+  "form": "disadvantage",
+  "sense": "缺点",
+  "en": "The main disadvantage of the new car is its high fuel consumption.",
+  "zh": "这辆新车的主要缺点是油耗高。"
+ },
+ "weak": {
+  "word": "weak",
+  "form": "weak",
+  "sense": "虚弱",
+  "en": "The old man felt weak after the long journey, so he needed to rest for a while.",
+  "zh": "老人长途旅行后感到虚弱，所以他需要休息一会儿。"
+ },
+ "weakness": {
+  "word": "weakness",
+  "form": "weakness",
+  "sense": "弱点",
+  "en": "Overconfidence can be a weakness that leads to mistakes in decision-making.",
+  "zh": "过度自信可能是一个导致决策错误的弱点。"
+ },
+ "shortcoming": {
+  "word": "shortcoming",
+  "form": "shortcoming",
+  "sense": "缺点",
+  "en": "One of the shortcomings of the new software is its lack of user-friendliness.",
+  "zh": "新软件的一个缺点是缺乏用户友好性。"
+ },
+ "enemy": {
+  "word": "enemy",
+  "form": "enemy",
+  "sense": "敌人",
+  "en": "The enemy's strategy was to divide and conquer, but the alliance held strong.",
+  "zh": "敌人的策略是分而治之，但联盟保持坚定。"
+ },
+ "envious": {
+  "word": "envious",
+  "form": "envious",
+  "sense": "嫉妒的，羡慕的",
+  "en": "She was envious of her brother's new bike.",
+  "zh": "她嫉妒哥哥的新自行车。"
+ },
+ "jealous": {
+  "word": "jealous",
+  "form": "jealous",
+  "sense": "嫉妒的，羡慕的",
+  "en": "The dog got jealous when the family brought home a new puppy.",
+  "zh": "家里抱回新小狗，大狗嫉妒了。"
+ },
+ "grateful": {
+  "word": "grateful",
+  "form": "grateful",
+  "sense": "感谢的，感激的",
+  "en": "I am deeply grateful for everything you have done for my family.",
+  "zh": "我非常感激你为我家人所做的一切。"
+ },
+ "thankful": {
+  "word": "thankful",
+  "form": "thankful",
+  "sense": "感谢的，感激的",
+  "en": "We were thankful that no one was hurt in the earthquake.",
+  "zh": "我们很感激地震中没有人员受伤。"
+ },
+ "gratitude": {
+  "word": "gratitude",
+  "form": "gratitude",
+  "sense": "感激之情",
+  "en": "She wrote a letter of gratitude to the stranger who returned her bag.",
+  "zh": "她给那位归还她包的陌生人写了一封感谢信。"
+ },
+ "grave": {
+  "word": "grave",
+  "form": "grave",
+  "sense": "严重的，严肃的",
+  "en": "Leaving the gate open was a grave mistake — the dog got out.",
+  "zh": "没关大门是个严重的错误——狗跑出去了。"
+ },
+ "gravity": {
+  "word": "gravity",
+  "form": "gravity",
+  "sense": "重力",
+  "en": "The force of gravity keeps the moon in orbit around Earth.",
+  "zh": "重力使月球绕地球运行。"
+ },
+ "severe": {
+  "word": "severe",
+  "form": "severe",
+  "sense": "严重的，严厉的",
+  "en": "The north faces severe water shortages every spring.",
+  "zh": "北方每年春天都面临严重的缺水问题。"
+ },
+ "grant": {
+  "word": "grant",
+  "form": "grant",
+  "sense": "授予",
+  "en": "The university granted him a scholarship.",
+  "zh": "大学授予他奖学金。"
+ },
+ "aloud": {
+  "word": "aloud",
+  "form": "aloud",
+  "sense": "大声地",
+  "en": "She read the story aloud to her children.",
+  "zh": "她大声给孩子们读故事。"
+ },
+ "junior": {
+  "word": "junior",
+  "form": "junior",
+  "sense": "初级的",
+  "en": "He is a junior engineer in the company.",
+  "zh": "他是公司的一名初级工程师。"
+ },
+ "senior": {
+  "word": "senior",
+  "form": "senior",
+  "sense": "高级的",
+  "en": "The senior manager will handle the negotiation.",
+  "zh": "高级经理将处理谈判。"
+ },
+ "ancient": {
+  "word": "ancient",
+  "form": "ancient",
+  "sense": "古老的",
+  "en": "The ancient ruins are a significant historical site.",
+  "zh": "这些古遗迹是一个重要的历史遗址。"
+ },
+ "angle": {
+  "word": "angle",
+  "form": "angle",
+  "sense": "角度",
+  "en": "The angle of the sun's rays affects the temperature.",
+  "zh": "太阳光的角度影响温度。"
+ },
+ "triangle": {
+  "word": "triangle",
+  "form": "triangle",
+  "sense": "三角形",
+  "en": "The triangle has three sides and three angles.",
+  "zh": "三角形有三条边和三个角。"
+ },
+ "square": {
+  "word": "square",
+  "form": "square",
+  "sense": "正方形",
+  "en": "The square is a perfect rectangle with four equal sides.",
+  "zh": "正方形是一个四边相等的完美矩形。"
+ },
+ "apology": {
+  "word": "apology",
+  "form": "apology",
+  "sense": "道歉",
+  "en": "Her sincere apology made it impossible for me to stay angry.",
+  "zh": "她真诚的道歉让我根本气不起来。"
+ },
+ "elegant": {
+  "word": "elegant",
+  "form": "elegant",
+  "sense": "优雅的，端庄的",
+  "en": "She wore an elegant black dress to the evening party.",
+  "zh": "她穿着一条优雅的黑连衣裙去参加晚会。"
+ },
+ "elegance": {
+  "word": "elegance",
+  "form": "elegance",
+  "sense": "高雅，典雅",
+  "en": "The palace impresses visitors with its elegance and perfect symmetry.",
+  "zh": "宫殿以其高雅和完美的对称给游客留下深刻印象。"
+ },
+ "grace": {
+  "word": "grace",
+  "form": "grace",
+  "sense": "优雅，恩惠",
+  "en": "The dancer moved with such grace that the audience forgot to breathe.",
+  "zh": "舞者的动作优雅至极，观众看得屏住了呼吸。"
+ },
+ "race": {
+  "word": "race",
+  "form": "race",
+  "sense": "赛跑，种族；赛跑，竞赛",
+  "en": "More than a thousand runners took part in the city's marathon race.",
+  "zh": "一千多名跑者参加了这座城市的马拉松比赛。"
+ },
+ "graceful": {
+  "word": "graceful",
+  "form": "graceful",
+  "sense": "优美的",
+  "en": "Even in defeat, she remained graceful and thanked her competitor.",
+  "zh": "即使输了，她依然落落大方，向对手致谢。"
+ },
+ "compete": {
+  "word": "compete",
+  "form": "compete",
+  "sense": "竞争，对抗",
+  "en": "More than fifty teams will compete for the championship this weekend.",
+  "zh": "本周末将有 50 多支队伍争夺冠军。"
+ },
+ "competitor": {
+  "word": "competitor",
+  "form": "competitor",
+  "sense": "竞争者",
+  "en": "Our company must improve faster than any competitor in the market.",
+  "zh": "我们公司必须比市场上任何竞争对手进步得更快。"
+ },
+ "competition": {
+  "word": "competition",
+  "form": "competition",
+  "sense": "竞争/竞赛",
+  "en": "She won first prize in the national English competition last year.",
+  "zh": "她在去年的全国英语竞赛中获得了一等奖。"
+ },
+ "complete": {
+  "word": "complete",
+  "form": "complete",
+  "sense": "完成/完全的/完整的",
+  "en": "It took the workers two years to complete the bridge over the river.",
+  "zh": "工人们花了两年建成这座跨河大桥。"
+ },
+ "compare": {
+  "word": "compare",
+  "form": "compare",
+  "sense": "比较/对比",
+  "en": "Compare the two answers carefully before you decide which one is correct.",
+  "zh": "仔细比较两个答案，再判断哪个正确。"
+ },
+ "despair": {
+  "word": "despair",
+  "form": "despair",
+  "sense": "绝望/失望",
+  "en": "She was driven to despair when she lost both her job and her savings.",
+  "zh": "失去工作和全部积蓄后，她陷入了绝望。"
+ },
+ "appear": {
+  "word": "appear",
+  "form": "appear",
+  "sense": "出现/显得",
+  "en": "A strange light appeared in the sky, then disappeared seconds later.",
+  "zh": "天空中出现一道奇怪的光，几秒钟后又消失了。"
+ },
+ "appearance": {
+  "word": "appearance",
+  "form": "appearance",
+  "sense": "外观/外表/出现",
+  "en": "Never judge a person by his appearance — kindness matters more.",
+  "zh": "不要以貌取人——善良更重要。"
+ },
+ "disappear": {
+  "word": "disappear",
+  "form": "disappear",
+  "sense": "消失/不见",
+  "en": "The dinosaur disappeared from the earth about sixty-five million years ago.",
+  "zh": "恐龙大约在 6500 万年前从地球上消失。"
+ },
+ "vanish": {
+  "word": "vanish",
+  "form": "vanish",
+  "sense": "消失",
+  "en": "The smoke from the candle vanished quickly.",
+  "zh": "蜡烛的烟雾很快消失了。"
+ },
+ "astonish": {
+  "word": "astonish",
+  "form": "astonish",
+  "sense": "使惊讶",
+  "en": "The unexpected result astonished everyone in the room.",
+  "zh": "这个意外的结果让房间里所有人都感到惊讶。"
+ },
+ "astonished": {
+  "word": "astonished",
+  "form": "astonished",
+  "sense": "吃惊的",
+  "en": "She looked astonished when she heard the news.",
+  "zh": "当她听到这个消息时，她看起来很吃惊。"
+ },
+ "astonishing": {
+  "word": "astonishing",
+  "form": "astonishing",
+  "sense": "令人惊讶的",
+  "en": "The speed of the new technology is astonishing.",
+  "zh": "这项新技术的速度令人惊讶。"
+ },
+ "amuse": {
+  "word": "amuse",
+  "form": "amuse",
+  "sense": "消遣, 娱乐",
+  "en": "The teacher used games to amuse the students during the break.",
+  "zh": "老师用游戏在课间休息时让学生们开心起来。"
+ },
+ "amusement": {
+  "word": "amusement",
+  "form": "amusement",
+  "sense": "兴味, 娱乐",
+  "en": "The amusement park offers a variety of rides and games for all ages.",
+  "zh": "这个游乐园为各个年龄段的人提供了各种游乐设施和游戏。"
+ },
+ "amaze": {
+  "word": "amaze",
+  "form": "amaze",
+  "sense": "使吃惊",
+  "en": "The child's talent amazes everyone who sees it.",
+  "zh": "这个孩子的才能让所有看到它的人都感到惊讶。"
+ },
+ "amazing": {
+  "word": "amazing",
+  "form": "amazing",
+  "sense": "令人惊异的",
+  "en": "The view from the mountain was even more amazing than we had imagined.",
+  "zh": "从山顶看到的景色比我们想象的还要令人惊异。"
+ },
+ "arrest": {
+  "word": "arrest",
+  "form": "arrested",
+  "sense": "逮捕",
+  "en": "The police arrested the thief just as he was leaving the bank.",
+  "zh": "小偷正要离开银行时被警察逮捕了。"
+ },
+ "rest": {
+  "word": "rest",
+  "form": "rested",
+  "sense": "休息",
+  "en": "The doctor advised him to rest for at least a week after the operation.",
+  "zh": "医生建议他术后至少休息一周。"
+ },
+ "ambition": {
+  "word": "ambition",
+  "form": "ambition",
+  "sense": "野心",
+  "en": "Her ambition is to become a successful entrepreneur.",
+  "zh": "她的野心是成为一名成功的企业家。"
+ },
+ "bother": {
+  "word": "bother",
+  "form": "bother",
+  "sense": "烦扰",
+  "en": "Don't bother to look for my keys; I've left them at home.",
+  "zh": "别费心找我的钥匙了；我忘在家里了。"
+ },
+ "trouble": {
+  "word": "trouble",
+  "form": "troubled",
+  "sense": "麻烦",
+  "en": "I'm sorry to trouble you, but could you help me with this problem?",
+  "zh": "很抱歉打扰您，但您能帮我解决这个问题吗？"
+ },
+ "burden": {
+  "word": "burden",
+  "form": "burden",
+  "sense": "负担",
+  "en": "The heavy burden of debt weighed on his shoulders.",
+  "zh": "沉重的债务负担压在他的肩上。"
+ },
+ "camel": {
+  "word": "camel",
+  "form": "camel",
+  "sense": "骆驼",
+  "en": "Camels are well-suited for life in the desert.",
+  "zh": "骆驼非常适合沙漠生活。"
+ },
+ "carbon": {
+  "word": "carbon",
+  "form": "carbon",
+  "sense": "碳",
+  "en": "The carbon footprint of the new car is lower than that of the old one.",
+  "zh": "新车的碳足迹比旧车低。"
+ },
+ "wealthy": {
+  "word": "wealthy",
+  "form": "wealthy",
+  "sense": "富有的",
+  "en": "Though wealthy, he lives simply and rides the bus to work.",
+  "zh": "尽管富有，他生活简朴，还坐公交上班。"
+ },
+ "rich": {
+  "word": "rich",
+  "form": "rich",
+  "sense": "富裕的",
+  "en": "The region is rich in minerals and attracts many mining companies.",
+  "zh": "该地区矿产丰富，吸引了众多矿业公司。"
+ },
+ "poor": {
+  "word": "poor",
+  "form": "poor",
+  "sense": "贫穷的",
+  "en": "The poor in the city receive free meals from this small restaurant.",
+  "zh": "这家小餐馆免费为城里的穷人提供餐食。"
+ },
+ "poverty": {
+  "word": "poverty",
+  "form": "poverty",
+  "sense": "贫穷",
+  "en": "Millions of people were lifted out of poverty in the past decade.",
+  "zh": "过去十年，数百万人摆脱了贫困。"
+ },
+ "employ": {
+  "word": "employ",
+  "form": "employs",
+  "sense": "雇用",
+  "en": "The company employs a diverse workforce of over 500 people.",
+  "zh": "这家公司雇佣了500多名来自不同背景的员工。"
+ },
+ "employment": {
+  "word": "employment",
+  "form": "employment",
+  "sense": "就业",
+  "en": "The government's new policy aims to increase employment rates among young people.",
+  "zh": "政府的新政策旨在提高年轻人的就业率。"
+ },
+ "employee": {
+  "word": "employee",
+  "form": "employee",
+  "sense": "员工",
+  "en": "As an employee, it's important to be punctual and reliable.",
+  "zh": "作为员工，守时和可靠很重要。"
+ },
+ "employer": {
+  "word": "employer",
+  "form": "employer",
+  "sense": "雇主",
+  "en": "The employer must provide a safe working environment for all employees.",
+  "zh": "雇主必须为所有员工提供一个安全的工作环境。"
+ },
+ "born": {
+  "word": "born",
+  "form": "born",
+  "sense": "天生的",
+  "en": "She was born with a natural talent for music.",
+  "zh": "她天生具有音乐天赋。"
+ },
+ "castle": {
+  "word": "castle",
+  "form": "castle",
+  "sense": "城堡",
+  "en": "The castle is a historical landmark in the city.",
+  "zh": "这座城堡是城市的一个历史地标。"
+ },
+ "merry": {
+  "word": "merry",
+  "form": "merry",
+  "sense": "快乐的",
+  "en": "The children had a merry Christmas with lots of gifts.",
+  "zh": "孩子们收到了许多礼物，度过了一个快乐的圣诞节。"
+ },
+ "cheer": {
+  "word": "cheer",
+  "form": "cheered",
+  "sense": "欢呼",
+  "en": "The team cheered as they won the championship.",
+  "zh": "球队赢得了冠军，大家欢呼雀跃。"
+ },
+ "cheerful": {
+  "word": "cheerful",
+  "form": "cheerful",
+  "sense": "快活的",
+  "en": "Her cheerful demeanor brightened the whole room.",
+  "zh": "她快活的性格让整个房间都亮堂起来。"
+ },
+ "clap": {
+  "word": "clap",
+  "form": "clapped",
+  "sense": "拍手",
+  "en": "The audience clapped for several minutes after the performance.",
+  "zh": "表演结束后，观众连续拍手几分钟。"
+ },
+ "celebrate": {
+  "word": "celebrate",
+  "form": "celebrate",
+  "sense": "庆祝",
+  "en": "They celebrated the New Year with a big party.",
+  "zh": "他们举行了一个盛大的派对来庆祝新年。"
+ },
+ "congratulate": {
+  "word": "congratulate",
+  "form": "congratulated",
+  "sense": "祝贺",
+  "en": "We congratulated him on his promotion.",
+  "zh": "我们祝贺他升职。"
+ },
+ "spite": {
+  "word": "spite",
+  "form": "spite",
+  "sense": "恶意，怨恨",
+  "en": "He did it out of sheer spite.",
+  "zh": "他这么做纯粹是出于恶意。"
+ },
+ "spit": {
+  "word": "spit",
+  "form": "spit",
+  "sense": "吐痰",
+  "en": "Don't spit on the ground; it's dirty.",
+  "zh": "不要往地上吐痰，这是不文明的。"
+ },
+ "split": {
+  "word": "split",
+  "form": "split",
+  "sense": "劈开，切开",
+  "en": "The cake was split into two pieces.",
+  "zh": "蛋糕被切成了两半。"
+ },
+ "wear": {
+  "word": "wear",
+  "form": "wear",
+  "sense": "穿着",
+  "en": "He wears a hat when he goes out in the sun.",
+  "zh": "他外出晒太阳时戴帽子。"
+ },
+ "spoil": {
+  "word": "spoil",
+  "form": "spoil",
+  "sense": "损坏，破坏",
+  "en": "The storm spoiled our picnic plans.",
+  "zh": "暴风雨破坏了我们的野餐计划。"
+ },
+ "destroy": {
+  "word": "destroy",
+  "form": "destroy",
+  "sense": "破坏，毁坏",
+  "en": "The earthquake destroyed many buildings in the city.",
+  "zh": "地震摧毁了城市中的许多建筑。"
+ },
+ "soil": {
+  "word": "soil",
+  "form": "soil",
+  "sense": "土壤",
+  "en": "The soil in this area is rich and good for farming.",
+  "zh": "这个地区的土壤肥沃，适合耕作。"
+ },
+ "sphere": {
+  "word": "sphere",
+  "form": "sphere",
+  "sense": "球体",
+  "en": "The earth is not a perfect sphere; it is slightly flat at the poles.",
+  "zh": "地球并非完美的球体，两极略微扁平。"
+ },
+ "shell": {
+  "word": "shell",
+  "form": "shell",
+  "sense": "贝壳",
+  "en": "The child picked up shells along the beach and lined them on the windowsill.",
+  "zh": "孩子在沙滩上捡起贝壳，把它们摆放在窗台上。"
+ },
+ "scare": {
+  "word": "scare",
+  "form": "scare",
+  "sense": "惊吓",
+  "en": "The sudden phone ring in the dark gave me quite a scare.",
+  "zh": "黑暗中突然响起的电话铃声让我吓了一跳。"
+ },
+ "care": {
+  "word": "care",
+  "form": "care",
+  "sense": "关心",
+  "en": "Good nurses care about every small need of their patients.",
+  "zh": "好的护士会关心病人的每一个小需求。"
+ },
+ "scared": {
+  "word": "scared",
+  "form": "scared",
+  "sense": "害怕",
+  "en": "Don't be scared of making mistakes — that's how we learn.",
+  "zh": "别害怕犯错——我们就是这样学习的。"
+ },
+ "threat": {
+  "word": "threat",
+  "form": "threat",
+  "sense": "威胁",
+  "en": "Pollution is a serious threat to the fish in this river.",
+  "zh": "污染对这个河里的鱼构成了严重威胁。"
+ },
+ "throw": {
+  "word": "throw",
+  "form": "throw",
+  "sense": "投掷",
+  "en": "Fans threw flowers onto the stage as the singer bowed.",
+  "zh": "歌手鞠躬时，歌迷们把鲜花抛向舞台。"
+ },
+ "threaten": {
+  "word": "threaten",
+  "form": "threaten",
+  "sense": "威胁",
+  "en": "The rising sea threatens to swallow the small island within decades.",
+  "zh": "上升的海平面可能在几十年内吞没这座小岛。"
+ },
+ "boil": {
+  "word": "boil",
+  "form": "boils",
+  "sense": "煮沸",
+  "en": "The water is beginning to boil.",
+  "zh": "水开始沸腾了。"
+ },
+ "spread": {
+  "word": "spread",
+  "form": "spreads",
+  "sense": "传播",
+  "en": "The virus spreads easily from person to person.",
+  "zh": "这种病毒很容易从一个人传播到另一个人。"
+ },
+ "widespread": {
+  "word": "widespread",
+  "form": "widespread",
+  "sense": "广泛的",
+  "en": "There is a widespread belief that exercise is good for health.",
+  "zh": "人们普遍认为运动对健康有益。"
+ },
+ "stream": {
+  "word": "stream",
+  "form": "streamed",
+  "sense": "流出",
+  "en": "The information was streamed live from the event.",
+  "zh": "信息是从活动现场实时流出的。"
+ },
+ "scream": {
+  "word": "scream",
+  "form": "screamed",
+  "sense": "尖叫",
+  "en": "The child screamed in fear when he saw the spider.",
+  "zh": "孩子看到蜘蛛时害怕地尖叫起来。"
+ },
+ "cream": {
+  "word": "cream",
+  "form": "cream",
+  "sense": "奶油",
+  "en": "She added a spoonful of cream to her coffee.",
+  "zh": "她在咖啡里加了一勺奶油。"
+ },
+ "sweep": {
+  "word": "sweep",
+  "form": "sweeps",
+  "sense": "打扫",
+  "en": "She sweeps the floor every evening.",
+  "zh": "她每天晚上都打扫地板。"
+ },
+ "scissors": {
+  "word": "scissors",
+  "form": "scissors",
+  "sense": "剪刀",
+  "en": "Please pass me the scissors.",
+  "zh": "请把剪刀递给我。"
+ },
+ "congratulations": {
+  "word": "congratulations",
+  "form": "congratulations",
+  "sense": "祝贺",
+  "en": "Congratulations on your graduation — it's a great achievement!",
+  "zh": "恭喜你毕业——这是一项伟大的成就！"
+ },
+ "greet": {
+  "word": "greet",
+  "form": "greet",
+  "sense": "问候",
+  "en": "She greeted her friends with a smile and a warm handshake.",
+  "zh": "她微笑着热情地与朋友们打招呼。"
+ },
+ "great": {
+  "word": "great",
+  "form": "great",
+  "sense": "极好的",
+  "en": "We had a great time at the party last night.",
+  "zh": "昨晚的派对我们玩得很开心。"
+ },
+ "greeting": {
+  "word": "greeting",
+  "form": "greeting",
+  "sense": "问候",
+  "en": "A friendly greeting can make a big difference in someone's day.",
+  "zh": "友好的问候可以让人的一天有很大的不同。"
+ },
+ "fortunate": {
+  "word": "fortunate",
+  "form": "fortunate",
+  "sense": "幸运的",
+  "en": "It was fortunate that the fire alarm went off just in time.",
+  "zh": "幸运的是火警及时响了起来。"
+ },
+ "fortunately": {
+  "word": "fortunately",
+  "form": "fortunately",
+  "sense": "幸运地",
+  "en": "Fortunately, the weather was clear for the picnic.",
+  "zh": "幸运的是野餐那天天气晴朗。"
+ },
+ "fortune": {
+  "word": "fortune",
+  "form": "fortune",
+  "sense": "运气",
+  "en": "She spent her fortune on helping others and never regretted it.",
+  "zh": "她把所有的运气都花在帮助别人身上，从未后悔。"
+ },
+ "wealth": {
+  "word": "wealth",
+  "form": "wealth",
+  "sense": "财富",
+  "en": "The wealth of knowledge in the library is invaluable.",
+  "zh": "图书馆的知识财富是无价的。"
+ },
+ "fight": {
+  "word": "fight",
+  "form": "fight",
+  "sense": "对抗，斗争；打架，争吵",
+  "en": "Doctors are fighting to save the patient's life in the operating room.",
+  "zh": "医生们在手术室奋力抢救病人的生命。"
+ },
+ "frighten": {
+  "word": "frighten",
+  "form": "frighten",
+  "sense": "使惊吓；惊恐",
+  "en": "The loud thunder frightened the little dog into hiding under the bed.",
+  "zh": "巨大的雷声吓得小狗躲到了床底下。"
+ },
+ "frightening": {
+  "word": "frightening",
+  "form": "frightening",
+  "sense": "令人恐惧的",
+  "en": "The scariest ride in the park was frightening but exciting at the same time.",
+  "zh": "园里最吓人的项目既可怕又刺激。"
+ },
+ "beast": {
+  "word": "beast",
+  "form": "beast",
+  "sense": "畜生，动物",
+  "en": "In the fairy tale, the beast turns out to be a kind prince.",
+  "zh": "童话里，那头野兽原来是一位善良的王子。"
+ },
+ "battle": {
+  "word": "battle",
+  "form": "battle",
+  "sense": "战役，较量；奋斗",
+  "en": "The two armies fought a fierce battle before the city finally fell.",
+  "zh": "两军激烈交战，这座城市才最终陷落。"
+ },
+ "battery": {
+  "word": "battery",
+  "form": "battery",
+  "sense": "电池，电池电量",
+  "en": "My phone died halfway through the trip because the battery had run out.",
+  "zh": "旅程半路手机没电了，因为电池耗尽了。"
+ },
+ "struggle": {
+  "word": "struggle",
+  "form": "struggled",
+  "sense": "努力，挣扎",
+  "en": "She struggled to keep her balance on the slippery slope.",
+  "zh": "她在滑溜的斜坡上努力保持平衡。"
+ },
+ "pat": {
+  "word": "pat",
+  "form": "pat",
+  "sense": "轻拍",
+  "en": "He gently patted the dog's head to soothe it.",
+  "zh": "他轻轻拍了拍狗的头以安抚它。"
+ },
+ "tap": {
+  "word": "tap",
+  "form": "tapped",
+  "sense": "轻拍，轻敲",
+  "en": "I tapped on the door to get her attention.",
+  "zh": "我轻敲了门以引起她的注意。"
+ },
+ "whip": {
+  "word": "whip",
+  "form": "whip",
+  "sense": "鞭子",
+  "en": "The rider held a whip in his right hand.",
+  "zh": "骑手右手拿着一根鞭子。"
+ },
+ "alarm": {
+  "word": "alarm",
+  "form": "alarmed",
+  "sense": "使惊恐，安装警报",
+  "en": "The alarm was set to go off at 7 AM.",
+  "zh": "警报被设置为早上7点响起。"
+ },
+ "starve": {
+  "word": "starve",
+  "form": "starved",
+  "sense": "挨饿",
+  "en": "Many people starved during the famine.",
+  "zh": "饥荒期间许多人挨饿。"
+ },
+ "thirsty": {
+  "word": "thirsty",
+  "form": "thirsty",
+  "sense": "口渴的，渴望的",
+  "en": "The children were thirsty after playing outside.",
+  "zh": "孩子们在外面玩耍后都很渴。"
+ },
+ "courage": {
+  "word": "courage",
+  "form": "courage",
+  "sense": "勇气",
+  "en": "She showed great courage in facing the difficult situation.",
+  "zh": "面对困难情况，她表现出了极大的勇气。"
+ },
+ "courageous": {
+  "word": "courageous",
+  "form": "courageous",
+  "sense": "勇敢的",
+  "en": "The courageous soldier faced the enemy without fear.",
+  "zh": "那位勇敢的士兵毫无惧色地面对敌人。"
+ },
+ "brave": {
+  "word": "brave",
+  "form": "brave",
+  "sense": "勇敢的",
+  "en": "She was brave enough to speak up in the meeting.",
+  "zh": "她足够勇敢地在会议上发言。"
+ },
+ "encourage": {
+  "word": "encourage",
+  "form": "encourage",
+  "sense": "鼓励",
+  "en": "The teacher encouraged the students to participate in the competition.",
+  "zh": "老师鼓励学生们参加比赛。"
+ },
+ "discourage": {
+  "word": "discourage",
+  "form": "discourage",
+  "sense": "使气馁",
+  "en": "Don't let the criticism discourage you from pursuing your dreams.",
+  "zh": "不要让批评使你放弃追求梦想。"
+ },
+ "stage": {
+  "word": "stage",
+  "form": "stage",
+  "sense": "阶段",
+  "en": "We are now at the final stage of the project.",
+  "zh": "我们现在处于项目的最后阶段。"
+ },
+ "postage": {
+  "word": "postage",
+  "form": "postage",
+  "sense": "邮费",
+  "en": "The postage for the letter is 5 dollars.",
+  "zh": "这封信的邮费是 5 美元。"
+ },
+ "manage": {
+  "word": "manage",
+  "form": "manage",
+  "sense": "设法做到",
+  "en": "He managed to finish the report on time.",
+  "zh": "他设法按时完成了报告。"
+ },
+ "manager": {
+  "word": "manager",
+  "form": "manager",
+  "sense": "经理",
+  "en": "The hotel manager assured us that our room would be ready soon.",
+  "zh": "酒店经理向我们保证我们的房间很快就会准备好。"
+ },
+ "imaging": {
+  "word": "imaging",
+  "form": "imaging",
+  "sense": "成像",
+  "en": "Doctors use medical imaging to see inside the human body.",
+  "zh": "医生利用医学成像技术观察人体内部。"
+ },
+ "imagine": {
+  "word": "imagine",
+  "form": "imagine",
+  "sense": "想象",
+  "en": "Imagine living without the Internet for a whole month!",
+  "zh": "想象一下整整一个月没有网络的生活！"
+ },
+ "imagination": {
+  "word": "imagination",
+  "form": "imagination",
+  "sense": "想象力",
+  "en": "A rich imagination turns an empty page into a whole world.",
+  "zh": "丰富的想象力将一张白纸变成一个完整的世界。"
+ },
+ "imaginary": {
+  "word": "imaginary",
+  "form": "imaginary",
+  "sense": "虚构的",
+  "en": "As a child, she had an imaginary friend she talked to every day.",
+  "zh": "小时候她有个虚构的朋友，每天都和他说话。"
+ },
+ "mend": {
+  "word": "mend",
+  "form": "mend",
+  "sense": "修补",
+  "en": "Grandma mended my torn coat instead of buying me a new one.",
+  "zh": "奶奶把我的破外套修补好，而不是给我买一件新的。"
+ },
+ "cottage": {
+  "word": "cottage",
+  "form": "cottage",
+  "sense": "小屋",
+  "en": "They rented a small cottage by the lake for the summer holiday.",
+  "zh": "他们为暑假在湖边租了一间小屋。"
+ },
+ "cotton": {
+  "word": "cotton",
+  "form": "cotton",
+  "sense": "棉花",
+  "en": "This shirt feels comfortable because it is made of 100% cotton.",
+  "zh": "这件衬衫穿着舒服，因为它是由100%的棉制成的。"
+ },
+ "wool": {
+  "word": "wool",
+  "form": "wool",
+  "sense": "羊毛",
+  "en": "This sweater is made of pure wool, so it keeps you really warm.",
+  "zh": "这件毛衣是纯羊毛的，所以它非常保暖。"
+ },
+ "management": {
+  "word": "management",
+  "form": "management",
+  "sense": "管理, 管理层",
+  "en": "The hotel's management team is responsible for ensuring guest satisfaction.",
+  "zh": "酒店管理层负责确保客人满意。"
+ },
+ "damp": {
+  "word": "damp",
+  "form": "damp",
+  "sense": "微湿的；湿气；弄湿",
+  "en": "The damp air made the room feel cold and unwelcoming.",
+  "zh": "潮湿的空气让房间感觉冷且不舒适。"
+ },
+ "moist": {
+  "word": "moist",
+  "form": "moist",
+  "sense": "微湿的",
+  "en": "The soil is too moist; it's not suitable for planting yet.",
+  "zh": "土壤太湿润了；还不适合种植。"
+ },
+ "moisture": {
+  "word": "moisture",
+  "form": "moisture",
+  "sense": "水分",
+  "en": "The plants need more moisture to thrive in this dry climate.",
+  "zh": "这些植物需要更多的水分才能在这种干燥的气候中生长。"
+ },
+ "damage": {
+  "word": "damage",
+  "form": "damage",
+  "sense": "损害, 伤害；损坏",
+  "en": "The car was severely damaged in the accident.",
+  "zh": "这辆车在事故中严重损坏。"
+ },
+ "image": {
+  "word": "image",
+  "form": "image",
+  "sense": "图像",
+  "en": "The image on the screen was clear and bright.",
+  "zh": "屏幕上的图像清晰明亮。"
+ },
+ "silk": {
+  "word": "silk",
+  "form": "silk",
+  "sense": "蚕丝，丝绸",
+  "en": "She chose a dress made of pure silk.",
+  "zh": "她选择了一件纯丝绸的连衣裙。"
+ },
+ "evil": {
+  "word": "evil",
+  "form": "evil",
+  "sense": "邪恶的，有害的；恶行",
+  "en": "The evil in the world must be fought against.",
+  "zh": "世界上的邪恶必须被抵制。"
+ },
+ "deliver": {
+  "word": "deliver",
+  "form": "deliver",
+  "sense": "递送，传达",
+  "en": "The speaker delivered a powerful speech to the audience.",
+  "zh": "演讲者向听众发表了一场有力的演讲。"
+ },
+ "delivery": {
+  "word": "delivery",
+  "form": "delivery",
+  "sense": "送货，提供",
+  "en": "The delivery service is reliable and efficient.",
+  "zh": "送货服务可靠且高效。"
+ },
+ "devil": {
+  "word": "devil",
+  "form": "devil",
+  "sense": "魔王，恶魔",
+  "en": "The devil is in the details of the contract.",
+  "zh": "魔鬼藏在合同的细节中。"
+ },
+ "mask": {
+  "word": "mask",
+  "form": "mask",
+  "sense": "面具，防护面具；掩饰",
+  "en": "He wore a mask to hide his identity.",
+  "zh": "他戴上面具来隐藏身份。"
+ },
+ "screen": {
+  "word": "screen",
+  "form": "screen",
+  "sense": "屏幕，银幕；掩蔽，放映",
+  "en": "The screen is cracked, so I can't watch the movie anymore.",
+  "zh": "屏幕裂了，所以我不能再看电影了。"
+ },
+ "cover": {
+  "word": "cover",
+  "form": "cover",
+  "sense": "覆盖",
+  "en": "The book cover is designed to attract readers.",
+  "zh": "这本书的封面设计是为了吸引读者。"
+ },
+ "discover": {
+  "word": "discover",
+  "form": "discover",
+  "sense": "发现",
+  "en": "Archaeologists discovered ancient artifacts in the cave.",
+  "zh": "考古学家在洞穴中发现了古代文物。"
+ },
+ "discovery": {
+  "word": "discovery",
+  "form": "discovery",
+  "sense": "发现",
+  "en": "The discovery of the vaccine was a major breakthrough in medical science.",
+  "zh": "疫苗的发现是医学科学的一个重大突破。"
+ },
+ "recover": {
+  "word": "recover",
+  "form": "recover",
+  "sense": "恢复",
+  "en": "The injured athlete is working hard to recover his strength.",
+  "zh": "受伤的运动员正在努力恢复体力。"
+ },
+ "recovery": {
+  "word": "recovery",
+  "form": "recovery",
+  "sense": "恢复",
+  "en": "The recovery process after the illness can be challenging for patients.",
+  "zh": "疾病后的恢复过程对病人来说可能具有挑战性。"
+ },
+ "enthusiasm": {
+  "word": "enthusiasm",
+  "form": "enthusiasm",
+  "sense": "热情",
+  "en": "The team's enthusiasm was contagious and motivated everyone.",
+  "zh": "团队的热情具有感染力，激励了每个人。"
+ },
+ "enthusiastic": {
+  "word": "enthusiastic",
+  "form": "enthusiastic",
+  "sense": "热情的",
+  "en": "She is enthusiastic about her new job and always goes the extra mile.",
+  "zh": "她对新工作充满热情，总是超额完成任务。"
+ },
+ "passion": {
+  "word": "passion",
+  "form": "passion",
+  "sense": "激情",
+  "en": "His passion for music is evident in his performances.",
+  "zh": "他对音乐的激情在他的表演中显而易见。"
+ },
+ "passionate": {
+  "word": "passionate",
+  "form": "passionate",
+  "sense": "热情的",
+  "en": "She is passionate about her career in music.",
+  "zh": "她对音乐事业充满热情。"
+ },
+ "error": {
+  "word": "error",
+  "form": "error",
+  "sense": "错误",
+  "en": "There was an error in the calculations, which led to the incorrect results.",
+  "zh": "计算中出现了错误，导致结果不正确。"
+ },
+ "fault": {
+  "word": "fault",
+  "form": "fault",
+  "sense": "过失",
+  "en": "The fault lies with the equipment, not the operator.",
+  "zh": "问题出在设备上，而不是操作员。"
+ },
+ "trial": {
+  "word": "trial",
+  "form": "trial",
+  "sense": "审判",
+  "en": "The trial for the accused began this morning.",
+  "zh": "被告的审判今天上午开始了。"
+ },
+ "laboratory": {
+  "word": "laboratory",
+  "form": "laboratory",
+  "sense": "实验室",
+  "en": "The laboratory is well-equipped for chemical research.",
+  "zh": "这个实验室配备了化学研究的设备。"
+ },
+ "fate": {
+  "word": "fate",
+  "form": "fate",
+  "sense": "命运",
+  "en": "She seemed to have a predestined fate to become a teacher.",
+  "zh": "她似乎命中注定要成为一名教师。"
+ },
+ "fetch": {
+  "word": "fetch",
+  "form": "fetch",
+  "sense": "去取",
+  "en": "Could you fetch the mail from the mailbox for me?",
+  "zh": "你能帮我从邮箱里取邮件吗？"
+ },
+ "torch": {
+  "word": "torch",
+  "form": "torch",
+  "sense": "手电筒",
+  "en": "The torch provided enough light to see the path ahead.",
+  "zh": "手电筒提供了足够的光线，可以看到前面的路。"
+ },
+ "accomplish": {
+  "word": "accomplish",
+  "form": "accomplish",
+  "sense": "完成",
+  "en": "The project was successfully accomplished within the scheduled time.",
+  "zh": "项目在预定时间内成功完成了。"
+ },
+ "accomplishment": {
+  "word": "accomplishment",
+  "form": "accomplishment",
+  "sense": "成就",
+  "en": "Her latest accomplishment is the publication of her first novel.",
+  "zh": "她最新的成就是出版了她的第一本小说。"
+ },
+ "accomplished": {
+  "word": "accomplished",
+  "form": "accomplished",
+  "sense": "完成的",
+  "en": "He is an accomplished writer with a strong command of the English language.",
+  "zh": "他是一位精通英语的作家。"
+ },
+ "achieve": {
+  "word": "achieve",
+  "form": "achieve",
+  "sense": "实现目标",
+  "en": "She achieved her goal of running a marathon in under four hours.",
+  "zh": "她实现了在四小时内完成马拉松的目标。"
+ },
+ "achievement": {
+  "word": "achievement",
+  "form": "achievement",
+  "sense": "成就",
+  "en": "His academic achievements have been recognized by the university.",
+  "zh": "他在学术上的成就得到了大学的认可。"
+ },
+ "fulfill": {
+  "word": "fulfill",
+  "form": "fulfill",
+  "sense": "实现",
+  "en": "The company has fulfilled its promise to deliver the products on time.",
+  "zh": "公司已经实现了按时交付产品的承诺。"
+ },
+ "fulfillment": {
+  "word": "fulfillment",
+  "form": "fulfillment",
+  "sense": "履行",
+  "en": "The fulfillment of the contract terms is essential for both parties.",
+  "zh": "履行合同条款对双方都是必要的。"
+ },
+ "fulfilling": {
+  "word": "fulfilling",
+  "form": "fulfilling",
+  "sense": "满足",
+  "en": "She found a fulfilling career in teaching, which she has always loved.",
+  "zh": "她在教学工作中找到了满足感，这是她一直热爱的。"
+ },
+ "occupy": {
+  "word": "occupy",
+  "form": "occupy",
+  "sense": "占据, 居住",
+  "en": "The new office building occupies a prime location in the city.",
+  "zh": "这栋新办公楼占据了城市的一个黄金地段。"
+ },
+ "equality": {
+  "word": "equality",
+  "form": "equality",
+  "sense": "平等, 均匀",
+  "en": "We strive for equality of opportunity for all students.",
+  "zh": "我们努力为所有学生争取平等的机会。"
+ },
+ "adequate": {
+  "word": "adequate",
+  "form": "adequate",
+  "sense": "足够的",
+  "en": "The budget allocation is not adequate for the project's needs.",
+  "zh": "预算分配不足以满足项目的需求。"
+ },
+ "inadequate": {
+  "word": "inadequate",
+  "form": "inadequate",
+  "sense": "不充分的, 不适当的",
+  "en": "The resources provided were inadequate for the task.",
+  "zh": "提供的资源不足以完成这项任务。"
+ },
+ "equivalent": {
+  "word": "equivalent",
+  "form": "equivalent",
+  "sense": "等价词",
+  "en": "This word has no exact equivalent in English.",
+  "zh": "这个词在英语中没有完全对应的等价词。"
+ },
+ "accent": {
+  "word": "accent",
+  "form": "accent",
+  "sense": "口音",
+  "en": "She speaks English with a slight French accent.",
+  "zh": "她说英语带一点法国口音。"
+ },
+ "cent": {
+  "word": "cent",
+  "form": "cent",
+  "sense": "分",
+  "en": "The pen costs only ninety-nine cents, but it writes surprisingly well.",
+  "zh": "这支笔只卖九毛九，却出乎意料地好写。"
+ },
+ "absolutely": {
+  "word": "absolutely",
+  "form": "absolutely",
+  "sense": "完全地",
+  "en": "The concert was absolutely wonderful — we didn't want it to end.",
+  "zh": "音乐会绝对精彩——我们都舍不得它结束。"
+ },
+ "extreme": {
+  "word": "extreme",
+  "form": "extreme",
+  "sense": "极端的",
+  "en": "Athletes train under extreme heat to prepare for the desert race.",
+  "zh": "运动员在极端高温下训练，为沙漠比赛做准备。"
+ },
+ "extremely": {
+  "word": "extremely",
+  "form": "extremely",
+  "sense": "极端地",
+  "en": "The problem is extremely difficult, but giving up is not an option.",
+  "zh": "这个问题极其困难，但放弃不是选择。"
+ },
+ "flexible": {
+  "word": "flexible",
+  "form": "flexible",
+  "sense": "灵活的",
+  "en": "Flexible working hours help parents balance work and family.",
+  "zh": "弹性工作时间帮助父母平衡工作与家庭。"
+ },
+ "reflect": {
+  "word": "reflect",
+  "form": "reflect",
+  "sense": "反射",
+  "en": "The still lake reflected the mountains like a huge mirror.",
+  "zh": "平静的湖面像一面巨镜，反射着群山。"
+ },
+ "reflection": {
+  "word": "reflection",
+  "form": "reflection",
+  "sense": "映像",
+  "en": "Write down your thoughts — a diary is a reflection of your true self.",
+  "zh": "把你的想法写下来——日记是你真实自我的映像。"
+ },
+ "flight": {
+  "word": "flight",
+  "form": "flight",
+  "sense": "航班",
+  "en": "Our flight was delayed for three hours because of the heavy fog.",
+  "zh": "因大雾，我们的航班延误了三个小时。"
+ },
+ "fly": {
+  "word": "fly",
+  "form": "flies",
+  "sense": "飞，飞行",
+  "en": "The bird is flying over the mountains.",
+  "zh": "这只鸟正在飞越山脉。"
+ },
+ "jet": {
+  "word": "jet",
+  "form": "jet",
+  "sense": "喷气式飞机",
+  "en": "The jet landed safely at the airport.",
+  "zh": "喷气式飞机安全降落在机场。"
+ },
+ "airline": {
+  "word": "airline",
+  "form": "airline",
+  "sense": "航空公司",
+  "en": "Delta Airlines is one of the major airlines in the United States.",
+  "zh": "达美航空是美国的主要航空公司之一。"
+ },
+ "lightning": {
+  "word": "lightning",
+  "form": "lightning",
+  "sense": "闪电，极快的",
+  "en": "The lightning struck the building with a dazzling flash.",
+  "zh": "闪电以耀眼的一闪击中了那座大楼。"
+ },
+ "thunder": {
+  "word": "thunder",
+  "form": "thunder",
+  "sense": "雷声",
+  "en": "The thunder was so loud that it shook the windows.",
+  "zh": "雷声大得震动了窗户。"
+ },
+ "slight": {
+  "word": "slight",
+  "form": "slight",
+  "sense": "微小的，纤细的",
+  "en": "There was a slight breeze that ruffled the leaves.",
+  "zh": "有一丝微风拂动了树叶。"
+ },
+ "slightly": {
+  "word": "slightly",
+  "form": "slightly",
+  "sense": "些微地，苗条地",
+  "en": "She is slightly taller than her sister.",
+  "zh": "她比她妹妹稍微高一点。"
+ },
+ "delight": {
+  "word": "delight",
+  "form": "delighted",
+  "sense": "喜悦，使高兴",
+  "en": "The children were delighted to see the ice cream truck coming down the street.",
+  "zh": "孩子们看到冰淇淋车沿街开来，都非常高兴。"
+ },
+ "delighted": {
+  "word": "delighted",
+  "form": "delighted",
+  "sense": "高兴的, 快乐的",
+  "en": "He was delighted to hear that his essay had won the first prize.",
+  "zh": "听说自己的文章得了一等奖，他非常高兴。"
+ },
+ "gene": {
+  "word": "gene",
+  "form": "gene",
+  "sense": "基因",
+  "en": "Scientists have found the gene that decides the color of these flowers.",
+  "zh": "科学家已经发现了决定这些花颜色的基因。"
+ },
+ "generate": {
+  "word": "generate",
+  "form": "generate",
+  "sense": "产生能量, 生成",
+  "en": "The new wind farm can generate enough electricity for ten thousand homes.",
+  "zh": "这座新风电场发的电足够一万户家庭使用。"
+ },
+ "rat": {
+  "word": "rat",
+  "form": "rat",
+  "sense": "鼠, 卑鄙的人",
+  "en": "A rat ran across the kitchen floor and disappeared behind the cupboard.",
+  "zh": "一只老鼠跑过厨房地板，消失在碗柜后面。"
+ },
+ "generator": {
+  "word": "generator",
+  "form": "generator",
+  "sense": "产生器, 发电机",
+  "en": "The hospital bought a backup generator in case the power fails during surgery.",
+  "zh": "医院买了一台备用发电机，以防手术期间停电。"
+ },
+ "generation": {
+  "word": "generation",
+  "form": "generation",
+  "sense": "一代人, 一代人的时间",
+  "en": "My grandparents' generation saved everything because they grew up with nothing.",
+  "zh": "我祖父母那代人什么都节省，因为他们从小一无所有。"
+ },
+ "general": {
+  "word": "general",
+  "form": "general",
+  "sense": "普遍的, 一般的",
+  "en": "In general, students who review daily do better than those who cram before exams.",
+  "zh": "总的来说，每天复习的学生比考前突击的考得好。"
+ },
+ "scheme": {
+  "word": "scheme",
+  "form": "scheme",
+  "sense": "计划",
+  "en": "The company is developing a new scheme to improve customer satisfaction.",
+  "zh": "公司正在制定一项新计划以提高客户满意度。"
+ },
+ "plot": {
+  "word": "plot",
+  "form": "plot",
+  "sense": "情节",
+  "en": "The plot of the movie was so predictable that it lost its appeal.",
+  "zh": "电影情节如此可预测，以至于失去了吸引力。"
+ },
+ "plough": {
+  "word": "plough",
+  "form": "plough",
+  "sense": "耕作",
+  "en": "The farmer ploughed the field early in the morning to prepare for the planting season.",
+  "zh": "农民一大早就开始犁地，为种植季节做准备。"
+ },
+ "rise": {
+  "word": "rise",
+  "form": "rise",
+  "sense": "上升",
+  "en": "The sun began to rise, signaling the start of a new day.",
+  "zh": "太阳开始升起，标志着新的一天的开始。"
+ },
+ "arise": {
+  "word": "arise",
+  "form": "arise",
+  "sense": "出现",
+  "en": "New challenges arise as the project progresses.",
+  "zh": "随着项目的进行，新的挑战出现了。"
+ },
+ "arouse": {
+  "word": "arouse",
+  "form": "arouse",
+  "sense": "引起",
+  "en": "The speaker's passionate argument aroused the audience's enthusiasm.",
+  "zh": "演讲者的激情论点引起了观众的热情。"
+ },
+ "raise": {
+  "word": "raise",
+  "form": "raised",
+  "sense": "筹集",
+  "en": "The charity event raised thousands of dollars for the local hospital.",
+  "zh": "慈善活动为当地医院筹集了数千美元。"
+ },
+ "praise": {
+  "word": "praise",
+  "form": "praised",
+  "sense": "称赞",
+  "en": "The teacher praised the student for her excellent performance in the exam.",
+  "zh": "老师称赞了学生在考试中的出色表现。"
+ },
+ "generally": {
+  "word": "generally",
+  "form": "generally",
+  "sense": "普遍地",
+  "en": "The weather here is generally warm, but winters can still surprise you.",
+  "zh": "这里的天气通常很暖和，但冬天有时仍会出人意料。"
+ },
+ "generous": {
+  "word": "generous",
+  "form": "generous",
+  "sense": "慷慨的",
+  "en": "It was generous of him to lend his notes to the whole class.",
+  "zh": "他把笔记借给全班同学，真是慷慨。"
+ },
+ "greedy": {
+  "word": "greedy",
+  "form": "greedy",
+  "sense": "贪婪的",
+  "en": "The greedy merchant raised the price of bread during the famine.",
+  "zh": "贪婪的商人在饥荒期间抬高了面包的价格。"
+ },
+ "confidence": {
+  "word": "confidence",
+  "form": "confidence",
+  "sense": "信任",
+  "en": "She answered every question with confidence, as if she had written the textbook herself.",
+  "zh": "她自信地回答了每个问题，仿佛教科书是她写的。"
+ },
+ "confident": {
+  "word": "confident",
+  "form": "confident",
+  "sense": "自信的",
+  "en": "I'm confident that fifteen minutes of review a day is enough to pass.",
+  "zh": "我确信每天复习十五分钟就足以通过。"
+ },
+ "philosophy": {
+  "word": "philosophy",
+  "form": "philosophy",
+  "sense": "哲学",
+  "en": "My grandfather's philosophy was simple: fix things yourself and never waste food.",
+  "zh": "我祖父的哲学很简单：东西自己修，粮食不浪费。"
+ },
+ "schedule": {
+  "word": "schedule",
+  "form": "schedule",
+  "sense": "时间表",
+  "en": "The train schedule changes twice a year, so check it before you travel.",
+  "zh": "火车时刻表每年变两次，出行前记得查一下。"
+ },
+ "routine": {
+  "word": "routine",
+  "form": "routine",
+  "sense": "日常的",
+  "en": "Morning exercise has become part of my daily routine.",
+  "zh": "晨练已经成了我每天例常的一部分。"
+ },
+ "prize": {
+  "word": "prize",
+  "form": "prize",
+  "sense": "奖品，珍品",
+  "en": "The prize for the contest was a set of books.",
+  "zh": "比赛的奖品是一套书。"
+ },
+ "add": {
+  "word": "add",
+  "form": "add",
+  "sense": "增加，添加",
+  "en": "She added some sugar to her coffee.",
+  "zh": "她在咖啡里加了些糖。"
+ },
+ "addition": {
+  "word": "addition",
+  "form": "addition",
+  "sense": "补充，添加",
+  "en": "In addition to the main course, there were some delicious desserts.",
+  "zh": "除了主菜，还有一些美味的甜点。"
+ },
+ "additional": {
+  "word": "additional",
+  "form": "additional",
+  "sense": "额外的",
+  "en": "We need additional information to complete the form.",
+  "zh": "我们需要额外的信息来填写表格。"
+ },
+ "individual": {
+  "word": "individual",
+  "form": "individual",
+  "sense": "个人，个体",
+  "en": "Each individual has their own unique fingerprint.",
+  "zh": "每个人都有自己独特的指纹。"
+ },
+ "personal": {
+  "word": "personal",
+  "form": "personal",
+  "sense": "个人的，私交的",
+  "en": "Please keep your personal affairs separate from work.",
+  "zh": "请将你的私事与工作分开。"
+ },
+ "journey": {
+  "word": "journey",
+  "form": "journey",
+  "sense": "旅行，心路历程",
+  "en": "The journey was long but worth the effort.",
+  "zh": "这次旅行虽然漫长，但值得努力。"
+ },
+ "tour": {
+  "word": "tour",
+  "form": "tour",
+  "sense": "旅游，游览",
+  "en": "We are planning a tour of the national parks this summer.",
+  "zh": "我们计划今年夏天去国家公园旅游。"
+ },
+ "tourist": {
+  "word": "tourist",
+  "form": "tourist",
+  "sense": "游客",
+  "en": "During the holidays, this small town is full of tourists from all over the country.",
+  "zh": "假期间，这座小镇挤满了全国各地的游客。"
+ },
+ "vacation": {
+  "word": "vacation",
+  "form": "vacation",
+  "sense": "假期",
+  "en": "I plan to spend my summer vacation reviewing math and learning to swim.",
+  "zh": "我打算用暑假复习数学并学游泳。"
+ },
+ "trip": {
+  "word": "trip",
+  "form": "trip",
+  "sense": "旅行",
+  "en": "Our family's trip to the mountains was unforgettable.",
+  "zh": "我们全家去山上的旅行令人难忘。"
+ },
+ "voyage": {
+  "word": "voyage",
+  "form": "voyage",
+  "sense": "航行",
+  "en": "The long voyage to the South Pole was a challenging adventure.",
+  "zh": "前往南极的长途航行是一次充满挑战的冒险。"
+ },
+ "sail": {
+  "word": "sail",
+  "form": "sail",
+  "sense": "航行",
+  "en": "The sailor sails his boat across the calm sea.",
+  "zh": "水手驾着他的船在平静的海面上航行。"
+ },
+ "sailor": {
+  "word": "sailor",
+  "form": "sailor",
+  "sense": "船员",
+  "en": "The sailor is responsible for the navigation of the ship.",
+  "zh": "这位船员负责船的导航。"
+ },
+ "sight": {
+  "word": "sight",
+  "form": "sight",
+  "sense": "视力",
+  "en": "He has perfect sight and can see the distant mountains clearly.",
+  "zh": "他的视力很好，能清楚地看到远处的山。"
+ },
+ "sightseeing": {
+  "word": "sightseeing",
+  "form": "sightseeing",
+  "sense": "观光",
+  "en": "We enjoyed our sightseeing tour of the city.",
+  "zh": "我们享受了这座城市的观光之旅。"
+ },
+ "eyesight": {
+  "word": "eyesight",
+  "form": "eyesight",
+  "sense": "视力",
+  "en": "Poor eyesight can make reading difficult.",
+  "zh": "视力不好会使阅读变得困难。"
+ },
+ "insight": {
+  "word": "insight",
+  "form": "insight",
+  "sense": "洞察力",
+  "en": "He has a great insight into human nature.",
+  "zh": "他对人性有深刻的洞察力。"
+ },
+ "wander": {
+  "word": "wander",
+  "form": "wandered",
+  "sense": "漫步",
+  "en": "She wandered through the park for hours.",
+  "zh": "她在公园里漫步了几个小时。"
+ },
+ "gift": {
+  "word": "gift",
+  "form": "gifted",
+  "sense": "天赋",
+  "en": "She is a gifted musician.",
+  "zh": "她是一位有天赋的音乐家。"
+ },
+ "present": {
+  "word": "present",
+  "form": "presented",
+  "sense": "赠送",
+  "en": "He presented her with a bouquet of flowers.",
+  "zh": "他送了她一束花。"
+ },
+ "peasant": {
+  "word": "peasant",
+  "form": "peasant",
+  "sense": "农夫",
+  "en": "The peasant worked in the fields all day.",
+  "zh": "那个农夫整天在田里劳作。"
+ },
+ "peas": {
+  "word": "peas",
+  "form": "peas",
+  "sense": "豌豆",
+  "en": "The garden is full of ripe peas.",
+  "zh": "花园里满是成熟的豌豆。"
+ },
+ "absent": {
+  "word": "absent",
+  "form": "absent",
+  "sense": "缺席",
+  "en": "He was absent from the meeting due to illness.",
+  "zh": "他因病缺席了会议。"
+ },
+ "absence": {
+  "word": "absence",
+  "form": "absence",
+  "sense": "缺席, 缺乏",
+  "en": "His long absence from school made it hard for him to catch up.",
+  "zh": "他长期缺课让他很难再跟上进度。"
+ },
+ "company": {
+  "word": "company",
+  "form": "company",
+  "sense": "公司, 团队",
+  "en": "She works for a large international company.",
+  "zh": "她在一家大型国际公司工作。"
+ },
+ "accompany": {
+  "word": "accompany",
+  "form": "accompany",
+  "sense": "陪同, 伴随",
+  "en": "I will accompany you to the airport tomorrow.",
+  "zh": "我明天会陪你一起去机场。"
+ },
+ "companion": {
+  "word": "companion",
+  "form": "companion",
+  "sense": "同伴",
+  "en": "My dog is my loyal companion.",
+  "zh": "我的狗是我的忠实同伴。"
+ },
+ "college": {
+  "word": "college",
+  "form": "college",
+  "sense": "学院, 高等教育机构",
+  "en": "He is studying at a prestigious college in New York.",
+  "zh": "他在纽约的一所著名学院学习。"
+ },
+ "colleague": {
+  "word": "colleague",
+  "form": "colleague",
+  "sense": "同事",
+  "en": "My colleague and I often discuss work-related issues.",
+  "zh": "我和我的同事经常讨论工作相关的问题。"
+ },
+ "quarrel": {
+  "word": "quarrel",
+  "form": "quarrel",
+  "sense": "争吵",
+  "en": "They had a quarrel over the bill.",
+  "zh": "他们在账单上争吵起来。"
+ },
+ "conflict": {
+  "word": "conflict",
+  "form": "conflict",
+  "sense": "冲突",
+  "en": "There is a conflict between the two departments.",
+  "zh": "两个部门之间存在冲突。"
+ },
+ "prove": {
+  "word": "prove",
+  "form": "prove",
+  "sense": "证明",
+  "en": "The experiment proved the theory wrong.",
+  "zh": "实验证明了这个理论是错误的。"
+ },
+ "approve": {
+  "word": "approve",
+  "form": "approve",
+  "sense": "认可",
+  "en": "The board approved the new project.",
+  "zh": "董事会批准了新的项目。"
+ },
+ "approval": {
+  "word": "approval",
+  "form": "approval",
+  "sense": "认可",
+  "en": "The approval of the plan is expected soon.",
+  "zh": "预计很快会得到计划的认可。"
+ },
+ "disapprove": {
+  "word": "disapprove",
+  "form": "disapprove",
+  "sense": "不赞成",
+  "en": "She disapproved of his decision to quit the job.",
+  "zh": "她不赞成他辞职的决定。"
+ },
+ "proof": {
+  "word": "proof",
+  "form": "proof",
+  "sense": "证据",
+  "en": "There is no proof of his guilt.",
+  "zh": "没有证据证明他有罪。"
+ },
+ "waterproof": {
+  "word": "waterproof",
+  "form": "waterproof",
+  "sense": "防水的",
+  "en": "The jacket is waterproof and suitable for rainy days.",
+  "zh": "这件夹克是防水的，适合雨天穿。"
+ },
+ "analyse": {
+  "word": "analyse",
+  "form": "analyse",
+  "sense": "分析",
+  "en": "The scientist analyse the data carefully.",
+  "zh": "科学家仔细分析了数据。"
+ },
+ "analysis": {
+  "word": "analysis",
+  "form": "analysis",
+  "sense": "分析",
+  "en": "The analysis of the market trends is crucial for business decisions.",
+  "zh": "对市场趋势的分析对商业决策至关重要。"
+ },
+ "emphasis": {
+  "word": "emphasis",
+  "form": "emphasis",
+  "sense": "重点",
+  "en": "The emphasis is on improving efficiency rather than increasing costs.",
+  "zh": "重点是提高效率而不是增加成本。"
+ },
+ "emphasize": {
+  "word": "emphasize",
+  "form": "emphasize",
+  "sense": "强调",
+  "en": "She emphasized the importance of teamwork in the project.",
+  "zh": "她强调了团队在该项目中的重要性。"
+ },
+ "apart": {
+  "word": "apart",
+  "form": "apart",
+  "sense": "分开",
+  "en": "The two friends haven't spoken to each other for years, they are apart.",
+  "zh": "这两位朋友已经多年没有交谈了，他们分开了。"
+ },
+ "part": {
+  "word": "part",
+  "form": "parts",
+  "sense": "分开",
+  "en": "The two countries have been at part for months due to a border dispute.",
+  "zh": "由于边界争端，这两个国家已经分开了几个月。"
+ },
+ "apartment": {
+  "word": "apartment",
+  "form": "apartment",
+  "sense": "公寓",
+  "en": "They moved into a new apartment in the city center.",
+  "zh": "他们搬进了市中心的一套新公寓。"
+ },
+ "department": {
+  "word": "department",
+  "form": "department",
+  "sense": "部门",
+  "en": "He works in the marketing department of the company.",
+  "zh": "他在公司的市场营销部门工作。"
+ },
+ "firm": {
+  "word": "firm",
+  "form": "firm",
+  "sense": "公司",
+  "en": "She works for a large firm in the city.",
+  "zh": "她在市里的一家大公司工作。"
+ },
+ "confirm": {
+  "word": "confirm",
+  "form": "confirm",
+  "sense": "证实, 批准",
+  "en": "The manager confirmed the meeting for next week.",
+  "zh": "经理确认了下周的会议。"
+ },
+ "absorb": {
+  "word": "absorb",
+  "form": "absorb",
+  "sense": "吸收, 缓冲（物理冲击）",
+  "en": "The sponge absorbs water quickly.",
+  "zh": "海绵快速吸收水分。"
+ },
+ "gain": {
+  "word": "gain",
+  "form": "gain",
+  "sense": "获得, 获益",
+  "en": "He gained a lot of experience from the job.",
+  "zh": "他从这份工作中获得了许多经验。"
+ },
+ "pain": {
+  "word": "pain",
+  "form": "pain",
+  "sense": "疼痛, 痛苦",
+  "en": "The pain in my knee is unbearable.",
+  "zh": "我膝盖的疼痛难以忍受。"
+ },
+ "painful": {
+  "word": "painful",
+  "form": "painful",
+  "sense": "痛苦的, 困难的",
+  "en": "It was a painful experience for me.",
+  "zh": "这对我是痛苦的体验。"
+ },
+ "available": {
+  "word": "available",
+  "form": "available",
+  "sense": "可获得的, 有空的",
+  "en": "Are there any available seats on the plane?",
+  "zh": "飞机上还有空座位吗？"
+ },
+ "availability": {
+  "word": "availability",
+  "form": "availability",
+  "sense": "有效性, 可利用性",
+  "en": "The availability of the resources is crucial for the project.",
+  "zh": "资源的可用性对项目至关重要。"
+ },
+ "straight": {
+  "word": "straight",
+  "form": "straight",
+  "sense": "笔直的",
+  "en": "The road runs straight through the village.",
+  "zh": "这条路笔直地穿过村庄。"
+ },
+ "tree": {
+  "word": "tree",
+  "form": "tree",
+  "sense": "树",
+  "en": "The old oak tree is a landmark in the village.",
+  "zh": "那棵老橡树是村里的一个地标。"
+ },
+ "learned": {
+  "word": "learned",
+  "form": "learned",
+  "sense": "博学的",
+  "en": "He is a learned professor with extensive knowledge in history.",
+  "zh": "他是一位博学的教授，对历史有广泛的知识。"
+ },
+ "local": {
+  "word": "local",
+  "form": "local",
+  "sense": "本地的",
+  "en": "The local newspaper reported on the community event.",
+  "zh": "本地报纸报道了社区活动。"
+ },
+ "cooperation": {
+  "word": "cooperation",
+  "form": "cooperation",
+  "sense": "合作",
+  "en": "The company values the cooperation with its partners.",
+  "zh": "这家公司重视与合作伙伴的合作。"
+ },
+ "pine": {
+  "word": "pine",
+  "form": "pine",
+  "sense": "松树",
+  "en": "The pine trees in the forest are very tall and straight.",
+  "zh": "森林里的松树又高又直。"
+ },
+ "sit": {
+  "word": "sit",
+  "form": "sit",
+  "sense": "坐",
+  "en": "Please sit down and we can start the meeting.",
+  "zh": "请坐下，我们可以开始会议了。"
+ },
+ "gust": {
+  "word": "gust",
+  "form": "gust",
+  "sense": "一阵",
+  "en": "A sudden gust of wind blew the papers off the table.",
+  "zh": "一阵突然的狂风把纸张吹离了桌子。"
+ },
+ "international": {
+  "word": "international",
+  "form": "international",
+  "sense": "国际的",
+  "en": "The university offers an international program for students from around the world.",
+  "zh": "这所大学为来自世界各地的学生提供国际项目。"
+ },
+ "club": {
+  "word": "club",
+  "form": "club",
+  "sense": "俱乐部",
+  "en": "The club meets every Friday evening.",
+  "zh": "俱乐部每周五晚上聚会。"
+ },
+ "technology": {
+  "word": "technology",
+  "form": "technology",
+  "sense": "技术",
+  "en": "Modern technology has changed the way we communicate.",
+  "zh": "现代技术改变了我们的交流方式。"
+ },
+ "three": {
+  "word": "three",
+  "form": "three",
+  "sense": "三",
+  "en": "There are three apples on the table.",
+  "zh": "桌上有三个苹果。"
+ },
+ "human": {
+  "word": "human",
+  "form": "human",
+  "sense": "人类的",
+  "en": "Human rights are fundamental to every society.",
+  "zh": "人权是每个社会的根本。"
+ },
+ "less": {
+  "word": "less",
+  "form": "less",
+  "sense": "较少的",
+  "en": "We should use less water to save the environment.",
+  "zh": "我们应该节约用水以保护环境。"
+ },
+ "stores": {
+  "word": "stores",
+  "form": "stores",
+  "sense": "百货商店",
+  "en": "The new stores are expected to attract many customers.",
+  "zh": "新百货商店预计将吸引许多顾客。"
+ },
+ "environment": {
+  "word": "environment",
+  "form": "environment",
+  "sense": "环境",
+  "en": "The government is taking measures to improve the local environment.",
+  "zh": "政府正在采取措施改善当地环境。"
+ },
+ "traditional": {
+  "word": "traditional",
+  "form": "traditional",
+  "sense": "传统的",
+  "en": "She wore traditional clothing for the wedding.",
+  "zh": "她穿着传统的服装参加了婚礼。"
+ },
+ "well": {
+  "word": "well",
+  "form": "well",
+  "sense": "好地",
+  "en": "He is doing well in his new job.",
+  "zh": "他在新工作中表现良好。"
+ },
+ "foreign": {
+  "word": "foreign",
+  "form": "foreign",
+  "sense": "外国的",
+  "en": "Foreign investment is vital for the country's economic growth.",
+  "zh": "外国投资对该国经济增长至关重要。"
+ },
+ "study": {
+  "word": "study",
+  "form": "study",
+  "sense": "学习",
+  "en": "She is studying for her final exams.",
+  "zh": "她正在为期末考试学习。"
+ },
+ "electric": {
+  "word": "electric",
+  "form": "electric",
+  "sense": "电的",
+  "en": "The electric car is powered by a battery.",
+  "zh": "电动汽车由电池供电。"
+ },
+ "tourism": {
+  "word": "tourism",
+  "form": "tourism",
+  "sense": "观光业",
+  "en": "The tourism industry is thriving in this small town.",
+  "zh": "这个小镇的旅游业很繁荣。"
+ },
+ "example": {
+  "word": "example",
+  "form": "example",
+  "sense": "例子",
+  "en": "This is an example of a well-designed product.",
+  "zh": "这是一个设计精良产品的例子。"
+ },
+ "number": {
+  "word": "number",
+  "form": "number",
+  "sense": "数",
+  "en": "The number of students in the class is 30.",
+  "zh": "这个班上有30名学生。"
+ },
+ "choose": {
+  "word": "choose",
+  "form": "choose",
+  "sense": "选择",
+  "en": "I choose to walk instead of taking the bus.",
+  "zh": "我选择步行而不是坐公交车。"
+ },
+ "science": {
+  "word": "science",
+  "form": "science",
+  "sense": "科学",
+  "en": "Physics is a branch of science that studies the nature of matter and energy.",
+  "zh": "物理学是研究物质和能量本质的科学分支。"
+ },
+ "promote": {
+  "word": "promote",
+  "form": "promote",
+  "sense": "推广",
+  "en": "The company is promoting its new product line at the trade show.",
+  "zh": "公司在交易会上推广其新产品线。"
+ },
+ "feel": {
+  "word": "feel",
+  "form": "feels",
+  "sense": "感觉，觉得",
+  "en": "I feel happy today.",
+  "zh": "我今天感觉很高兴。"
+ },
+ "box": {
+  "word": "box",
+  "form": "box",
+  "sense": "盒子",
+  "en": "There is a small box on the table.",
+  "zh": "桌子上有一个小盒子。"
+ },
+ "project": {
+  "word": "project",
+  "form": "project",
+  "sense": "项目",
+  "en": "The school is working on a new science project.",
+  "zh": "学校正在开展一个新的科学项目。"
+ },
+ "risk": {
+  "word": "risk",
+  "form": "risk",
+  "sense": "风险",
+  "en": "Smoking increases the risk of heart disease.",
+  "zh": "吸烟会增加患心脏病的风险。"
+ },
+ "fiction": {
+  "word": "fiction",
+  "form": "fiction",
+  "sense": "小说，虚构故事",
+  "en": "Her latest novel is a gripping historical fiction.",
+  "zh": "她最新的小说是一部扣人心弦的历史小说。"
+ },
+ "martial": {
+  "word": "martial",
+  "form": "martial",
+  "sense": "战争的，军事的",
+  "en": "The martial arts master demonstrated his skills to the crowd.",
+  "zh": "那位武术大师向人群展示了他的技艺。"
+ },
+ "companies": {
+  "word": "companies",
+  "form": "companies",
+  "sense": "公司，企业",
+  "en": "Several international companies have shown interest in the new technology.",
+  "zh": "几家国际公司对该新技术表示了兴趣。"
+ },
+ "research": {
+  "word": "research",
+  "form": "researching",
+  "sense": "研究",
+  "en": "He is researching the effects of climate change on marine life.",
+  "zh": "他正在研究气候变化对海洋生物的影响。"
+ },
+ "still": {
+  "word": "still",
+  "form": "still",
+  "sense": "仍然",
+  "en": "The meeting was postponed, but still scheduled for next week.",
+  "zh": "会议被推迟了，但仍然定在下周。"
+ },
+ "popularity": {
+  "word": "popularity",
+  "form": "popularity",
+  "sense": "受欢迎程度",
+  "en": "The new smartphone model has gained a lot of popularity among young people.",
+  "zh": "这款新智能手机在年轻人中非常受欢迎。"
+ },
+ "health": {
+  "word": "health",
+  "form": "health",
+  "sense": "健康",
+  "en": "Regular exercise is important for maintaining good health.",
+  "zh": "定期锻炼对保持健康很重要。"
+ },
+ "reading": {
+  "word": "reading",
+  "form": "reading",
+  "sense": "阅读",
+  "en": "She enjoys reading books on a variety of subjects.",
+  "zh": "她喜欢阅读各种主题的书籍。"
+ },
+ "global": {
+  "word": "global",
+  "form": "global",
+  "sense": "全球的",
+  "en": "The company has expanded its operations to global markets.",
+  "zh": "这家公司已经将其业务扩展到全球市场。"
+ },
+ "city": {
+  "word": "city",
+  "form": "city",
+  "sense": "城市",
+  "en": "The city is known for its vibrant culture and historical landmarks.",
+  "zh": "这个城市以其充满活力的文化和历史地标而闻名。"
+ },
+ "country": {
+  "word": "country",
+  "form": "country",
+  "sense": "国家",
+  "en": "The country has implemented new policies to improve its education system.",
+  "zh": "这个国家实施了新政策来改善其教育体系。"
+ },
+ "power": {
+  "word": "power",
+  "form": "power",
+  "sense": "力量，动力",
+  "en": "The new engine provides more power to the vehicle.",
+  "zh": "新引擎为车辆提供了更多的动力。"
+ },
+ "decide": {
+  "word": "decide",
+  "form": "decide",
+  "sense": "决定",
+  "en": "The teacher decided the final grade based on the students' performance.",
+  "zh": "老师根据学生的表现决定了最终成绩。"
+ },
+ "system": {
+  "word": "system",
+  "form": "system",
+  "sense": "系统",
+  "en": "The company has a comprehensive information system to manage its operations.",
+  "zh": "公司有一个综合信息系统来管理其运营。"
+ },
+ "market": {
+  "word": "market",
+  "form": "market",
+  "sense": "市场",
+  "en": "The online platform expanded its market reach to new regions.",
+  "zh": "该在线平台扩大了其市场覆盖范围至新地区。"
+ },
+ "sustainable": {
+  "word": "sustainable",
+  "form": "sustainable",
+  "sense": "可持续的",
+  "en": "The project aims to create sustainable solutions for waste management.",
+  "zh": "该项目旨在为废物管理创造可持续的解决方案。"
+ },
+ "healthy": {
+  "word": "healthy",
+  "form": "healthy",
+  "sense": "健康的",
+  "en": "Regular exercise is essential for maintaining a healthy lifestyle.",
+  "zh": "定期锻炼对于保持健康的生活方式至关重要。"
+ },
+ "once": {
+  "word": "once",
+  "form": "once",
+  "sense": "一次，曾经",
+  "en": "I once visited the ancient castle in the countryside.",
+  "zh": "我曾经参观过乡村中的那座古城堡。"
+ },
+ "live": {
+  "word": "live",
+  "form": "live",
+  "sense": "生活，生存",
+  "en": "The community center organizes activities to help the elderly live independently.",
+  "zh": "社区中心组织活动帮助老年人独立生活。"
+ },
+ "vocational": {
+  "word": "vocational",
+  "form": "vocational",
+  "sense": "职业的",
+  "en": "The vocational school offers courses tailored to the needs of the job market.",
+  "zh": "这所职业学校提供针对市场需求定制的课程。"
+ },
+ "flagship": {
+  "word": "flagship",
+  "form": "flagship",
+  "sense": "旗舰的",
+  "en": "The new model is the flagship product of the company, showcasing its latest technology.",
+  "zh": "这款新模型是公司的旗舰产品，展示了其最新的技术。"
+ },
+ "open": {
+  "word": "open",
+  "form": "open",
+  "sense": "开设",
+  "en": "The library will be open to the public from 9 am to 5 pm on weekdays.",
+  "zh": "图书馆将在工作日的上午9点至下午5点对公众开放。"
+ },
+ "mother": {
+  "word": "mother",
+  "form": "mother",
+  "sense": "母亲",
+  "en": "My mother always encourages me to follow my dreams.",
+  "zh": "我的母亲总是鼓励我追随我的梦想。"
+ },
+ "lab": {
+  "word": "lab",
+  "form": "lab",
+  "sense": "实验室",
+  "en": "The lab is equipped with state-of-the-art equipment for scientific research.",
+  "zh": "这个实验室配备了最先进的科研设备。"
+ },
+ "business": {
+  "word": "business",
+  "form": "business",
+  "sense": "商业",
+  "en": "The business expansion plan has been approved by the board of directors.",
+  "zh": "商业扩张计划已经得到董事会的批准。"
+ },
+ "learn": {
+  "word": "learn",
+  "form": "learn",
+  "sense": "学习",
+  "en": "She is eager to learn new skills and knowledge in her field.",
+  "zh": "她渴望学习她领域的新技能和知识。"
+ },
+ "modern": {
+  "word": "modern",
+  "form": "modern",
+  "sense": "现代的",
+  "en": "The modern technology has revolutionized our lives.",
+  "zh": "现代技术彻底改变了我们的生活。"
+ },
+ "meaning": {
+  "word": "meaning",
+  "form": "meaning",
+  "sense": "含义",
+  "en": "The true meaning of the word is often not obvious.",
+  "zh": "这个词的真正含义往往并不明显。"
+ },
+ "idea": {
+  "word": "idea",
+  "form": "idea",
+  "sense": "主意",
+  "en": "She has a brilliant idea for a new business.",
+  "zh": "她有一个关于新业务的绝妙主意。"
+ },
+ "climate": {
+  "word": "climate",
+  "form": "climate",
+  "sense": "气候",
+  "en": "The climate in this region is known for its dry summers.",
+  "zh": "这个地区的气候以干燥的夏天而闻名。"
+ },
+ "change": {
+  "word": "change",
+  "form": "change",
+  "sense": "变化",
+  "en": "The change in the weather was sudden and unexpected.",
+  "zh": "天气的变化是突然且出乎意料的。"
+ },
+ "read": {
+  "word": "read",
+  "form": "read",
+  "sense": "阅读",
+  "en": "He is a read person, always carrying a book with him.",
+  "zh": "他是个有学问的人，总是随身带着一本书。"
+ },
+ "statement": {
+  "word": "statement",
+  "form": "statement",
+  "sense": "陈述",
+  "en": "The statement was clear and to the point.",
+  "zh": "这个陈述清晰且切中要点。"
+ },
+ "home": {
+  "word": "home",
+  "form": "home",
+  "sense": "家",
+  "en": "After a long day at work, she was happy to be back at home.",
+  "zh": "工作了一整天后，她很高兴回到家。"
+ },
+ "probably": {
+  "word": "probably",
+  "form": "probably",
+  "sense": "很可能",
+  "en": "The weather forecast says it will probably rain tonight.",
+  "zh": "天气预报说今晚很可能下雨。"
+ },
+ "problem": {
+  "word": "problem",
+  "form": "problem",
+  "sense": "问题",
+  "en": "He faced a problem with his computer software.",
+  "zh": "他遇到了电脑软件的问题。"
+ },
+ "software": {
+  "word": "software",
+  "form": "software",
+  "sense": "软件",
+  "en": "The new version of the software has many new features.",
+  "zh": "这个软件的新版本有许多新功能。"
+ },
+ "demand": {
+  "word": "demand",
+  "form": "demand",
+  "sense": "需求",
+  "en": "There is a high demand for organic products in the market.",
+  "zh": "市场上对有机产品的需求很高。"
+ },
+ "interested": {
+  "word": "interested",
+  "form": "interested",
+  "sense": "感兴趣的",
+  "en": "She seems interested in learning a new language.",
+  "zh": "她似乎对学习一门新语言感兴趣。"
+ },
+ "recent": {
+  "word": "recent",
+  "form": "recent",
+  "sense": "最近的",
+  "en": "I've heard about the recent changes in the company policy.",
+  "zh": "我听说公司最近的政策有所变动。"
+ },
+ "art": {
+  "word": "art",
+  "form": "art",
+  "sense": "艺术",
+  "en": "The museum has a great collection of art from different cultures.",
+  "zh": "这家博物馆收藏了来自不同文化的艺术作品。"
+ },
+ "created": {
+  "word": "created",
+  "form": "created",
+  "sense": "创造的",
+  "en": "The movie was created by a talented director.",
+  "zh": "这部电影是由一位有才华的导演创作的。"
+ },
+ "increase": {
+  "word": "increase",
+  "form": "increases",
+  "sense": "增加",
+  "en": "The population of the city increases every year.",
+  "zh": "这个城市的人口每年都在增加。"
+ },
+ "meet": {
+  "word": "meet",
+  "form": "meets",
+  "sense": "遇见",
+  "en": "I met an old friend at the airport yesterday.",
+  "zh": "昨天我在机场遇见了一位老朋友。"
+ },
+ "composition": {
+  "word": "composition",
+  "form": "composition",
+  "sense": "作文",
+  "en": "She received a high score for her composition in the English class.",
+  "zh": "她在英语课上的作文得到了高分。"
+ },
+ "reason": {
+  "word": "reason",
+  "form": "reasons",
+  "sense": "原因",
+  "en": "There are several reasons why he decided to quit his job.",
+  "zh": "他有几个原因决定辞职。"
+ },
+ "cost": {
+  "word": "cost",
+  "form": "costs",
+  "sense": "花费",
+  "en": "The cost of living in this city is quite high.",
+  "zh": "这个城市的 生活成本相当高。"
+ },
+ "children": {
+  "word": "children",
+  "form": "children",
+  "sense": "孩子",
+  "en": "Both parents work hard to provide for their children.",
+  "zh": "父母双方努力工作以养活他们的孩子。"
+ },
+ "hard": {
+  "word": "hard",
+  "form": "hard",
+  "sense": "坚硬的",
+  "en": "This is a hard plastic, not a soft one.",
+  "zh": "这是硬塑料，不是软塑料。"
+ },
+ "fair": {
+  "word": "fair",
+  "form": "fair",
+  "sense": "公平的",
+  "en": "The rules are fair to everyone in the competition.",
+  "zh": "比赛规则对每个人都公平。"
+ },
+ "positive": {
+  "word": "positive",
+  "form": "positive",
+  "sense": "积极的",
+  "en": "The teacher gave a positive review of the student's performance.",
+  "zh": "老师对学生的表现给出了积极的评价。"
+ },
+ "buy": {
+  "word": "buy",
+  "form": "buy",
+  "sense": "购买",
+  "en": "She decided to buy a new laptop for her studies.",
+  "zh": "她决定购买一台新笔记本电脑用于学习。"
+ },
+ "boo": {
+  "word": "boo",
+  "form": "boo",
+  "sense": "嘘",
+  "en": "The audience booed the actor when he made a mistake on stage.",
+  "zh": "当演员在舞台上出错时，观众嘘他。"
+ },
+ "sheet": {
+  "word": "sheet",
+  "form": "sheet",
+  "sense": "纸张",
+  "en": "Please fill out this information sheet and return it by the end of the week.",
+  "zh": "请填写这张信息表格并在本周末前交还。"
+ },
+ "show": {
+  "word": "show",
+  "form": "show",
+  "sense": "显示",
+  "en": "The map shows the route we should take to reach the destination.",
+  "zh": "地图显示了我们应该采取的路线。"
+ },
+ "behind": {
+  "word": "behind",
+  "form": "behind",
+  "sense": "在...后面",
+  "en": "There is a hidden camera behind the curtain.",
+  "zh": "窗帘后面有一个隐藏的摄像头。"
+ },
+ "government": {
+  "word": "government",
+  "form": "government",
+  "sense": "政府",
+  "en": "The government has announced new policies to improve public education.",
+  "zh": "政府已经宣布了改善公共教育的新政策。"
+ },
+ "policy": {
+  "word": "policy",
+  "form": "policy",
+  "sense": "政策",
+  "en": "The company's policy is to provide employees with flexible working hours.",
+  "zh": "公司的政策是提供员工灵活的工作时间。"
+ },
+ "least": {
+  "word": "least",
+  "form": "least",
+  "sense": "最少地",
+  "en": "You should write at least 120 words.",
+  "zh": "你应该至少写120个字。"
+ },
+ "others": {
+  "word": "others",
+  "form": "others",
+  "sense": "其他人",
+  "en": "Some young people choose discounts and low-priced goods, while others are replacing well-known brands with those that are cost-effective.",
+  "zh": "一些年轻人选择折扣和低价商品，而其他人则用性价比高的品牌替换知名品牌。"
+ },
+ "october": {
+  "word": "october",
+  "form": "October",
+  "sense": "十月",
+  "en": "The new library will open in October.",
+  "zh": "新图书馆将在十月开放。"
+ },
+ "measures": {
+  "word": "measures",
+  "form": "measures",
+  "sense": "措施",
+  "en": "The government has announced new measures to combat inflation.",
+  "zh": "政府宣布了新的反通胀措施。"
+ },
+ "natural": {
+  "word": "natural",
+  "form": "natural",
+  "sense": "自然的，未加工的",
+  "en": "The natural flavor of the fruit is enhanced by the sun's warmth.",
+  "zh": "阳光的温暖增强了水果的自然风味。"
+ },
+ "summer": {
+  "word": "summer",
+  "form": "summer",
+  "sense": "夏季，全盛时期",
+  "en": "Summer is the best time to visit the beach.",
+  "zh": "夏季是去海滩的最佳时节。"
+ },
+ "environmental": {
+  "word": "environmental",
+  "form": "environmental",
+  "sense": "环境的",
+  "en": "The company has implemented strict environmental policies to reduce waste.",
+  "zh": "公司实施了严格的环境政策以减少浪费。"
+ },
+ "energy": {
+  "word": "energy",
+  "form": "energy",
+  "sense": "精力，能源",
+  "en": "Renewable energy sources are becoming increasingly popular worldwide.",
+  "zh": "可再生能源在全球越来越受欢迎。"
+ },
+ "whether": {
+  "word": "whether",
+  "form": "whether",
+  "sense": "是否",
+  "en": "I'm not sure whether I should accept the job offer.",
+  "zh": "我不确定是否应该接受这份工作邀请。"
+ },
+ "different": {
+  "word": "different",
+  "form": "different",
+  "sense": "不同的，分开的",
+  "en": "Each of the five senses perceives the world in a different way.",
+  "zh": "五种感官以不同的方式感知世界。"
+ },
+ "today": {
+  "word": "today",
+  "form": "today",
+  "sense": "今天，当今",
+  "en": "Today's technology is advancing at an incredible rate.",
+  "zh": "今天的技术正在以惊人的速度发展。"
+ },
+ "school": {
+  "word": "school",
+  "form": "school",
+  "sense": "学校",
+  "en": "She is a teacher at our local school.",
+  "zh": "她是当地学校的一名教师。"
+ },
+ "list": {
+  "word": "list",
+  "form": "list",
+  "sense": "名单",
+  "en": "Please list all the items you need for the project.",
+  "zh": "请列出你需要的项目物品。"
+ },
+ "happiness": {
+  "word": "happiness",
+  "form": "happiness",
+  "sense": "快乐",
+  "en": "The children's laughter brought a sense of happiness to the room.",
+  "zh": "孩子们的笑声给房间带来了快乐。"
+ },
+ "spend": {
+  "word": "spend",
+  "form": "spend",
+  "sense": "花费",
+  "en": "I spent the weekend reading a new book.",
+  "zh": "我周末花时间读了一本新书。"
+ },
+ "training": {
+  "word": "training",
+  "form": "training",
+  "sense": "培训",
+  "en": "He completed a special training program for leadership skills.",
+  "zh": "他完成了一个领导技能的特殊培训项目。"
+ },
+ "provide": {
+  "word": "provide",
+  "form": "provide",
+  "sense": "提供",
+  "en": "The company provides health insurance for all its employees.",
+  "zh": "公司为所有员工提供健康保险。"
+ },
+ "supply": {
+  "word": "supply",
+  "form": "supply",
+  "sense": "供应",
+  "en": "The local farmers supply fresh vegetables to the market every morning.",
+  "zh": "当地的农民每天早上向市场供应新鲜蔬菜。"
+ },
+ "hour": {
+  "word": "hour",
+  "form": "hour",
+  "sense": "小时",
+  "en": "She works 10 hours a day.",
+  "zh": "她每天工作10小时。"
+ },
+ "century": {
+  "word": "century",
+  "form": "century",
+  "sense": "一百年",
+  "en": "This touching story took place in a rural village in the early 21st century.",
+  "zh": "这个故事发生在21世纪初的一个乡村。"
+ },
+ "away": {
+  "word": "away",
+  "form": "away",
+  "sense": "离去",
+  "en": "You should put the vase away before it gets broken.",
+  "zh": "你应该在花瓶破碎之前把它拿开。"
+ },
+ "body": {
+  "word": "body",
+  "form": "body",
+  "sense": "身体",
+  "en": "Regular exercise helps keep your body healthy.",
+  "zh": "经常锻炼有助于保持身体健康。"
+ },
+ "past": {
+  "word": "past",
+  "form": "past",
+  "sense": "过去的",
+  "en": "The past few years have brought many changes to the town.",
+  "zh": "过去的几年给这座小镇带来了许多变化。"
+ },
+ "western": {
+  "word": "western",
+  "form": "Western",
+  "sense": "西方的",
+  "en": "Many Western countries use the same standard.",
+  "zh": "许多西方国家使用同一标准。"
+ },
+ "too": {
+  "word": "too",
+  "form": "too",
+  "sense": "非常",
+  "en": "It's too hot to stay indoors.",
+  "zh": "太热了，不能待在室内。"
+ },
+ "office": {
+  "word": "office",
+  "form": "office",
+  "sense": "办公室",
+  "en": "Every time I try to visit him in his office, I'm told he is having a meeting.",
+  "zh": "每次我试图去他的办公室拜访他，我都被告知他在开会。"
+ },
+ "potential": {
+  "word": "potential",
+  "form": "potential",
+  "sense": "潜在的",
+  "en": "The huge business potential has been noticed by more companies in recent years.",
+  "zh": "近年来，更多的公司注意到了巨大的商业潜力。"
+ },
+ "due": {
+  "word": "due",
+  "form": "due",
+  "sense": "预期的",
+  "en": "The payment is due next week.",
+  "zh": "付款将在下周到期。"
+ },
+ "beautiful": {
+  "word": "beautiful",
+  "form": "beautiful",
+  "sense": "美丽的",
+  "en": "The sunset painted the sky with beautiful colors.",
+  "zh": "日落将天空染上了美丽的色彩。"
+ },
+ "domestic": {
+  "word": "domestic",
+  "form": "domestic",
+  "sense": "国内的",
+  "en": "The government is implementing new domestic policies to stimulate economic growth.",
+  "zh": "政府正在实施新的国内政策以刺激经济增长。"
+ },
+ "experience": {
+  "word": "experience",
+  "form": "experience",
+  "sense": "经验",
+  "en": "With years of experience, she is well-equipped to handle the challenges of the job.",
+  "zh": "多年的经验使她能够很好地应对工作的挑战。"
+ },
+ "possible": {
+  "word": "possible",
+  "form": "possible",
+  "sense": "可能的",
+  "en": "It is possible to complete the project within the given time frame.",
+  "zh": "在给定的时间框架内完成项目是可能的。"
+ },
+ "sports": {
+  "word": "sports",
+  "form": "sports",
+  "sense": "运动",
+  "en": "Swimming and running are my favorite sports.",
+  "zh": "游泳和跑步是我最喜欢的运动。"
+ },
+ "see": {
+  "word": "see",
+  "form": "see",
+  "sense": "看见",
+  "en": "I can see the mountains from my window.",
+  "zh": "从我的窗户能看到山。"
+ },
+ "develop": {
+  "word": "develop",
+  "form": "develop",
+  "sense": "培养",
+  "en": "Reading helps children develop good habits.",
+  "zh": "阅读帮助孩子培养良好的习惯。"
+ },
+ "living": {
+  "word": "living",
+  "form": "living",
+  "sense": "活着的",
+  "en": "She is living proof that exercise can improve health.",
+  "zh": "她就是一个活生生的例子，证明运动能改善健康。"
+ },
+ "quality": {
+  "word": "quality",
+  "form": "quality",
+  "sense": "质量",
+  "en": "The quality of the air has improved in recent years.",
+  "zh": "近年来空气质量有所改善。"
+ },
+ "drive": {
+  "word": "drive",
+  "form": "drive",
+  "sense": "驾车，快车道",
+  "en": "It is one of the few countries where people drive on the left.",
+  "zh": "这是少数几个人们靠左行驶的国家之一。"
+ },
+ "difficult": {
+  "word": "difficult",
+  "form": "difficult",
+  "sense": "困难的",
+  "en": "No matter how difficult the task is, we will finish it.",
+  "zh": "无论任务多难，我们都会完成。"
+ },
+ "male": {
+  "word": "male",
+  "form": "male",
+  "sense": "男性的",
+  "en": "The male student is taller than his female classmate.",
+  "zh": "这位男生比他的女同学高。"
+ },
+ "female": {
+  "word": "female",
+  "form": "female",
+  "sense": "女性的",
+  "en": "The female student won the speech contest with her persuasive argument.",
+  "zh": "这位女生凭借她有说服力的论点赢得了演讲比赛。"
+ },
+ "please": {
+  "word": "please",
+  "form": "please",
+  "sense": "请",
+  "en": "Please be quiet in the library.",
+  "zh": "请图书馆里保持安静。"
+ },
+ "improve": {
+  "word": "improve",
+  "form": "improve",
+  "sense": "改善",
+  "en": "We need to improve our study habits to get better grades.",
+  "zh": "我们需要改善学习习惯以获得更好的成绩。"
+ },
+ "clothing": {
+  "word": "clothing",
+  "form": "clothing",
+  "sense": "衣服",
+  "en": "She bought new clothing for the upcoming summer vacation.",
+  "zh": "她为即将到来的暑假买了新衣服。"
+ },
+ "workshop": {
+  "word": "workshop",
+  "form": "workshop",
+  "sense": "研讨会",
+  "en": "The university is hosting a workshop on sustainable energy next week.",
+  "zh": "大学下周将举办一个关于可持续能源的研讨会。"
+ },
+ "consumption": {
+  "word": "consumption",
+  "form": "consumption",
+  "sense": "消费",
+  "en": "Reducing consumption is a key step in protecting the environment.",
+  "zh": "减少消费是保护环境的关键步骤。"
+ },
+ "emission": {
+  "word": "emission",
+  "form": "emission",
+  "sense": "排放",
+  "en": "The factory has implemented strict emission controls to reduce pollution.",
+  "zh": "这家工厂实施了严格的排放控制以减少污染。"
+ },
+ "medical": {
+  "word": "medical",
+  "form": "medical",
+  "sense": "医学的",
+  "en": "The medical team is working tirelessly to find a cure for the disease.",
+  "zh": "医疗团队正在不懈地寻找治疗这种疾病的办法。"
+ },
+ "planning": {
+  "word": "planning",
+  "form": "planning",
+  "sense": "计划的制订",
+  "en": "They are currently in the planning stages for the new project.",
+  "zh": "他们目前正处于新项目的策划阶段。"
+ },
+ "lucky": {
+  "word": "lucky",
+  "form": "lucky",
+  "sense": "幸运的",
+  "en": "She felt lucky to have met her best friend at the university.",
+  "zh": "她觉得在大学里遇到她的最好朋友真是太幸运了。"
+ },
+ "popular": {
+  "word": "popular",
+  "form": "popular",
+  "sense": "受欢迎的",
+  "en": "The new movie has become very popular among young people.",
+  "zh": "这部新电影在年轻人中非常受欢迎。"
+ },
+ "forward": {
+  "word": "forward",
+  "form": "forward",
+  "sense": "向前的",
+  "en": "The company is looking forward to expanding into new markets.",
+  "zh": "公司期待着开拓新的市场。"
+ },
+ "hot": {
+  "word": "hot",
+  "form": "hot",
+  "sense": "热的",
+  "en": "The hot summer weather has made everyone feel uncomfortable.",
+  "zh": "炎热的夏日天气让每个人都感到不舒服。"
+ },
+ "lead": {
+  "word": "lead",
+  "form": "lead",
+  "sense": "带领",
+  "en": "He was chosen to lead the team in the competition.",
+  "zh": "他被选为比赛中的队长。"
+ },
+ "cancer": {
+  "word": "cancer",
+  "form": "cancer",
+  "sense": "癌症",
+  "en": "Regular check-ups can help detect cancer early.",
+  "zh": "定期的体检有助于早期发现癌症。"
+ },
+ "suicide": {
+  "word": "suicide",
+  "form": "suicide",
+  "sense": "自杀",
+  "en": "The suicide rate has been decreasing in recent years.",
+  "zh": "近年来，自杀率有所下降。"
+ },
+ "sleep": {
+  "word": "sleep",
+  "form": "sleep",
+  "sense": "睡眠",
+  "en": "She needs at least 8 hours of sleep every night.",
+  "zh": "她每晚至少需要8小时的睡眠。"
+ },
+ "handmade": {
+  "word": "handmade",
+  "form": "handmade",
+  "sense": "手工的",
+  "en": "The vase is completely handmade, making it a unique piece of art.",
+  "zh": "这个花瓶完全是手工制作的，使其成为一件独特的艺术品。"
+ },
+ "real": {
+  "word": "real",
+  "form": "real",
+  "sense": "真的",
+  "en": "Is this a real diamond or a fake one?",
+  "zh": "这是真的钻石还是假的？"
+ },
+ "simulated": {
+  "word": "simulated",
+  "form": "simulated",
+  "sense": "模仿的",
+  "en": "The weather forecast is based on simulated data from a computer model.",
+  "zh": "天气预报是基于计算机模型的模拟数据。"
+ },
+ "physical": {
+  "word": "physical",
+  "form": "physical",
+  "sense": "身体的",
+  "en": "Regular physical exercise is important for maintaining good health.",
+  "zh": "定期进行体育锻炼对保持良好的健康很重要。"
+ },
+ "major": {
+  "word": "major",
+  "form": "major",
+  "sense": "重大的",
+  "en": "The major problem with the project is the budget constraints.",
+  "zh": "这个项目的主要问题是预算限制。"
+ },
+ "percent": {
+  "word": "percent",
+  "form": "percent",
+  "sense": "百分比",
+  "en": "The company's profit margin is 20 percent higher this year compared to last year.",
+  "zh": "与去年相比，公司的利润率今年提高了20%。"
+ },
+ "translate": {
+  "word": "translate",
+  "form": "translate",
+  "sense": "翻译",
+  "en": "Please translate the document from English to Spanish.",
+  "zh": "请将这份文件从英语翻译成西班牙语。"
+ },
+ "public": {
+  "word": "public",
+  "form": "public",
+  "sense": "公共的",
+  "en": "The park is open to the public every day from dawn to dusk.",
+  "zh": "这个公园每天从黎明到黄昏对公众开放。"
+ },
+ "june": {
+  "word": "june",
+  "form": "June",
+  "sense": "六月",
+  "en": "The wedding is scheduled for June 15th next year.",
+  "zh": "婚礼定于明年6月15日举行。"
+ },
+ "writing": {
+  "word": "writing",
+  "form": "writing",
+  "sense": "写作",
+  "en": "Writing is an important skill for every student.",
+  "zh": "写作是每个学生都需要掌握的重要技能。"
+ },
+ "pressure": {
+  "word": "pressure",
+  "form": "pressure",
+  "sense": "压力",
+  "en": "She works well under pressure.",
+  "zh": "她在压力下工作得很好。"
+ },
+ "providing": {
+  "word": "providing",
+  "form": "providing",
+  "sense": "以...为条件",
+  "en": "We can go out for dinner, providing you don't mind the cost.",
+  "zh": "如果你不介意费用，我们可以出去吃晚餐。"
+ },
+ "already": {
+  "word": "already",
+  "form": "already",
+  "sense": "已经",
+  "en": "I have already finished my homework for today.",
+  "zh": "我今天已经完成了作业。"
+ },
+ "place": {
+  "word": "place",
+  "form": "place",
+  "sense": "地方，地点；放置，寄予",
+  "en": "The library is a place where students can study quietly.",
+  "zh": "图书馆是学生可以安静学习的地方。"
+ },
+ "focus": {
+  "word": "focus",
+  "form": "focus",
+  "sense": "专注，使清晰；焦点，震源",
+  "en": "The teacher asked us to focus on the main points of the lecture.",
+  "zh": "老师要求我们关注讲座的重点。"
+ },
+ "practice": {
+  "word": "practice",
+  "form": "practice",
+  "sense": "实践，练习；实行，实施",
+  "en": "Regular practice is essential for mastering a musical instrument.",
+  "zh": "定期练习对于掌握乐器至关重要。"
+ },
+ "places": {
+  "word": "places",
+  "form": "places",
+  "sense": "地点",
+  "en": "She has visited many beautiful places in Europe.",
+  "zh": "她已经访问了欧洲许多美丽的地点。"
+ },
+ "however": {
+  "word": "however",
+  "form": "however",
+  "sense": "然而，无论如何；然而",
+  "en": "However, the weather forecast shows it will rain later.",
+  "zh": "然而，天气预报显示稍后将会下雨。"
+ },
+ "buying": {
+  "word": "buying",
+  "form": "buying",
+  "sense": "购买",
+  "en": "She is interested in buying a new car.",
+  "zh": "她对购买一辆新车感兴趣。"
+ },
+ "symbol": {
+  "word": "symbol",
+  "form": "symbol",
+  "sense": "象征",
+  "en": "The dove is a symbol of peace.",
+  "zh": "鸽子是和平的象征。"
+ },
+ "interest": {
+  "word": "interest",
+  "form": "interest",
+  "sense": "兴趣",
+  "en": "The teacher's enthusiasm sparked the students' interest in the subject.",
+  "zh": "老师的热情激发了学生对这个科目的兴趣。"
+ },
+ "happy": {
+  "word": "happy",
+  "form": "happy",
+  "sense": "快乐的",
+  "en": "The children were happy to receive the gifts.",
+  "zh": "孩子们很高兴收到礼物。"
+ },
+ "travel": {
+  "word": "travel",
+  "form": "travel",
+  "sense": "旅行",
+  "en": "They plan to travel to Japan next summer.",
+  "zh": "他们计划明年夏天去日本旅行。"
+ },
+ "understand": {
+  "word": "understand",
+  "form": "understand",
+  "sense": "理解",
+  "en": "I understand your concerns, but I can't change the rules.",
+  "zh": "我理解你的担忧，但我无法改变规则。"
+ },
+ "resources": {
+  "word": "resources",
+  "form": "resources",
+  "sense": "资源",
+  "en": "The company has invested in renewable energy resources.",
+  "zh": "公司投资了可再生能源资源。"
+ },
+ "july": {
+  "word": "july",
+  "form": "July",
+  "sense": "七月",
+  "en": "The summer vacation usually starts in July.",
+  "zh": "暑假通常从七月开始。"
+ },
+ "set": {
+  "word": "set",
+  "form": "set",
+  "sense": "放置，建立",
+  "en": "The teacher set the books on the table.",
+  "zh": "老师把书放在桌子上。"
+ },
+ "renowned": {
+  "word": "renowned",
+  "form": "renowned",
+  "sense": "著名的",
+  "en": "The university is renowned for its research in quantum physics.",
+  "zh": "这所大学以其量子物理研究而闻名。"
+ },
+ "shopping": {
+  "word": "shopping",
+  "form": "shopping",
+  "sense": "购物",
+  "en": "She enjoys shopping for new clothes on weekends.",
+  "zh": "她喜欢在周末购物买新衣服。"
+ },
+ "reward": {
+  "word": "reward",
+  "form": "reward",
+  "sense": "奖励",
+  "en": "The company rewards employees for their hard work.",
+  "zh": "公司奖励辛勤工作的员工。"
+ },
+ "protect": {
+  "word": "protect",
+  "form": "protect",
+  "sense": "保护",
+  "en": "The government is working to protect the environment.",
+  "zh": "政府正在努力保护环境。"
+ },
+ "seeing": {
+  "word": "seeing",
+  "form": "seeing",
+  "sense": "鉴于，视觉",
+  "en": "Seeing the difficulties, they decided to postpone the project.",
+  "zh": "鉴于困难，他们决定推迟项目。"
+ },
+ "hospital": {
+  "word": "hospital",
+  "form": "hospital",
+  "sense": "医院",
+  "en": "He was rushed to the hospital after the accident.",
+  "zh": "事故发生后，他被紧急送往医院。"
+ },
+ "though": {
+  "word": "though",
+  "form": "though",
+  "sense": "尽管，但是",
+  "en": "Though it was raining, they decided to go out for a walk.",
+  "zh": "尽管下雨，他们还是决定出去散步。"
+ },
+ "create": {
+  "word": "create",
+  "form": "create",
+  "sense": "创造",
+  "en": "The artist is known for creating stunning paintings.",
+  "zh": "这位艺术家因创作令人惊叹的画作而闻名。"
+ },
+ "family": {
+  "word": "family",
+  "form": "family",
+  "sense": "家庭",
+  "en": "She moved back to her family home after college.",
+  "zh": "她大学毕业后搬回了家里。"
+ },
+ "meals": {
+  "word": "meals",
+  "form": "meals",
+  "sense": "膳食",
+  "en": "They offer a variety of meals to cater to different tastes.",
+  "zh": "他们提供各种膳食以满足不同的口味。"
+ },
+ "identify": {
+  "word": "identify",
+  "form": "identify",
+  "sense": "识别",
+  "en": "The detective quickly identified the thief from the surveillance footage.",
+  "zh": "侦探迅速从监控录像中识别出了小偷。"
+ },
+ "incorrect": {
+  "word": "incorrect",
+  "form": "incorrect",
+  "sense": "不正确的",
+  "en": "The answer is incorrect; please try again.",
+  "zh": "答案不正确；请再试一次。"
+ },
+ "scenery": {
+  "word": "scenery",
+  "form": "scenery",
+  "sense": "风景",
+  "en": "The scenery along the river was breathtaking.",
+  "zh": "河边的风景令人叹为观止。"
+ },
+ "fat": {
+  "word": "fat",
+  "form": "fat",
+  "sense": "脂肪",
+  "en": "Reducing fat intake is important for a healthy diet.",
+  "zh": "减少脂肪摄入对健康饮食很重要。"
+ },
+ "expensive": {
+  "word": "expensive",
+  "form": "expensive",
+  "sense": "昂贵的",
+  "en": "The tickets for the concert are quite expensive.",
+  "zh": "音乐会的门票相当昂贵。"
+ },
+ "believe": {
+  "word": "believe",
+  "form": "believe",
+  "sense": "相信",
+  "en": "I believe in the power of education to transform lives.",
+  "zh": "我相信教育能够改变生活。"
+ },
+ "principle": {
+  "word": "principle",
+  "form": "principle",
+  "sense": "道德准则",
+  "en": "She lives by the principle of honesty in all her dealings.",
+  "zh": "她以诚实为原则处理所有事务。"
+ },
+ "miles": {
+  "word": "miles",
+  "form": "miles",
+  "sense": "英里",
+  "en": "The journey to the mountains takes about 100 miles.",
+  "zh": "去山上的路程大约100英里。"
+ },
+ "pet": {
+  "word": "pet",
+  "form": "pet",
+  "sense": "宠物",
+  "en": "She treats her pet cat as if it were a member of the family.",
+  "zh": "她把她的宠物猫当作家庭成员一样对待。"
+ },
+ "huge": {
+  "word": "huge",
+  "form": "huge",
+  "sense": "巨大的",
+  "en": "The huge crowd cheered as the athlete crossed the finish line.",
+  "zh": "当运动员跨过终点线时，巨大的观众群欢呼起来。"
+ },
+ "mental": {
+  "word": "mental",
+  "form": "mental",
+  "sense": "精神健康的",
+  "en": "Regular exercise is important for maintaining good mental health.",
+  "zh": "定期锻炼对保持良好的精神健康很重要。"
+ },
+ "increasing": {
+  "word": "increasing",
+  "form": "increasing",
+  "sense": "递增的",
+  "en": "The number of students applying for the program is increasing every year.",
+  "zh": "每年申请该项目的学生人数都在增加。"
+ },
+ "student": {
+  "word": "student",
+  "form": "student",
+  "sense": "学生",
+  "en": "The student asked the professor a thoughtful question during the lecture.",
+  "zh": "学生在讲座期间向教授提出了一个深思熟虑的问题。"
+ },
+ "added": {
+  "word": "added",
+  "form": "added",
+  "sense": "额外的",
+  "en": "Wang Li added that the new policy will take effect next month.",
+  "zh": "王力补充说，新政策将于下月生效。"
+ },
+ "ago": {
+  "word": "ago",
+  "form": "ago",
+  "sense": "以前",
+  "en": "The meeting was held two weeks ago.",
+  "zh": "会议是在两周前举行的。"
+ },
+ "game": {
+  "word": "game",
+  "form": "game",
+  "sense": "比赛/玩耍",
+  "en": "The children are playing a game of hide and seek in the park.",
+  "zh": "孩子们在公园里玩捉迷藏。"
+ },
+ "daily": {
+  "word": "daily",
+  "form": "daily",
+  "sense": "每日发生的/按日计算的",
+  "en": "He reads the daily newspaper every morning.",
+  "zh": "他每天早上都读日报。"
+ },
+ "spring": {
+  "word": "spring",
+  "form": "spring",
+  "sense": "春天",
+  "en": "The cherry blossoms are in full bloom in the spring.",
+  "zh": "春天樱花盛开。"
+ },
+ "filled": {
+  "word": "filled",
+  "form": "filled",
+  "sense": "加满的",
+  "en": "The jar was filled with water and left on the table.",
+  "zh": "罐子被装满了水，放在桌子上。"
+ },
+ "elements": {
+  "word": "elements",
+  "form": "elements",
+  "sense": "原理/基础",
+  "en": "The course covers the basic elements of physics.",
+  "zh": "这门课程涵盖了物理的基本原理。"
+ },
+ "hit": {
+  "word": "hit",
+  "form": "hit",
+  "sense": "打击/打中",
+  "en": "The ball hit the net and the game was over.",
+  "zh": "球打中了网，比赛结束了。"
+ },
+ "love": {
+  "word": "love",
+  "form": "love",
+  "sense": "爱",
+  "en": "She wants to find love there.",
+  "zh": "她想在那里找到爱情。"
+ },
+ "relationship": {
+  "word": "relationship",
+  "form": "relationship",
+  "sense": "关系",
+  "en": "The two companies have a close business relationship.",
+  "zh": "这两家公司有着密切的业务关系。"
+ },
+ "works": {
+  "word": "works",
+  "form": "works",
+  "sense": "作品",
+  "en": "The museum displays several works by local artists.",
+  "zh": "博物馆展出了几位当地艺术家的作品。"
+ },
+ "suggestion": {
+  "word": "suggestion",
+  "form": "suggestion",
+  "sense": "建议",
+  "en": "The suggestion put forward by Li Ming has been rejected.",
+  "zh": "李明提出的建议已被拒绝。"
+ },
+ "send": {
+  "word": "send",
+  "form": "send",
+  "sense": "发送",
+  "en": "If only she had remembered to send that letter then.",
+  "zh": "如果她当时记得发送那封信就好了。"
+ },
+ "cities": {
+  "word": "cities",
+  "form": "cities",
+  "sense": "城市",
+  "en": "The new infrastructure projects are expected to boost economic growth in cities across the country.",
+  "zh": "新的基础设施项目预计将促进全国各城市的经济增长。"
+ },
+ "belt": {
+  "word": "belt",
+  "form": "belt",
+  "sense": "腰带",
+  "en": "She wrapped a belt around her waist to support her back.",
+  "zh": "她用腰带围在腰间以支撑背部。"
+ },
+ "protection": {
+  "word": "protection",
+  "form": "protection",
+  "sense": "保护",
+  "en": "The government is implementing new measures to enhance the protection of wildlife.",
+  "zh": "政府正在实施新措施以加强野生动物保护。"
+ },
+ "shift": {
+  "word": "shift",
+  "form": "shift",
+  "sense": "轮班",
+  "en": "The shift change is at 6 PM, so I'll be off work by 10 PM.",
+  "zh": "轮班换班时间是下午6点，所以我将在晚上10点下班。"
+ },
+ "data": {
+  "word": "data",
+  "form": "data",
+  "sense": "数据",
+  "en": "The data shows a significant increase in the number of tourists visiting the city this year.",
+  "zh": "数据显示今年访问该城市的游客数量显著增加。"
+ },
+ "economic": {
+  "word": "economic",
+  "form": "economic",
+  "sense": "经济的",
+  "en": "The company is planning to expand its operations to other economic regions.",
+  "zh": "公司计划将其业务扩展到其他经济区域。"
+ },
+ "skills": {
+  "word": "skills",
+  "form": "skills",
+  "sense": "技术",
+  "en": "He has developed a range of technical skills through his work experience.",
+  "zh": "他通过工作经验发展了一系列技术技能。"
+ },
+ "expected": {
+  "word": "expected",
+  "form": "expected",
+  "sense": "预期的",
+  "en": "The expected results of the new drug have not yet been fully realized.",
+  "zh": "新药预期的效果尚未完全实现。"
+ },
+ "established": {
+  "word": "established",
+  "form": "established",
+  "sense": "建立的",
+  "en": "The company has an established reputation for quality products.",
+  "zh": "这家公司因产品质量优良而享有良好的声誉。"
+ },
+ "plan": {
+  "word": "plan",
+  "form": "plan",
+  "sense": "计划",
+  "en": "They are planning a new marketing strategy for next year.",
+  "zh": "他们正在为明年制定新的营销策略。"
+ },
+ "attached": {
+  "word": "attached",
+  "form": "attached",
+  "sense": "附加的",
+  "en": "Please find the attached document for your review.",
+  "zh": "请查阅附上的文件。"
+ },
+ "across": {
+  "word": "across",
+  "form": "across",
+  "sense": "越过",
+  "en": "The bridge spans across the river, connecting the two towns.",
+  "zh": "这座桥横跨河流，连接了两个城镇。"
+ },
+ "newly": {
+  "word": "newly",
+  "form": "newly",
+  "sense": "新近",
+  "en": "Newly appointed staff members will receive a comprehensive training program.",
+  "zh": "新任命的员工将接受全面的培训计划。"
+ },
+ "stadium": {
+  "word": "stadium",
+  "form": "stadium",
+  "sense": "运动场",
+  "en": "The stadium can accommodate up to 50,000 spectators.",
+  "zh": "这个运动场可以容纳多达50,000名观众。"
+ },
+ "literary": {
+  "word": "literary",
+  "form": "literary",
+  "sense": "文学的",
+  "en": "She is a literary critic with a deep understanding of modern literature.",
+  "zh": "她是一位对现代文学有深刻理解的文学评论家。"
+ },
+ "social": {
+  "word": "social",
+  "form": "social",
+  "sense": "社交的/社会的",
+  "en": "The social event was a great success, with many people attending.",
+  "zh": "这个社交活动非常成功，许多人参加了。"
+ },
+ "topic": {
+  "word": "topic",
+  "form": "topic",
+  "sense": "话题",
+  "en": "The discussion focused on the topic of climate change.",
+  "zh": "讨论聚焦于气候变化这个话题。"
+ },
+ "eating": {
+  "word": "eating",
+  "form": "eating",
+  "sense": "吃，食物",
+  "en": "Eating a balanced diet is important for good health.",
+  "zh": "均衡饮食对健康很重要。"
+ },
+ "criticize": {
+  "word": "criticize",
+  "form": "criticize",
+  "sense": "批评，吹毛求疵",
+  "en": "She was criticized for her poor performance at work.",
+  "zh": "她因工作表现不佳而受到批评。"
+ },
+ "correction": {
+  "word": "correction",
+  "form": "correction",
+  "sense": "订正，改正",
+  "en": "Please make the necessary corrections to your essay.",
+  "zh": "请对你的文章进行必要的修改。"
+ },
+ "written": {
+  "word": "written",
+  "form": "written",
+  "sense": "书面的，写成的",
+  "en": "The written agreement outlines the terms of the partnership.",
+  "zh": "书面协议概述了合伙条款。"
+ },
+ "ken": {
+  "word": "ken",
+  "form": "ken",
+  "sense": "视野范围，知识范围",
+  "en": "Her ken of the subject is quite extensive.",
+  "zh": "她对这一主题的了解非常广泛。"
+ },
+ "finish": {
+  "word": "finish",
+  "form": "finish",
+  "sense": "完成",
+  "en": "She finished her homework before dinner time.",
+  "zh": "她在晚饭前完成了作业。"
+ },
+ "process": {
+  "word": "process",
+  "form": "process",
+  "sense": "过程",
+  "en": "The process of application is quite straightforward.",
+  "zh": "申请的过程非常直接。"
+ },
+ "parents": {
+  "word": "parents",
+  "form": "parents",
+  "sense": "父母",
+  "en": "My parents are very proud of my achievements.",
+  "zh": "我的父母为我取得的成就感到非常骄傲。"
+ },
+ "related": {
+  "word": "related",
+  "form": "related",
+  "sense": "相关的",
+  "en": "This topic is closely related to our current research project.",
+  "zh": "这个话题与我们当前的研究项目密切相关。"
+ },
+ "chance": {
+  "word": "chance",
+  "form": "chance",
+  "sense": "机会",
+  "en": "He took a chance and applied for the job without any experience.",
+  "zh": "他冒险尝试，没有经验就申请了这份工作。"
+ },
+ "elderly": {
+  "word": "elderly",
+  "form": "elderly",
+  "sense": "年长的",
+  "en": "The elderly are often more sensitive to changes in weather.",
+  "zh": "年长的人往往对天气的变化更为敏感。"
+ },
+ "disabled": {
+  "word": "disabled",
+  "form": "disabled",
+  "sense": "残疾的",
+  "en": "The disabled section of the park is designed for easy access.",
+  "zh": "公园的残疾人区域设计得便于通行。"
+ },
+ "similar": {
+  "word": "similar",
+  "form": "similar",
+  "sense": "相似的",
+  "en": "The two products are similar in design but differ in price.",
+  "zh": "这两款产品在设计上相似，但在价格上有所不同。"
+ },
+ "bring": {
+  "word": "bring",
+  "form": "bring",
+  "sense": "带来",
+  "en": "Please bring your notebook to class tomorrow.",
+  "zh": "明天上课请带上笔记本。"
+ },
+ "professional": {
+  "word": "professional",
+  "form": "professional",
+  "sense": "专业的",
+  "en": "She gave professional advice on how to improve the design.",
+  "zh": "她就如何改进设计给出了专业建议。"
+ },
+ "half": {
+  "word": "half",
+  "form": "half",
+  "sense": "一半",
+  "en": "I ate only half of the sandwich because I was not very hungry.",
+  "zh": "我只吃了一半三明治，因为我不太饿。"
+ },
+ "leading": {
+  "word": "leading",
+  "form": "leading",
+  "sense": "主要的",
+  "en": "She is a leading expert in clean energy.",
+  "zh": "她是清洁能源领域的一位主要专家。"
+ },
+ "special": {
+  "word": "special",
+  "form": "special",
+  "sense": "特别的",
+  "en": "The museum has a special exhibit this month.",
+  "zh": "这个月博物馆有一个特别展览。"
+ },
+ "understanding": {
+  "word": "understanding",
+  "form": "understanding",
+  "sense": "理解",
+  "en": "She has a good understanding of the local culture.",
+  "zh": "她对当地文化有很好的理解。"
+ },
+ "american": {
+  "word": "american",
+  "form": "American",
+  "sense": "美国的",
+  "en": "American football is very popular in this country.",
+  "zh": "美式足球在这个国家非常受欢迎。"
+ },
+ "sometimes": {
+  "word": "sometimes",
+  "form": "sometimes",
+  "sense": "有时",
+  "en": "Sometimes, I go for a walk in the park after work.",
+  "zh": "有时，我下班后会在公园散步。"
+ },
+ "earthquake": {
+  "word": "earthquake",
+  "form": "earthquake",
+  "sense": "地震",
+  "en": "The earthquake caused significant damage to the city.",
+  "zh": "地震对该城市造成了重大破坏。"
+ },
+ "doll": {
+  "word": "doll",
+  "form": "doll",
+  "sense": "洋娃娃",
+  "en": "She treats her doll as if it were a real person.",
+  "zh": "她把她的洋娃娃当作真人一样对待。"
+ },
+ "life": {
+  "word": "life",
+  "form": "life",
+  "sense": "生活",
+  "en": "Life is full of unexpected twists and turns.",
+  "zh": "生活充满了意想不到的曲折。"
+ },
+ "soap": {
+  "word": "soap",
+  "form": "soap",
+  "sense": "肥皂",
+  "en": "She used soap to clean the dishes.",
+  "zh": "她用肥皂清洗餐具。"
+ },
+ "money": {
+  "word": "money",
+  "form": "money",
+  "sense": "金钱",
+  "en": "He earned a lot of money from his investments.",
+  "zh": "他从投资中赚了很多钱。"
+ },
+ "move": {
+  "word": "move",
+  "form": "move",
+  "sense": "移动",
+  "en": "The company is planning to move to a new office building next month.",
+  "zh": "公司计划下个月搬到新办公楼。"
+ },
+ "coffee": {
+  "word": "coffee",
+  "form": "coffee",
+  "sense": "咖啡",
+  "en": "I enjoy a cup of coffee in the morning.",
+  "zh": "我早上喜欢喝一杯咖啡。"
+ },
+ "four": {
+  "word": "four",
+  "form": "four",
+  "sense": "四",
+  "en": "There are four seasons in a year.",
+  "zh": "一年有四个季节。"
+ },
+ "young": {
+  "word": "young",
+  "form": "young",
+  "sense": "年轻的",
+  "en": "The young man is eager to learn new things.",
+  "zh": "这个年轻人渴望学习新事物。"
+ },
+ "around": {
+  "word": "around",
+  "form": "around",
+  "sense": "附近",
+  "en": "There are many shops around the park.",
+  "zh": "公园附近有很多商店。"
+ },
+ "giving": {
+  "word": "giving",
+  "form": "giving",
+  "sense": "给予",
+  "en": "She decided to make a donation to the charity, a gesture of giving back to the community.",
+  "zh": "她决定向慈善机构捐款，这是回馈社区的一种行为。"
+ },
+ "types": {
+  "word": "types",
+  "form": "types",
+  "sense": "打字",
+  "en": "He types faster than most people, which is a great asset in his job.",
+  "zh": "他的打字速度比大多数人快，这在工作中是一个很大的优势。"
+ },
+ "fewer": {
+  "word": "fewer",
+  "form": "fewer",
+  "sense": "较少的",
+  "en": "There are fewer students in this class than in the last one.",
+  "zh": "这个班的学生比上一个班少。"
+ },
+ "skin": {
+  "word": "skin",
+  "form": "skin",
+  "sense": "皮肤",
+  "en": "The doctor recommended using sunscreen to protect the skin from the sun.",
+  "zh": "医生建议使用防晒霜来保护皮肤免受阳光的伤害。"
+ },
+ "heart": {
+  "word": "heart",
+  "form": "heart",
+  "sense": "心",
+  "en": "He gave her a warm smile, which warmed her heart.",
+  "zh": "他给了她一个温暖的微笑，这温暖了她的心。"
+ },
+ "heighten": {
+  "word": "heighten",
+  "form": "heighten",
+  "sense": "提高",
+  "en": "The exercise routine helped to heighten his physical fitness.",
+  "zh": "这个锻炼计划帮助提高了他的身体素质。"
+ },
+ "post": {
+  "word": "post",
+  "form": "post",
+  "sense": "邮递",
+  "en": "Please post this letter to my home address.",
+  "zh": "请把这封信邮递到我的家庭地址。"
+ },
+ "drinking": {
+  "word": "drinking",
+  "form": "drinking",
+  "sense": "喝酒",
+  "en": "Moderate drinking is considered healthy, but excessive drinking can be harmful.",
+  "zh": "适量饮酒被认为是健康的，但过量饮酒可能有害。"
+ },
+ "keep": {
+  "word": "keep",
+  "form": "keep",
+  "sense": "保持",
+  "en": "Please keep the room clean and tidy.",
+  "zh": "请保持房间干净整洁。"
+ },
+ "stay": {
+  "word": "stay",
+  "form": "stay",
+  "sense": "停留",
+  "en": "The hotel offers a comfortable stay for business travelers.",
+  "zh": "这家酒店为商务旅客提供舒适的停留环境。"
+ },
+ "patterns": {
+  "word": "patterns",
+  "form": "patterns",
+  "sense": "模式",
+  "en": "These patterns are unique to the local culture.",
+  "zh": "这些图案是当地文化的独特之处。"
+ },
+ "certain": {
+  "word": "certain",
+  "form": "certain",
+  "sense": "肯定的",
+  "en": "There is a certain chance of rain today.",
+  "zh": "今天有可能会下雨。"
+ },
+ "usually": {
+  "word": "usually",
+  "form": "usually",
+  "sense": "通常",
+  "en": "He usually goes to work by bus.",
+  "zh": "他通常乘坐公交车上班。"
+ },
+ "property": {
+  "word": "property",
+  "form": "property",
+  "sense": "财产",
+  "en": "The property is valued at over a million dollars.",
+  "zh": "这处财产的价值超过一百万美元。"
+ },
+ "title": {
+  "word": "title",
+  "form": "title",
+  "sense": "标题",
+  "en": "The title of the book is 'The Art of Living'.",
+  "zh": "这本书的标题是《生活的艺术》。"
+ },
+ "frugality": {
+  "word": "frugality",
+  "form": "frugality",
+  "sense": "节俭",
+  "en": "She practices frugality in her daily life.",
+  "zh": "她在日常生活中实践节俭。"
+ },
+ "learning": {
+  "word": "learning",
+  "form": "learning",
+  "sense": "学习过程",
+  "en": "She is committed to the learning process of a new language.",
+  "zh": "她致力于新语言的学习过程。"
+ },
+ "prefer": {
+  "word": "prefer",
+  "form": "prefer",
+  "sense": "更喜欢",
+  "en": "I prefer reading books to watching movies.",
+  "zh": "我更喜欢读书而不是看电影。"
+ },
+ "explore": {
+  "word": "explore",
+  "form": "explore",
+  "sense": "探索",
+  "en": "The team is exploring new methods to improve efficiency.",
+  "zh": "这个团队正在探索提高效率的新方法。"
+ },
+ "instead": {
+  "word": "instead",
+  "form": "instead",
+  "sense": "代替",
+  "en": "Instead of coffee, she drinks tea every morning.",
+  "zh": "她每天早上喝的是茶而不是咖啡。"
+ },
+ "distance": {
+  "word": "distance",
+  "form": "distance",
+  "sense": "距离",
+  "en": "The distance between the two cities is about 300 kilometers.",
+  "zh": "这两个城市之间的距离大约是300公里。"
+ },
+ "trade": {
+  "word": "trade",
+  "form": "trade",
+  "sense": "贸易",
+  "en": "He is involved in the trade of electronics.",
+  "zh": "他从事电子贸易。"
+ },
+ "walking": {
+  "word": "walking",
+  "form": "walking",
+  "sense": "步行",
+  "en": "Walking is a great way to stay healthy.",
+  "zh": "步行是保持健康的好方法。"
+ },
+ "tea": {
+  "word": "tea",
+  "form": "tea",
+  "sense": "茶",
+  "en": "She enjoys a cup of tea after dinner.",
+  "zh": "她喜欢在晚饭后喝一杯茶。"
+ },
+ "million": {
+  "word": "million",
+  "form": "million",
+  "sense": "一百万",
+  "en": "The population of this city is over 3 million.",
+  "zh": "这个城市的人口超过三百万。"
+ },
+ "world": {
+  "word": "world",
+  "form": "world",
+  "sense": "世界",
+  "en": "The world is becoming more interconnected every day.",
+  "zh": "世界正变得越来越互联互通。"
+ },
+ "become": {
+  "word": "become",
+  "form": "become",
+  "sense": "变成/变得/适合",
+  "en": "The weather has become much warmer these days.",
+  "zh": "这些天天气变得暖和多了。"
+ },
+ "education": {
+  "word": "education",
+  "form": "education",
+  "sense": "教育",
+  "en": "Education is the key to unlocking a child's potential.",
+  "zh": "教育是开启孩子潜能的关键。"
+ },
+ "water": {
+  "word": "water",
+  "form": "water",
+  "sense": "水",
+  "en": "The garden needs to be watered regularly to keep the plants healthy.",
+  "zh": "这个花园需要定期浇水以保持植物健康。"
+ },
+ "cultural": {
+  "word": "cultural",
+  "form": "cultural",
+  "sense": "文化的",
+  "en": "The museum offers cultural programs for students to learn about different cultural traditions.",
+  "zh": "博物馆为学生提供了了解不同文化传统的文化活动。"
+ },
+ "products": {
+  "word": "products",
+  "form": "products",
+  "sense": "产品",
+  "en": "Our company has a wide range of high-quality products for you to choose from.",
+  "zh": "我们公司有一系列高质量的产品供您选择。"
+ },
+ "development": {
+  "word": "development",
+  "form": "development",
+  "sense": "发展",
+  "en": "The government is investing heavily in infrastructure development to improve the local economy.",
+  "zh": "政府正在大力投资基础设施发展以改善当地经济。"
+ },
+ "reduce": {
+  "word": "reduce",
+  "form": "reduce",
+  "sense": "减少",
+  "en": "We are trying to reduce our carbon footprint by using energy-efficient appliances.",
+  "zh": "我们正在通过使用节能电器来减少我们的碳足迹。"
+ },
+ "wind": {
+  "word": "wind",
+  "form": "wind",
+  "sense": "风",
+  "en": "The wind is picking up, and the leaves are rustling in the trees.",
+  "zh": "风正在加大，树叶在树间沙沙作响。"
+ },
+ "english": {
+  "word": "english",
+  "form": "English",
+  "sense": "英语",
+  "en": "She is learning English to improve her communication skills for her future career.",
+  "zh": "她正在学习英语以提高她未来职业的沟通技能。"
+ },
+ "drink": {
+  "word": "drink",
+  "form": "drink",
+  "sense": "喝，喝酒",
+  "en": "She decided to drink a glass of juice instead of soda.",
+  "zh": "她决定喝一杯果汁而不是汽水。"
+ },
+ "mark": {
+  "word": "mark",
+  "form": "mark",
+  "sense": "做标记于，留意",
+  "en": "The teacher marked the important pages in the book with a red pen.",
+  "zh": "老师用红笔在书的重要页码上做了标记。"
+ },
+ "better": {
+  "word": "better",
+  "form": "better",
+  "sense": "较好的，比较好",
+  "en": "This year's performance is better than last year's.",
+  "zh": "今年的表现比去年好。"
+ },
+ "required": {
+  "word": "required",
+  "form": "required",
+  "sense": "必需的",
+  "en": "All students are required to complete the assignment by the end of the week.",
+  "zh": "所有学生都必须在本周末前完成作业。"
+ },
+ "help": {
+  "word": "help",
+  "form": "help",
+  "sense": "帮助，帮忙",
+  "en": "Can you help me carry this box?",
+  "zh": "你能帮我搬这个箱子吗？"
+ },
+ "car": {
+  "word": "car",
+  "form": "car",
+  "sense": "汽车，客车",
+  "en": "He drives a car to work every day.",
+  "zh": "他每天开车上班。"
+ },
+ "like": {
+  "word": "like",
+  "form": "like",
+  "sense": "喜欢；像",
+  "en": "She likes to read books like 'To Kill a Mockingbird'.",
+  "zh": "她喜欢读像《杀死一只知更鸟》这样的书。"
+ },
+ "green": {
+  "word": "green",
+  "form": "green",
+  "sense": "绿色的，未成熟的",
+  "en": "The leaves turned green after the spring rain.",
+  "zh": "春雨过后，叶子变绿了。"
+ },
+ "react": {
+  "word": "react",
+  "form": "react",
+  "sense": "反应",
+  "en": "The audience reacted with applause.",
+  "zh": "观众以掌声作出反应。"
+ },
+ "reaction": {
+  "word": "reaction",
+  "form": "reaction",
+  "sense": "反应",
+  "en": "His reaction to the news was one of surprise.",
+  "zh": "他对这个消息的反应是惊讶。"
+ },
+ "reactor": {
+  "word": "reactor",
+  "form": "reactor",
+  "sense": "反应堆",
+  "en": "The research reactor is used for experimental purposes.",
+  "zh": "这个研究反应堆用于实验目的。"
+ },
+ "behave": {
+  "word": "behave",
+  "form": "behave",
+  "sense": "表现",
+  "en": "She behaves well in public.",
+  "zh": "她在公共场合表现良好。"
+ },
+ "behavior": {
+  "word": "behavior",
+  "form": "behavior",
+  "sense": "行为",
+  "en": "His behavior at the party was inappropriate.",
+  "zh": "他在派对上的行为不恰当。"
+ },
+ "able": {
+  "word": "able",
+  "form": "able",
+  "sense": "能够",
+  "en": "He is able to speak several languages.",
+  "zh": "他能够说几种语言。"
+ },
+ "basis": {
+  "word": "basis",
+  "form": "basis",
+  "sense": "基础，根据",
+  "en": "We operate on a mutual understanding as the basis for our collaboration.",
+  "zh": "我们的合作基于相互理解的基础。"
+ },
+ "undertake": {
+  "word": "undertake",
+  "form": "undertake",
+  "sense": "承担，从事",
+  "en": "She undertook the responsibility of organizing the conference without hesitation.",
+  "zh": "她毫不犹豫地承担了组织会议的责任。"
+ },
+ "forbid": {
+  "word": "forbid",
+  "form": "forbid",
+  "sense": "禁止，不准",
+  "en": "The teacher forbade the students from using electronic devices during class.",
+  "zh": "老师禁止学生在课堂上使用电子设备。"
+ },
+ "bat": {
+  "word": "bat",
+  "form": "bat",
+  "sense": "蝙蝠",
+  "en": "The bats are flying around the cave at dusk.",
+  "zh": "蝙蝠在黄昏时分在洞穴周围飞翔。"
+ },
+ "dam": {
+  "word": "dam",
+  "form": "dam",
+  "sense": "水坝",
+  "en": "The dam holds back the floodwaters, protecting the downstream villages.",
+  "zh": "大坝阻挡了洪水，保护了下游的村庄。"
+ },
+ "wet": {
+  "word": "wet",
+  "form": "wet",
+  "sense": "湿的",
+  "en": "The ground is still wet from last night's rain.",
+  "zh": "地面仍然湿漉漉的，昨晚还下过雨。"
+ },
+ "credit": {
+  "word": "credit",
+  "form": "credit",
+  "sense": "赊购",
+  "en": "She paid the bill on credit, promising to settle it next month.",
+  "zh": "她赊账付了账单，承诺下个月结算。"
+ },
+ "equal": {
+  "word": "equal",
+  "form": "equal",
+  "sense": "相等的",
+  "en": "All team members should receive equal pay for equal work.",
+  "zh": "所有团队成员应获得与其工作相等的报酬。"
+ },
+ "absolute": {
+  "word": "absolute",
+  "form": "absolute",
+  "sense": "绝对的",
+  "en": "The temperature is absolute zero at the South Pole.",
+  "zh": "南极的温度是绝对零度。"
+ },
+ "ability": {
+  "word": "ability",
+  "form": "ability",
+  "sense": "能力",
+  "en": "The student showed great ability in solving complex problems.",
+  "zh": "这名学生在解决复杂问题方面表现出极大的能力。"
+ },
+ "enable": {
+  "word": "enable",
+  "form": "enable",
+  "sense": "使能够",
+  "en": "The invention enabled people to travel faster than ever before.",
+  "zh": "这项发明使人们的旅行速度比以往任何时候都要快。"
+ },
+ "capital": {
+  "word": "capital",
+  "form": "capital",
+  "sense": "大写字母",
+  "en": "Please write the name in capital letters.",
+  "zh": "请用大写字母写名字。"
+ },
+ "labor": {
+  "word": "labor",
+  "form": "labor",
+  "sense": "努力",
+  "en": "He put in a lot of labor to complete the project on time.",
+  "zh": "他付出了很多努力按时完成了项目。"
+ },
+ "joint": {
+  "word": "joint",
+  "form": "joint",
+  "sense": "接头",
+  "en": "The joint between the two pipes needs to be sealed properly.",
+  "zh": "两根管子的接头需要正确密封。"
+ },
+ "tear": {
+  "word": "tear",
+  "form": "tears",
+  "sense": "眼泪",
+  "en": "He couldn't help but shed tears of joy at the graduation ceremony.",
+  "zh": "在毕业典礼上，他忍不住流下了喜悦的泪水。"
+ },
+ "reservoir": {
+  "word": "reservoir",
+  "form": "reservoir",
+  "sense": "水库，储藏处",
+  "en": "The reservoir is a vital part of the water supply system.",
+  "zh": "这个水库是供水系统的重要组成部分。"
+ },
+ "smart": {
+  "word": "smart",
+  "form": "smart",
+  "sense": "智能的",
+  "en": "She bought a smart watch to track her daily exercise.",
+  "zh": "她买了一块智能手表来记录每天的锻炼。"
+ },
+ "service": {
+  "word": "service",
+  "form": "service",
+  "sense": "服务，维修",
+  "en": "Regular maintenance service is required for the equipment to ensure its longevity.",
+  "zh": "为了确保设备的长期使用，需要定期进行维护服务。"
+ },
+ "hand": {
+  "word": "hand",
+  "form": "hand",
+  "sense": "手，传递",
+  "en": "Please hand me the book on the table.",
+  "zh": "请把桌子上的那本书递给我。"
+ },
+ "type": {
+  "word": "type",
+  "form": "type",
+  "sense": "类型，种类",
+  "en": "There are different types of software available for data analysis.",
+  "zh": "有不同类型的软件可用于数据分析。"
+ },
+ "represent": {
+  "word": "represent",
+  "form": "represent",
+  "sense": "代表",
+  "en": "These twelve students will represent our school at the national contest.",
+  "zh": "这十二名学生将代表我们学校参加全国比赛。"
+ },
+ "representative": {
+  "word": "representative",
+  "form": "representative",
+  "sense": "代表",
+  "en": "Each class sends one representative to the weekly student meeting.",
+  "zh": "每个班派一名代表参加每周的学生例会。"
+ },
+ "important": {
+  "word": "important",
+  "form": "important",
+  "sense": "重要的, 有权力的",
+  "en": "The important meeting was rescheduled for next week.",
+  "zh": "重要的会议被重新安排到下周。"
+ },
+ "history": {
+  "word": "history",
+  "form": "history",
+  "sense": "历史, 历史学",
+  "en": "She is a professor of history at a prestigious university.",
+  "zh": "她是一所著名大学的史学教授。"
+ },
+ "food": {
+  "word": "food",
+  "form": "food",
+  "sense": "食物, 养料",
+  "en": "The variety of food in this restaurant is impressive.",
+  "zh": "这家餐厅的食物种类令人印象深刻。"
+ },
+ "language": {
+  "word": "language",
+  "form": "language",
+  "sense": "语言",
+  "en": "The course is designed to teach students about different languages and cultures.",
+  "zh": "这门课程旨在教授学生关于不同语言和文化的内容。"
+ },
+ "kind": {
+  "word": "kind",
+  "form": "kind",
+  "sense": "种类",
+  "en": "She has a kind heart and is always willing to help others.",
+  "zh": "她心地善良，总是愿意帮助他人。"
+ },
+ "build": {
+  "word": "build",
+  "form": "build",
+  "sense": "建造",
+  "en": "The new library was built in 2018 and has become a popular spot for students.",
+  "zh": "新图书馆建于2018年，已成为学生们的热门去处。"
+ },
+ "job": {
+  "word": "job",
+  "form": "job",
+  "sense": "工作",
+  "en": "He is looking for a job in the technology industry.",
+  "zh": "他在寻找科技行业的工作。"
+ },
+ "clean": {
+  "word": "clean",
+  "form": "clean",
+  "sense": "干净的",
+  "en": "The kitchen is clean after the cooking.",
+  "zh": "厨房做饭后很干净。"
+ },
+ "cut": {
+  "word": "cut",
+  "form": "cut",
+  "sense": "切，割",
+  "en": "She carefully cut the bread into pieces.",
+  "zh": "她小心翼翼地把面包切成片。"
+ },
+ "readers": {
+  "word": "readers",
+  "form": "readers",
+  "sense": "读者",
+  "en": "The book has a wide range of readers.",
+  "zh": "这本书有广泛的读者群。"
+ },
+ "culture": {
+  "word": "culture",
+  "form": "culture",
+  "sense": "文化",
+  "en": "The museum showcases the local culture.",
+  "zh": "博物馆展示了当地的文化。"
+ },
+ "cups": {
+  "word": "cups",
+  "form": "cups",
+  "sense": "杯子",
+  "en": "She has three cups of tea every morning.",
+  "zh": "她每天早上喝三杯茶。"
+ },
+ "likely": {
+  "word": "likely",
+  "form": "likely",
+  "sense": "可能的",
+  "en": "It is likely that we will have a meeting next week.",
+  "zh": "我们下周可能开会。"
+ },
+ "railway": {
+  "word": "railway",
+  "form": "railway",
+  "sense": "铁路",
+  "en": "The railway station is located in the city center.",
+  "zh": "火车站位于市中心。"
+ },
+ "store": {
+  "word": "store",
+  "form": "store",
+  "sense": "商店",
+  "en": "I need to go to the store to buy some groceries.",
+  "zh": "我需要去商店买些杂货。"
+ },
+ "driving": {
+  "word": "driving",
+  "form": "driving",
+  "sense": "驱动的",
+  "en": "The driving force behind the company's success is its innovative technology.",
+  "zh": "公司成功背后的驱动力是其创新技术。"
+ },
+ "strong": {
+  "word": "strong",
+  "form": "strong",
+  "sense": "强壮的，坚固的",
+  "en": "The athlete is known for his strong legs and powerful kicks.",
+  "zh": "这位运动员以其强壮的腿和有力的踢球而闻名。"
+ },
+ "approach": {
+  "word": "approach",
+  "form": "approach",
+  "sense": "方法，途径",
+  "en": "The team is considering various approaches to solve the problem.",
+  "zh": "团队正在考虑各种解决问题的方法。"
+ },
+ "swear": {
+  "word": "swear",
+  "form": "swear",
+  "sense": "发誓，咒骂",
+  "en": "He swore that he would never return to that place.",
+  "zh": "他发誓他永远不会回到那个地方。"
+ },
+ "beat": {
+  "word": "beat",
+  "form": "beat",
+  "sense": "跳动",
+  "en": "Her heart began to beat faster after she ran upstairs.",
+  "zh": "跑上楼后，她的心跳开始加快。"
+ },
+ "countries": {
+  "word": "countries",
+  "form": "countries",
+  "sense": "国家",
+  "en": "The two countries have signed a new trade agreement.",
+  "zh": "这两个国家签署了一项新的贸易协定。"
+ },
+ "frank": {
+  "word": "frank",
+  "form": "frank",
+  "sense": "坦率的",
+  "en": "To be frank, I think we need more time to finish the project.",
+  "zh": "坦率地说，我认为我们需要更多时间来完成这个项目。"
+ },
+ "curiosity": {
+  "word": "curiosity",
+  "form": "curiosity",
+  "sense": "好奇心",
+  "en": "Her curiosity about space led her to read many science books.",
+  "zh": "她对太空的好奇心促使她读了许多科学书籍。"
+ },
+ "two": {
+  "word": "two",
+  "form": "two",
+  "sense": "二",
+  "en": "I bought two tickets for the football match.",
+  "zh": "我买了两张足球比赛的门票。"
+ },
+ "tourists": {
+  "word": "tourists",
+  "form": "tourists",
+  "sense": "旅行者",
+  "en": "The small town attracts many tourists every summer.",
+  "zh": "这座小镇每年夏天吸引许多游客。"
+ },
+ "workshops": {
+  "word": "workshops",
+  "form": "workshops",
+  "sense": "专题讨论会",
+  "en": "The school offers workshops on photography and computer skills.",
+  "zh": "学校开设了摄影和计算机技能专题研讨会。"
+ },
+ "comprehension": {
+  "word": "comprehension",
+  "form": "comprehension",
+  "sense": "阅读理解",
+  "en": "The test measures both reading comprehension and vocabulary.",
+  "zh": "这次测试同时考查阅读理解和词汇。"
+ },
+ "beginning": {
+  "word": "beginning",
+  "form": "beginning",
+  "sense": "开始",
+  "en": "We met at the beginning of the new school term.",
+  "zh": "我们在新学期开始时见了面。"
+ },
+ "including": {
+  "word": "including",
+  "form": "including",
+  "sense": "包含",
+  "en": "The class has twenty students, including two exchange students.",
+  "zh": "这个班有二十名学生，包括两名交换生。"
+ },
+ "colleges": {
+  "word": "colleges",
+  "form": "colleges",
+  "sense": "专科学院",
+  "en": "Many colleges offer online courses for working adults.",
+  "zh": "许多专科学院为在职成年人提供在线课程。"
+ },
+ "fell": {
+  "word": "fell",
+  "form": "fell",
+  "sense": "落下",
+  "en": "The old tree fell during the storm.",
+  "zh": "暴风雨中，老树倒了。"
+ },
+ "sent": {
+  "word": "sent",
+  "form": "sent",
+  "sense": "送，寄",
+  "en": "The teacher sent us the answer key by email last night.",
+  "zh": "老师昨晚把参考答案用邮件发给了我们。"
+ }
+}
