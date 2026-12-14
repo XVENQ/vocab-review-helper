@@ -526,7 +526,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261213_2155</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261214_1443</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1252,6 +1252,16 @@ function prefetchQueueAudio() {
 const IMG_CACHE = "beici-imgs-v1";                 // 与 sw.js 同名：词图独立持久缓存（不随版本更新清除）
 const WORDS_IMG = ["ability", "able", "aboard", "absence", "absent", "accent", "accept", "accident", "accomplish", "accomplished", "accomplishment", "ache", "achieve", "achievement", "act", "action", "active", "activity", "actor", "actress", "actual", "adapt", "add", "addition", "additional", "adjust", "adopt", "advantage", "adventure", "ahead", "airline", "alarm", "amaze", "amazing", "ambition", "amount", "amuse", "amusement", "ancient", "angle", "apologize", "apology", "appear", "appearance", "approach", "arise", "arouse", "arrest", "ash", "ashamed", "astonish", "astonished", "astonishing", "avoid", "backward", "bald", "ball", "barber", "basic", "basin", "basis", "bat", "bathe", "battery", "battle", "beard", "beast", "beat", "beg", "beggar", "behave", "behavior", "beneath", "blackboard", "boil", "bold", "born", "bother", "brave", "breadth", "broad", "broadcast", "burden", "cable", "calm", "camel", "camp", "campaign", "campus", "capacity", "capital", "capture", "carbon", "care", "cash", "cast", "castle", "celebrate", "cent", "champion", "cheer", "cheerful", "clap", "clarification", "clarify", "clarity", "clash", "classic", "classical", "classify", "code", "combination", "combine", "commonsense", "communicate", "communication", "community", "compare", "compete", "competition", "competitor", "complete", "concept", "conceptual", "confidence", "confident", "congratulate", "congratulations", "connect", "connection", "construction", "content", "correspond", "corresponding", "cottage", "cotton", "courage", "courageous", "cover", "crash", "cream", "credit", "cube", "cupboard", "dam", "damage", "damp", "dash", "daylight", "deck", "delight", "delighted", "deliver", "delivery", "despair", "destroy", "devil", "disadvantage", "disappear", "discourage", "discover", "discovery", "display", "ditch", "dive", "drown", "elegance", "elegant", "employ", "employee", "employer", "employment", "enable", "encourage", "enemy", "enthusiasm", "enthusiastic", "envious", "equal", "equality", "equivalent", "error", "escape", "establish", "establishment", "event", "evil", "exact", "exhibit", "extreme", "extremely", "eyesight", "fate", "fault", "fetch", "fight", "finally", "flash", "flexible", "flight", "fly", "forbid", "forecast", "forehead", "forth", "fortunate", "fortunately", "fortune", "found", "foundation", "fountain", "frank", "frighten", "frightening", "fulfill", "fulfilling", "fulfillment", "gene", "general", "generate", "generation", "generator", "generous", "gift", "grace", "graceful", "gradual", "gradually", "grant", "grateful", "gratitude", "grave", "gravity", "great", "greedy", "greet", "greeting", "headache", "image", "imaginary", "imagination", "imagine", "imaging", "immature", "inadequate", "incident", "individual", "indoors", "intense", "intensive", "intensively", "invent", "invention", "item", "jealous", "jet", "join", "joint", "journey", "judge", "judgement", "just", "justice", "justify", "labor", "laboratory", "lightning", "link", "loose", "loosen", "manage", "management", "manager", "mask", "mature", "mend", "merit", "merry", "moist", "moisture", "moonlight", "mount", "mountain", "mutual", "nearly", "nonsense", "occupy", "officer", "official", "outdoors", "owe", "passion", "passionate", "pat", "peas", "peasant", "personal", "philosophy", "plot", "plough", "plunge", "poor", "postage", "poverty", "praise", "precise", "precisely", "present", "prevent", "prize", "prohibit", "race", "raise", "rat", "react", "reaction", "reactor", "rear", "receipt", "receive", "receiver", "reception", "recover", "recovery", "reflect", "reflection", "relax", "reply", "represent", "representative", "response", "responsibility", "responsible", "rest", "rich", "rise", "road", "routine", "rush", "sail", "sailor", "salt", "satisfaction", "satisfactory", "satisfy", "scare", "scared", "schedule", "scheme", "scissors", "scream", "screen", "senior", "sense", "sensible", "sensitive", "sent", "severe", "shame", "shell", "shortcoming", "shoulder", "shower", "sight", "sightseeing", "silk", "slight", "slightly", "smash", "soil", "solar", "sphere", "spit", "spite", "split", "spoil", "spread", "square", "stability", "stable", "stage", "stand", "starve", "steady", "stream", "struggle", "sturdy", "sugar", "sunlight", "sunrise", "sunset", "sunshine", "swear", "sweat", "sweater", "sweep", "sweet", "tap", "tear", "tense", "tent", "thankful", "thirsty", "threat", "threaten", "throw", "thrust", "thunder", "torch", "tour", "tourist", "trial", "triangle", "trip", "trouble", "trust", "undergo", "underneath", "uneasy", "unjustified", "up-to-date", "upset", "vacation", "vanish", "voyage", "wander", "weak", "weakness", "wealth", "wealthy", "wear", "wet", "whip", "wide", "widespread", "width", "wool"];             // 有图词清单（部署时注入；词图离线进度的分母）
 const WORDS_JPG_ONLY = ["astonished", "astonishing", "bald", "ball", "barber", "basin", "bat", "battery", "beast", "beg", "behave", "behavior", "beneath", "boil", "bold", "born", "bother", "brave", "breadth", "broad", "broadcast", "camel", "camp", "campaign", "campus", "capacity", "capture", "carbon", "care", "cash", "cast", "castle", "celebrate", "cent", "cheer", "clap", "clarify", "clarity", "clash", "classify", "combine", "commonsense", "communicate", "communication", "community", "compete", "competition", "competitor", "complete", "concept", "conceptual", "confidence", "congratulate", "congratulations", "connect", "connection", "construction", "content", "cottage", "courage", "cream", "credit", "cube", "cupboard", "dam", "damage", "damp", "deck", "delight", "deliver", "delivery", "despair", "devil", "disadvantage", "display", "dive", "elegant", "employ", "employee", "employer", "enemy", "enthusiasm", "enthusiastic", "equal", "equality", "error", "establish", "event", "exhibit", "extreme", "extremely", "fate", "fault", "fetch", "fight", "finally", "flash", "flight", "forecast", "forehead", "fortune", "foundation", "fountain", "frighten", "frightening", "general", "generation", "generator", "generous", "gift", "grace", "gradually", "grave", "gravity", "greet", "greeting", "image", "imagination", "individual", "intense", "invent", "invention", "item", "jet", "join", "judge", "justice", "labor", "laboratory", "lightning", "link", "loose", "loosen", "manage", "management", "mask", "mature", "merit", "mountain", "nearly", "occupy", "official", "outdoors", "passion", "passionate", "pat", "peas", "peasant", "philosophy", "plot", "plough", "plunge", "praise", "precise", "prevent", "prohibit", "race", "raise", "rat", "react", "reaction", "reactor", "rear", "receipt", "receive", "receiver", "reception", "recover", "representative", "responsibility", "responsible", "rest", "rich", "rise", "road", "rush", "sail", "sailor", "salt", "satisfaction", "satisfy", "scare", "scared", "schedule", "scheme", "scissors", "scream", "screen", "senior", "sense", "sensible", "sensitive", "shame", "shell", "shoulder", "shower", "sightseeing", "silk", "slightly", "soil", "sphere", "spit", "spite", "spread", "square", "stage", "stand", "steady", "sugar", "sunlight", "sunrise", "sunset", "sunshine", "sweat", "sweater", "sweet", "tense", "tent", "thankful", "thirsty", "threat", "thunder", "tour", "tourist", "trial", "triangle", "trip", "trouble", "trust", "underneath", "upset", "vacation", "voyage", "weak", "weakness", "wealth", "wealthy", "wear", "wet", "widespread", "wool"];   // 仅 jpg 词（无 webp）：直接请求 jpg，消除回退链
+const WORDS_IMG_V = {"ability": 1796100694, "able": 1796100694, "aboard": 1796124799, "absence": 1796100694, "absent": 1796100694, "accent": 1796100694, "accept": 1796100694, "accident": 1796124799, "accomplish": 1796100694, "accomplished": 1796100694, "accomplishment": 1796100694, "ache": 1796100694, "achieve": 1796100694, "achievement": 1797082852, "act": 1796100694, "action": 1796100694, "active": 1796100694, "activity": 1796100694, "actor": 1796100694, "actress": 1796100694, "actual": 1797082906, "adapt": 1796100694, "add": 1796100694, "addition": 1796100694, "additional": 1797082813, "adjust": 1796100694, "adopt": 1796100694, "advantage": 1796100694, "adventure": 1796124799, "ahead": 1797082956, "airline": 1796100694, "alarm": 1796100694, "amaze": 1796100695, "amazing": 1796100695, "ambition": 1796100695, "amount": 1796100695, "amuse": 1796100695, "amusement": 1796100695, "ancient": 1796100695, "angle": 1796100695, "apologize": 1796100695, "apology": 1796124799, "appear": 1796100695, "appearance": 1796100695, "approach": 1796100695, "arise": 1796125233, "arouse": 1796100695, "arrest": 1796100695, "ash": 1796100695, "ashamed": 1796124799, "astonish": 1796100695, "astonished": 1796099103, "astonishing": 1796099104, "avoid": 1796124799, "backward": 1796124799, "bald": 1796099109, "ball": 1796099114, "barber": 1796099116, "basic": 1797083014, "basin": 1796099122, "basis": 1797083053, "bat": 1796099129, "bathe": 1796124799, "battery": 1796099135, "battle": 1796124799, "beard": 1796124799, "beast": 1796099144, "beat": 1796124799, "beg": 1796099149, "beggar": 1796124799, "behave": 1796099155, "behavior": 1796099158, "beneath": 1796099160, "blackboard": 1796124799, "boil": 1796099169, "bold": 1796099171, "born": 1796099173, "bother": 1796099175, "brave": 1796099177, "breadth": 1796099179, "broad": 1796099180, "broadcast": 1796050864, "burden": 1796100695, "cable": 1796100695, "calm": 1796100695, "camel": 1796099187, "camp": 1796099189, "campaign": 1796099196, "campus": 1796099198, "capacity": 1796099200, "capital": 1796100695, "capture": 1796099203, "carbon": 1796099205, "care": 1796099207, "cash": 1796099209, "cast": 1796099211, "castle": 1796051191, "celebrate": 1796099212, "cent": 1796099216, "champion": 1796124799, "cheer": 1796099222, "cheerful": 1796124799, "clap": 1796099225, "clarification": 1796124799, "clarify": 1796099229, "clarity": 1796099233, "clash": 1796099234, "classic": 1796100695, "classical": 1796100695, "classify": 1796099239, "code": 1797083093, "combination": 1796124799, "combine": 1796099248, "commonsense": 1796099250, "communicate": 1796099252, "communication": 1796099255, "community": 1796099258, "compare": 1796100695, "compete": 1796099261, "competition": 1796099263, "competitor": 1796099265, "complete": 1796099268, "concept": 1796099270, "conceptual": 1796099272, "confidence": 1796099274, "confident": 1796124799, "congratulate": 1796051821, "congratulations": 1796099277, "connect": 1796099280, "connection": 1796099285, "construction": 1796099296, "content": 1796099298, "correspond": 1796124799, "corresponding": 1796124799, "cottage": 1796099303, "cotton": 1796100695, "courage": 1796099309, "courageous": 1796124799, "cover": 1796124799, "crash": 1796124799, "cream": 1796099318, "credit": 1796099320, "cube": 1796099322, "cupboard": 1796099324, "dam": 1796099327, "damage": 1796099329, "damp": 1796099332, "dash": 1796124799, "daylight": 1796124799, "deck": 1796099338, "delight": 1796099340, "delighted": 1796124799, "deliver": 1796099344, "delivery": 1796099345, "despair": 1796099349, "destroy": 1796124799, "devil": 1796099353, "disadvantage": 1796099355, "disappear": 1796124799, "discourage": 1796124799, "discover": 1796124799, "discovery": 1796100695, "display": 1796099371, "ditch": 1796124799, "dive": 1796099374, "drown": 1796124799, "elegance": 1796124799, "elegant": 1796099381, "employ": 1796099383, "employee": 1796099384, "employer": 1796099386, "employment": 1796124799, "enable": 1796124799, "encourage": 1796124799, "enemy": 1796099397, "enthusiasm": 1796099399, "enthusiastic": 1796099401, "envious": 1796100695, "equal": 1796099405, "equality": 1796099409, "equivalent": 1796124799, "error": 1796099413, "escape": 1796124799, "establish": 1796099417, "establishment": 1797230425, "event": 1796099421, "evil": 1796124799, "exact": 1796124799, "exhibit": 1796099429, "extreme": 1796099431, "extremely": 1796099433, "eyesight": 1796100695, "fate": 1796099436, "fault": 1796099438, "fetch": 1796099439, "fight": 1796099441, "finally": 1796099447, "flash": 1796099449, "flexible": 1796124799, "flight": 1796099453, "fly": 1796124799, "forbid": 1796100695, "forecast": 1796099460, "forehead": 1796099462, "forth": 1796124799, "fortunate": 1796100695, "fortunately": 1797083130, "fortune": 1796099470, "found": 1796124799, "foundation": 1796099474, "fountain": 1796099479, "frank": 1796124799, "frighten": 1796099485, "frightening": 1796099487, "fulfill": 1797083167, "fulfilling": 1796100695, "fulfillment": 1797083211, "gene": 1796124799, "general": 1796099498, "generate": 1796100695, "generation": 1796099504, "generator": 1796099506, "generous": 1796099507, "gift": 1796099509, "grace": 1796099511, "graceful": 1796124799, "gradual": 1796124799, "gradually": 1796099516, "grant": 1796124799, "grateful": 1796100695, "gratitude": 1796124799, "grave": 1796099525, "gravity": 1796099528, "great": 1796124799, "greedy": 1796124799, "greet": 1796099535, "greeting": 1796099536, "headache": 1796124799, "image": 1796099540, "imaginary": 1796124799, "imagination": 1796099543, "imagine": 1796124799, "imaging": 1796124799, "immature": 1797083263, "inadequate": 1796124799, "incident": 1797083304, "individual": 1796099554, "indoors": 1796124799, "intense": 1796099559, "intensive": 1796915873, "intensively": 1797081030, "invent": 1796099564, "invention": 1796099566, "item": 1796099571, "jealous": 1796124799, "jet": 1796099574, "join": 1796099576, "joint": 1796124799, "journey": 1796124799, "judge": 1796099585, "judgement": 1796124799, "just": 1796100695, "justice": 1796099593, "justify": 1796124799, "labor": 1796099596, "laboratory": 1796099598, "lightning": 1796099600, "link": 1796099603, "loose": 1796099604, "loosen": 1796099608, "manage": 1796099612, "management": 1796099613, "manager": 1796124799, "mask": 1796099617, "mature": 1796099620, "mend": 1796124799, "merit": 1796099624, "merry": 1797054290, "moist": 1797083342, "moisture": 1796124799, "moonlight": 1796124799, "mount": 1796100695, "mountain": 1796099639, "mutual": 1796124799, "nearly": 1796099646, "nonsense": 1796124799, "occupy": 1796099650, "officer": 1796100695, "official": 1796099653, "outdoors": 1796099655, "owe": 1796124799, "passion": 1796099660, "passionate": 1796099662, "pat": 1796099664, "peas": 1796099666, "peasant": 1796099668, "personal": 1797083380, "philosophy": 1796099696, "plot": 1796099698, "plough": 1796099700, "plunge": 1796099703, "poor": 1796100695, "postage": 1796100695, "poverty": 1796124799, "praise": 1796099710, "precise": 1796099712, "precisely": 1796124799, "present": 1796100695, "prevent": 1796099719, "prize": 1796124799, "prohibit": 1796099723, "race": 1796099725, "raise": 1796099728, "rat": 1796099730, "react": 1796099731, "reaction": 1796099733, "reactor": 1796099735, "rear": 1796099737, "receipt": 1796099740, "receive": 1796099742, "receiver": 1796099744, "reception": 1796099746, "recover": 1796099748, "recovery": 1796124799, "reflect": 1796124799, "reflection": 1796100695, "relax": 1796100695, "reply": 1796124799, "represent": 1796124799, "representative": 1796099761, "response": 1796124799, "responsibility": 1796099765, "responsible": 1796099768, "rest": 1796099780, "rich": 1796099781, "rise": 1796099783, "road": 1796099785, "routine": 1796124799, "rush": 1796099789, "sail": 1796099792, "sailor": 1796099793, "salt": 1796099796, "satisfaction": 1796099798, "satisfactory": 1796100695, "satisfy": 1796099816, "scare": 1796099818, "scared": 1796099819, "schedule": 1796099821, "scheme": 1796099823, "scissors": 1796099826, "scream": 1796099829, "screen": 1796099830, "senior": 1796099832, "sense": 1796099834, "sensible": 1796099835, "sensitive": 1796099837, "sent": 1796125233, "severe": 1797083421, "shame": 1796099845, "shell": 1796099847, "shortcoming": 1796124799, "shoulder": 1796099850, "shower": 1796099853, "sight": 1796100695, "sightseeing": 1796099857, "silk": 1796099858, "slight": 1796124799, "slightly": 1796099865, "smash": 1796124799, "soil": 1796099870, "solar": 1796100695, "sphere": 1796099873, "spit": 1796099875, "spite": 1796099877, "split": 1796124799, "spoil": 1796124799, "spread": 1796099888, "square": 1796099890, "stability": 1797083460, "stable": 1797083496, "stage": 1796099895, "stand": 1796099898, "starve": 1796124799, "steady": 1796099902, "stream": 1796124799, "struggle": 1796124799, "sturdy": 1796100695, "sugar": 1796099908, "sunlight": 1796099911, "sunrise": 1796099917, "sunset": 1796099921, "sunshine": 1796099922, "swear": 1796124799, "sweat": 1796099926, "sweater": 1796099927, "sweep": 1796124799, "sweet": 1796099931, "tap": 1796124799, "tear": 1796100695, "tense": 1796099936, "tent": 1796099938, "thankful": 1796099952, "thirsty": 1796099954, "threat": 1796099959, "threaten": 1796124799, "throw": 1796124799, "thrust": 1796124799, "thunder": 1796099967, "torch": 1796124799, "tour": 1796099975, "tourist": 1796099978, "trial": 1796099980, "triangle": 1796099985, "trip": 1796099987, "trouble": 1796099988, "trust": 1796099990, "undergo": 1797083533, "underneath": 1796099994, "uneasy": 1796124799, "unjustified": 1797083580, "up-to-date": 1797083620, "upset": 1796100005, "vacation": 1796100008, "vanish": 1796124799, "voyage": 1796100015, "wander": 1796100695, "weak": 1796100018, "weakness": 1796100021, "wealth": 1796100023, "wealthy": 1796100086, "wear": 1796100088, "wet": 1796100090, "whip": 1796100695, "wide": 1796124799, "widespread": 1796100094, "width": 1796100695, "wool": 1796100102};         // 词图内容版本：只让改动过的图重新下载，未被替换的图继续吃缓存
+function wordImgUrl(word, ext) {
+  const k = String(word || "").toLowerCase();
+  const v = WORDS_IMG_V[k];
+  return "assets/words/" + encodeURIComponent(k) + ext + (v ? "?v=" + encodeURIComponent(v) : "");
+}
+function imgDoneKey(word) {
+  const k = String(word || "").toLowerCase();
+  return k + "@" + (WORDS_IMG_V[k] || "1");
+}
 let imgPrefetching = false;
 async function renderImgProgress() {               // 词库页：已缓存词图数 / 总数（实时读 Cache Storage）
   const bar = $("#imgprog-bar"), txt = $("#imgprog-text");
@@ -1259,7 +1269,10 @@ async function renderImgProgress() {               // 词库页：已缓存词�
   try {
     const c = await caches.open(IMG_CACHE);
     const keys = await c.keys();
-    const names = new Set(keys.map(k => decodeURIComponent(k.url.split("/").pop().replace(/\.(webp|jpg)$/, ""))));
+    const names = new Set(keys.map(k => {
+      const file = new URL(k.url).pathname.split("/").pop();   // 忽略 ?v= 版本参数，避免进度分母重复/失效
+      return decodeURIComponent(file.replace(/\.(webp|jpg)$/, ""));
+    }));
     const total = WORDS_IMG.length;
     if (!total) { txt.textContent = "词图离线缓存：—"; return; }
     const n = Math.min(names.size, total);
@@ -1276,11 +1289,14 @@ async function prefetchAllImages() {
   renderImgProgress();
   var pf;
   try { pf = JSON.parse(localStorage.getItem("cihui_imgprefetch") || "null") || {}; } catch (e) { pf = {}; }
-  if (pf.v !== 2) { pf = { v: 2, done: [], miss: [] }; }          // 缓存模型升级：旧 done 记录作废，以 Cache Storage 为准
+  if (pf.v !== 3) { pf = { v: 3, done: [], miss: [] }; }          // 缓存模型升级：done/miss 带图片内容版本，换图后自动重拉
   var done = new Set(pf.done || []), miss = new Set(pf.miss || []);
   var have = {};
   state.words.forEach(function (w) { have[String(w.word).toLowerCase()] = 1; });
-  var todo = WORDS_IMG.filter(function (w) { return have[w.toLowerCase()] && !done.has(w) && !miss.has(w); });
+  var todo = WORDS_IMG.filter(function (w) {
+    const key = imgDoneKey(w);
+    return have[w.toLowerCase()] && !done.has(key) && !miss.has(key);
+  });
   var qi = {};                                    // 当前复习队列优先，马上要看的词先就绪
   (session.queue || []).concat(session.retest ? session.retest.map(function (x) { return x.w; }) : []).forEach(function (x, i) { qi[x.word] = i; });
   todo.sort(function (a, b) {
@@ -1294,16 +1310,17 @@ async function prefetchAllImages() {
   const save = () => { pf.done = [...done]; pf.miss = [...miss]; try { localStorage.setItem("cihui_imgprefetch", JSON.stringify(pf)); } catch (e) {} };
   for (var i = 0; i < todo.length; i++) {
     const w = todo[i];
-    const base = "assets/words/" + encodeURIComponent(w);
+    const key = imgDoneKey(w);
+    const webp = wordImgUrl(w, ".webp"), jpg = wordImgUrl(w, ".jpg");
     var cached = false;
-    try { cached = !!(await caches.match(base + ".webp")) || !!(await caches.match(base + ".jpg")); } catch (e) {}
+    try { cached = !!(await caches.match(webp)) || !!(await caches.match(jpg)); } catch (e) {}
     if (!cached) {
       try {
-        var r = await fetch(base + ".webp");     // 经 SW 落入 IMG_CACHE（独立持久）
-        if (!r.ok) r = await fetch(base + ".jpg");
-        if (r && r.ok) done.add(w); else miss.add(w);   // 真无图：记入 miss，不再探测
+        var r = await fetch(webp);               // 经 SW 落入 IMG_CACHE（独立持久）
+        if (!r.ok) r = await fetch(jpg);
+        if (r && r.ok) done.add(key); else miss.add(key);   // 真无图：记入 miss，不再探测
       } catch (e) { continue; }                  // 网络失败：不标完成，下次自动续
-    } else done.add(w);
+    } else done.add(key);
     if ((i + 1) % 6 === 0) { save(); renderImgProgress(); }
     await new Promise(function (res) { setTimeout(res, 500); });   // 错峰：后台慢拉不抢带宽
   }
@@ -2198,17 +2215,16 @@ function prefetchQueueImages() {               // 开背即热：队列前几张
     if (i >= ws.length) return;
     const w = ws[i++];
     if (!w || !w.word) { setTimeout(tick, 60); return; }
-    const base = "assets/words/" + encodeURIComponent(w.word);
     const im = new Image();
     im.onload = () => setTimeout(tick, 120);   // 成功：快进下一张
     im.onerror = () => {                       // webp 缺 → 试 jpg（不递归无底洞）
       const im2 = new Image();
       im2.onload = () => setTimeout(tick, 120);
       im2.onerror = () => setTimeout(tick, 120);
-      im2.src = base + ".jpg";
+      im2.src = wordImgUrl(w.word, ".jpg");
       setTimeout(tick, 120);
     };
-    im.src = base + ".webp";
+    im.src = wordImgUrl(w.word, ".webp");
   };
   tick();
 }
@@ -2260,19 +2276,19 @@ function nextCard() {
   const wimg = $("#c-img");
   if (wimg) {
     wimg.style.display = "none";
-    const base = "assets/words/" + encodeURIComponent(w.word);
     const inList = !WORDS_IMG.length || WORDS_IMG.indexOf(String(w.word).toLowerCase()) >= 0;   // 清单外=无图词：直接跳过（避免 404 请求 + 破损图标）
     if (!inList) {
       wimg.onerror = null; wimg.onload = null; wimg.removeAttribute("src");
     } else {
       const showIfVisible = () => { if (preview || $("#card").classList.contains("revealed")) wimg.style.display = "block"; };
+      const isJpgOnly = WORDS_JPG_ONLY.indexOf(String(w.word).toLowerCase()) >= 0;
+      const webpUrl = wordImgUrl(w.word, ".webp"), jpgUrl = wordImgUrl(w.word, ".jpg");
       wimg.onerror = function () {
-        if (!isJpgOnly && wimg.src.endsWith(".webp")) { wimg.src = base + ".jpg"; }   // webp 缺才回退 jpg
+        if (!isJpgOnly && /\.webp(?:\?|$)/.test(wimg.src)) { wimg.src = jpgUrl; }   // webp 缺才回退 jpg
         else { wimg.onerror = null; wimg.style.display = "none"; wimg.removeAttribute("src"); }
       };
       wimg.onload = showIfVisible;
-      const isJpgOnly = WORDS_JPG_ONLY.indexOf(String(w.word).toLowerCase()) >= 0;
-      wimg.src = base + (isJpgOnly ? ".jpg" : ".webp");   // 仅 jpg 词直取 jpg（消除 webp 404 回退链）
+      wimg.src = isJpgOnly ? jpgUrl : webpUrl;   // 仅 jpg 词直取 jpg（消除 webp 404 回退链）
     }
   }
   const preview = shouldPreview(w);
@@ -2396,7 +2412,7 @@ function answer(r) {
   const nxt = (session.queue || [])[0];          // 评分瞬间预热下一张的词图（翻面立现）
   if (nxt && nxt.word && navigator.onLine !== false) {
     const im = new Image();
-    im.src = "assets/words/" + encodeURIComponent(nxt.word) + ".webp";
+    im.src = wordImgUrl(nxt.word, ".webp");
   }
   save();
   renderStats();   // 每答一张就更新统计，别等做完才刷新

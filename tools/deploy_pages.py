@@ -134,9 +134,16 @@ def sync_html():
             wset_webp = {os.path.splitext(os.path.basename(f))[0].lower() for f in glob.glob(os.path.join(wdir, "*.webp"))}
             wset_jpg = {os.path.splitext(os.path.basename(f))[0].lower() for f in glob.glob(os.path.join(wdir, "*.jpg"))}
             jl = sorted(wset_jpg - wset_webp)
+            # 词图内容版本：按文件 mtime 生成。只让被重画的图换 URL，其余图继续命中持久缓存。
+            vmap = {}
+            for ext in ("*.webp", "*.jpg"):
+                for f in glob.glob(os.path.join(wdir, ext)):
+                    k = os.path.splitext(os.path.basename(f))[0].lower()
+                    vmap[k] = max(vmap.get(k, 0), int(os.path.getmtime(f)))
             s = s.replace("/*__WORDS_JPG_ONLY__*/[]", json.dumps(jl, ensure_ascii=False))
             s = s.replace("/*__WORDS_IMG__*/[]", json.dumps(wl, ensure_ascii=False))
-            print("有图词清单注入:", len(wl), "词")
+            s = s.replace("/*__WORDS_IMG_V__*/{}", json.dumps(vmap, ensure_ascii=False, sort_keys=True))
+            print("有图词清单注入:", len(wl), "词 | 图片版本:", len(vmap), "条")
         except Exception as e:
             print("词图清单注入失败:", str(e)[:60])
         n = s.count("__BUILD__")
