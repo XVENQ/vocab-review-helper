@@ -526,7 +526,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261214_1739</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261215_1456</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1041,8 +1041,9 @@ function save() {
   state.updatedAt = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.warn("本地存储写入失败", e); }
   markSaved();
-  if (SERVER_MODE) scheduleSync();
+  if (SERVER_MODE) { syncMarkPending(true); scheduleSync(); }
   else if (HAS_FS && fileHandle) saveToFile();   // 文件模式必须落盘——上次改造误删了这行，导致进度只存浏览器
+  if (location.protocol !== "file:") cloudMarkPending(true);
   scheduleCloud();                               // 云通道：有 token 即防抖推送（各形态通用）
 }
 
@@ -1785,6 +1786,26 @@ function diffAndStamp(st, snap) {
 
 /* ==== 同步客户端（依赖 DOM/state/save，非纯函数） ==== */
 let SERVER_MODE = false, syncRev = 0, syncTimer = 0, syncInFlight = false, syncDirty = false, sync409 = 0, SYNC_SNAP = null, SYNC_BASE = "";
+let syncFails = 0, syncRetryAt = 0, syncBlocked = false;
+const SYNC_PENDING_KEY = "cihui_sync_pending_v1", CLOUD_PENDING_KEY = "cihui_cloud_pending_v1";
+function hasPending(key) { try { return localStorage.getItem(key) === "1"; } catch (e) { return false; } }
+function setPending(key, on) { try { if (on) localStorage.setItem(key, "1"); else localStorage.removeItem(key); } catch (e) {} }
+function syncHasPending() { return hasPending(SYNC_PENDING_KEY); }
+function syncMarkPending(on) { setPending(SYNC_PENDING_KEY, on); }
+function cloudHasPending() { return hasPending(CLOUD_PENDING_KEY); }
+function cloudMarkPending(on) { setPending(CLOUD_PENDING_KEY, on); }
+function retryDelay(attempt, base, max) {
+  const n = Math.max(1, Number(attempt) || 1);
+  return Math.min(max, base * Math.pow(2, Math.min(n - 1, 5)));
+}
+function retryableHttpStatus(status) {
+  return status === 408 || status === 409 || status === 425 || status === 429 || status >= 500;
+}
+async function fetchWithTimeout(url, opts, ms) {
+  const ctl = new AbortController(), tmr = setTimeout(() => ctl.abort(), ms || 20000);
+  try { return await fetch(url, Object.assign({}, opts || {}, { signal: ctl.signal })); }
+  finally { clearTimeout(tmr); }
+}
 const SYNC_HOME = "__SYNC_HOME__";    // 离线副本回家地址：正常访问时是占位符，/download 下发时由服务器注入
 const EMBED_DATA = null;              // 离线副本内置数据：/download 下发时注入下载那一刻的全量，保证开箱即用
 const SYNC_STAMP = "__SYNC_STAMP__";  // 副本生成时间：网页版访问时是占位符，下载时由服务器注入
@@ -1924,6 +1945,7 @@ const CLOUD_RAW = (() => {
 })();
 const CLOUD_API = "https://api.github.com/repos/XVENQ/vocab-review-helper/contents/data/vocab.json";
 let cloudSha = null, cloudTimer = 0, cloudInFlight = false, cloudDirty = false, cloudFails = 0, lastCloudPullAt = 0;
+let cloudRetryAt = 0, cloudBlocked = false;
 function cloudToken() { try { return localStorage.getItem("cihui_github_token") || ""; } catch (e) { return ""; } }
 async function cloudPull() {
   // raw 直拉（无需 token）；离线/无网静默失败
@@ -1964,19 +1986,38 @@ async function cloudPull() {
 document.addEventListener("visibilitychange", () => {
   try {
     if (document.visibilityState !== "visible") return;
+    if (SERVER_MODE && syncHasPending() && !syncBlocked) {
+      syncRetryAt = 0; syncFails = 0; scheduleSync(300, true);
+    }
     if (location.protocol !== "https:") return;
+    if (cloudToken() && cloudHasPending() && !cloudBlocked) {
+      cloudRetryAt = 0; cloudFails = 0; scheduleCloud(300, true);
+      return;                                          // 先把待推改动送上去，避免同时拉取造成竞态
+    }
     if (Date.now() - lastCloudPullAt < 120000) return;
     cloudPull().then(ok => { if (ok && cloudToken()) scheduleCloud(); });
   } catch (e) {}
 });
+window.addEventListener("online", () => {
+  try {
+    if (SERVER_MODE && syncHasPending() && !syncBlocked) {
+      syncRetryAt = 0; syncFails = 0; scheduleSync(500, true);
+    }
+    if (cloudToken() && cloudHasPending() && !cloudBlocked) {
+      cloudRetryAt = 0; cloudFails = 0; scheduleCloud(500, true);
+    }
+  } catch (e) {}
+});
 async function cloudPush() {
   if (!cloudToken()) return;                              // 未配 token：只读模式
-  if (cloudInFlight) { cloudDirty = true; return; }
+  if (cloudInFlight) { cloudDirty = true; return; }       // 在途期间的新改动：本轮结束后补推
+  if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = 0; }
   cloudInFlight = true;
+  cloudDirty = false;                                     // 本轮快照立即可用；此后新 save 会重新置 true
   try {
-    const r = await fetch(CLOUD_API, { headers: { "Authorization": "Bearer " + cloudToken(),
-      "Accept": "application/vnd.github+json" } });
-    if (!r.ok) throw new Error("GET " + r.status);
+    const r = await fetchWithTimeout(CLOUD_API, { headers: { "Authorization": "Bearer " + cloudToken(),
+      "Accept": "application/vnd.github+json" } }, 20000);
+    if (!r.ok) { const err = new Error("GET " + r.status); err.status = r.status; throw err; }
     const meta = await r.json();
     const cloudData = (() => { try { return JSON.parse(atob((meta.content || "").replace(/\s/g, "")) || "{}"); } catch (e) { return {}; } })();
     const m = mergeWords(state.words, cloudData.words || [], state.deleted || [], cloudData.deleted || []);
@@ -1987,73 +2028,120 @@ async function cloudPush() {
     const sig = JSON.stringify(m.words.map(x => [x.id, x.mt || 0, x.step || 0]));   // ⚠ 曾误写成箭头函数，函数!==字符串导致判重永远失效、每次评分都白推一次
     const cloudSig = JSON.stringify((cloudData.words || []).map(x => [x.id, x.mt || 0, x.step || 0]));
     if (sig === cloudSig && JSON.stringify(m.deleted) === JSON.stringify(cloudData.deleted || [])) {
-      cloudFails = 0; return;                             // 云已是最新
+      cloudFails = 0; cloudRetryAt = 0; cloudBlocked = false;
+      if (!cloudDirty) cloudMarkPending(false);
+      setFileStatus("云端：已是最新 · 共 " + m.words.length + " 词", true);
+      return;                                             // 云已是最新
     }
-    const pr = await fetch(CLOUD_API, { method: "PUT",
+    const pr = await fetchWithTimeout(CLOUD_API, { method: "PUT",
       headers: { "Authorization": "Bearer " + cloudToken(), "Accept": "application/vnd.github+json",
                  "Content-Type": "application/json" },
       body: JSON.stringify({ message: "sync " + new Date().toISOString().slice(11, 16),
-        content: btoa(unescape(encodeURIComponent(JSON.stringify(merged)))), sha: meta.sha }) });
-    if (!pr.ok) throw new Error("PUT " + pr.status);
+        content: btoa(unescape(encodeURIComponent(JSON.stringify(merged)))), sha: meta.sha }) }, 30000);
+    if (!pr.ok) { const err = new Error("PUT " + pr.status); err.status = pr.status; throw err; }
     const pj = await pr.json();
     cloudSha = pj.content ? pj.content.sha : meta.sha;
-    cloudFails = 0;
+    cloudFails = 0; cloudRetryAt = 0; cloudBlocked = false;
+    if (!cloudDirty) cloudMarkPending(false);
     try { localStorage.setItem("cihui_last_sync", String(Date.now())); } catch (e) {}
     setFileStatus("云端：已推送 · 共 " + merged.words.length + " 词", true);
   } catch (e) {
+    const st = Number(e && e.status) || 0;
     cloudFails++;
-    setFileStatus("云端推送失败（" + (e.message || e) + "）——数据已存本机，稍后自动重试", false, true);
-    if (cloudFails <= 3) setTimeout(scheduleCloud, 30000);
-  } finally { cloudInFlight = false; }
+    if (!st || retryableHttpStatus(st)) {
+      cloudRetryAt = Date.now() + retryDelay(cloudFails, 3000, 60000);
+      setFileStatus("云端推送失败（" + (e.message || e) + "）· 第 " + cloudFails + " 次，约 " +
+        Math.ceil((cloudRetryAt - Date.now()) / 1000) + " 秒后自动重试", false, true);
+    } else {
+      cloudRetryAt = 0; cloudBlocked = true;
+      setFileStatus("云端推送被拒绝（" + (e.message || e) + "）· 改动已存本机，请检查 token 权限；重新保存 token 后重试", false, true);
+    }
+  } finally {
+    cloudInFlight = false;
+    const more = cloudDirty; cloudDirty = false;
+    if (cloudToken() && location.protocol !== "file:" && (more || (cloudHasPending() && !cloudBlocked)))
+      scheduleCloud(0);
+  }
 }
-function scheduleCloud() {
+function scheduleCloud(delay, force) {
   if (!cloudToken() || location.protocol === "file:") return;
+  if (cloudBlocked && !force) return;
+  if (cloudInFlight) { cloudDirty = true; return; }
+  let d = delay === undefined ? 4000 : Math.max(0, Number(delay) || 0);
+  if (!force) { const wait = cloudRetryAt - Date.now(); if (wait > 0) d = Math.max(d, wait); }
   if (cloudTimer) clearTimeout(cloudTimer);
-  cloudTimer = setTimeout(() => { cloudTimer = 0; cloudPush(); }, 4000);
+  cloudTimer = setTimeout(() => { cloudTimer = 0; cloudPush(); }, d);
 }
-function scheduleSync() { if (!SERVER_MODE) return; if (syncTimer) clearTimeout(syncTimer); syncTimer = setTimeout(() => doPush(0), 2000); }
+function scheduleSync(delay, force) {
+  if (!SERVER_MODE) return;
+  if (syncBlocked && !force) return;
+  if (syncInFlight) { syncDirty = true; return; }
+  let d = delay === undefined ? 2000 : Math.max(0, Number(delay) || 0);
+  if (!force) { const wait = syncRetryAt - Date.now(); if (wait > 0) d = Math.max(d, wait); }
+  if (syncTimer) clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => { syncTimer = 0; doPush(0); }, d);
+}
 async function doPush(retried) {
-  if (!SERVER_MODE || syncInFlight) { syncDirty = true; return; }
+  if (!SERVER_MODE) return;
+  if (syncInFlight) { syncDirty = true; return; }
+  if (syncTimer) { clearTimeout(syncTimer); syncTimer = 0; }
   syncInFlight = true;
+  syncDirty = false;                                      // 本轮 payload 已覆盖当前 state；此后新 save 会重新置 true
   const payload = { rev: syncRev, data: { words: state.words, settings: state.settings,
     deleted: state.deleted || [], updatedAt: state.updatedAt, todayTime: state.todayTime,
     dayPlan: state.dayPlan || null } };
   try {
-    const r = await fetch(SYNC_BASE + "/api/data", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload) });
+    const r = await fetchWithTimeout(SYNC_BASE + "/api/data", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload) }, 20000);
     if (r.status === 200) {
-      const j = await r.json(); syncRev = j.rev; syncDirty = false; sync409 = 0;
+      const j = await r.json(); syncRev = j.rev; syncFails = 0; syncRetryAt = 0; syncBlocked = false; sync409 = 0;
+      if (!syncDirty) syncMarkPending(false);
       try { localStorage.setItem("cihui_last_sync", String(Date.now())); } catch (e) {}
       setFileStatus("同步：已推送 · 版本 " + syncRev, true);
       absorbServerWords(j.data);                          // 吸收对端进度并实时修剪本机队列
-      if (syncDirty) { syncDirty = false; doPush(0); }
     } else if (r.status === 409) {
-      const j = await r.json(); syncRev = j.rev;
+      const j = await r.json(); syncRev = j.rev; syncRetryAt = 0; syncBlocked = false;
       const m = mergeWords(state.words, j.data.words, state.deleted || [], j.data.deleted || []);
       state.words = m.words; state.deleted = m.deleted;
       rebuildSyncSnapshot(state);
       remapSessionRefs();                                 // 整体替换后队列引用必须重挂到新对象
-      save();                                             // save 末尾 scheduleSync 自然重推
+      save();                                             // 在途期间 save 置 syncDirty，finally 释放锁后立即重推
       sync409 += 1;
       if (sync409 > 5) setFileStatus("同步：多次冲突已合并，建议点「同步」手动核对", false, true);
     } else {
-      setFileStatus("同步：推送失败（" + r.status + "），改动已存本机", false, true);
+      syncFails++;
+      if (retryableHttpStatus(r.status)) {
+        syncRetryAt = Date.now() + retryDelay(syncFails, 2000, 60000);
+        setFileStatus("同步：推送失败（" + r.status + "）· 第 " + syncFails + " 次，约 " +
+          Math.ceil((syncRetryAt - Date.now()) / 1000) + " 秒后自动重试；改动已存本机", false, true);
+      } else {
+        syncRetryAt = 0; syncBlocked = true;
+        setFileStatus("同步：推送被拒绝（" + r.status + "），改动已存本机；请点「同步」重试或检查服务器", false, true);
+      }
     }
   } catch (e) {
-    setFileStatus("同步：服务器不可达，改动已存本机", false, true);
-  } finally { syncInFlight = false; }
+    syncFails++;
+    syncRetryAt = Date.now() + retryDelay(syncFails, 2000, 60000);
+    setFileStatus("同步：服务器不可达 · 第 " + syncFails + " 次，约 " +
+      Math.ceil((syncRetryAt - Date.now()) / 1000) + " 秒后自动重试；改动已存本机", false, true);
+  } finally {
+    syncInFlight = false;
+    const more = syncDirty; syncDirty = false;
+    if (SERVER_MODE && (more || (syncHasPending() && !syncBlocked))) scheduleSync(0);
+  }
 }
 async function periodicAbsorb() {
   // 空闲设备的隐患：absorb 只在自身推送时触发，纯 idle 的页面永远不知道对端背了什么。
   // 每 30s（及页面重新可见时）拉一次服务器数据做吸收——只更新更新的词、修剪队列，不碰正在背的卡。
-  if (!SERVER_MODE || syncInFlight || !state || !state.words) return;
+  if (!SERVER_MODE || syncInFlight || syncHasPending() || !state || !state.words) return;
   if (document.visibilityState && document.visibilityState !== "visible") return;
   try {
     const r = await fetch(SYNC_BASE + "/api/data", { cache: "no-store" });
     if (!r.ok) return;
     const j = await r.json();
     if (!j || !j.data) return;
-    syncRev = j.rev || syncRev;      // 吸收后对齐 rev，避免下次推送白白 409
+    if (syncInFlight || syncHasPending()) return;   // 请求期间本机已有待推改动，避免旧响应回写 rev
+    syncRev = Math.max(syncRev, Number(j.rev) || 0);
     absorbServerWords(j.data);
   } catch (e) {}
 }
@@ -2076,6 +2164,7 @@ $("#btn-offlinecopy").onclick = () => {
 $("#btn-syncnow").onclick = async () => {
   if (!SERVER_MODE) return;
   setFileStatus("同步中…", false);
+  syncBlocked = false; syncRetryAt = 0; syncFails = 0;
   try { await syncPull(); } catch (e) {}
   doPush(0);
 };
@@ -2982,12 +3071,19 @@ function renderCloudState() {
   if (inp) inp.value = cloudToken();
   if (btn) btn.onclick = async () => {
     const v = inp.value.trim();
-    if (!v) { localStorage.removeItem("cihui_github_token"); renderCloudState(); toast("云端 token 已清除"); return; }
+    if (!v) {
+      localStorage.removeItem("cihui_github_token");
+      if (cloudTimer) { clearTimeout(cloudTimer); cloudTimer = 0; }
+      cloudRetryAt = 0; cloudBlocked = false; cloudFails = 0;
+      renderCloudState(); toast("云端 token 已清除"); return;
+    }
     try {
-      const r = await fetch(CLOUD_API, { headers: { "Authorization": "Bearer " + v, "Accept": "application/vnd.github+json" } });
+      const r = await fetchWithTimeout(CLOUD_API, { headers: { "Authorization": "Bearer " + v, "Accept": "application/vnd.github+json" } }, 15000);
       if (!r.ok) throw new Error("HTTP " + r.status);
       localStorage.setItem("cihui_github_token", v);
+      cloudRetryAt = 0; cloudBlocked = false; cloudFails = 0;
       renderCloudState(); toast("✓ token 有效，已保存——进度将在任何网络下自动同步");
+      scheduleCloud(0, true);
     } catch (e) { toast("token 校验失败：" + (e.message || e)); }
   };
   renderCloudState();
@@ -3224,7 +3320,8 @@ applyTheme();
         arr.unshift(location.origin);
         localStorage.setItem(k, JSON.stringify(arr.slice(0, 5)));
       } catch (e) {}
-      await syncPull();
+      const pulled = await syncPull().catch(() => false);
+      if (!pulled && syncHasPending()) scheduleSync(500, true);
       prefetchAllAudio();                        // 连网即全库增量预取发音
       return;
     }
@@ -3242,6 +3339,7 @@ applyTheme();
         ok = await cloudPull();
       }
       if (ok) { prefetchAllAudio(); scheduleCloud(); return; }
+      if (cloudToken() && cloudHasPending()) scheduleCloud(5000, true);
       if (/(^|\.)github\.io$/i.test(location.hostname)) {
         setFileStatus("云端数据拉取失败——请确认手机可上网，完全关闭本应用后重新打开再试", false, true);
         return;
@@ -3265,7 +3363,8 @@ applyTheme();
           arr.unshift(u);
           localStorage.setItem(k, JSON.stringify(arr.slice(0, 5)));
         } catch (e) {}
-        await syncPull();
+        const pulled = await syncPull().catch(() => false);
+        if (!pulled && syncHasPending()) scheduleSync(500, true);
         prefetchAllAudio();                      // 副本连上服务器：同样全库增量预取
         return;
       }
