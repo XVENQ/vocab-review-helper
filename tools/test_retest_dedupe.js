@@ -1,0 +1,79 @@
+const fs = require('fs');
+const vm = require('vm');
+const path = require('path');
+
+const html = fs.readFileSync(path.join(__dirname, '..', '..', 'outputs', '单词复习', '背词助手.html'), 'utf8');
+const assert = (cond, msg) => { if (!cond) throw new Error('断言失败：' + msg); };
+
+// 抽取页面真实的“重考池”函数（retestSave / retestRestore / retestPrune / retestDrop / queueWithoutRetest）
+const a = html.indexOf('const RETEST_KEY');
+const b = html.indexOf('function focusRunning', a);
+if (a < 0 || b < 0) throw new Error('找不到重考池函数段');
+const poolCode = html.slice(a, b);
+
+const PRELUDE = `
+let __store = new Map();
+const localStorage = {
+  getItem(k) { return __store.has(k) ? __store.get(k) : null; },
+  setItem(k, v) { __store.set(String(k), String(v)); },
+  removeItem(k) { __store.delete(k); }
+};
+function todayStr() { return '2026-12-16'; }
+function reviewable(w) { return !!(w.meaning || '').trim(); }
+let state = { words: [] };
+let session = { retest: [] };
+const assert = (c, m) => { if (!c) throw new Error(m); };
+`;
+
+const TESTS = `
+const A = { id: 1, word: 'display', meaning: '展示', nextDate: '2026-12-16' };
+const B = { id: 2, word: 'apple', meaning: '苹果', nextDate: '2026-12-16' };
+const C = { id: 3, word: 'spite', meaning: '恶意', nextDate: '2026-12-16' };
+state.words = [A, B, C];
+
+// 1. 重开恢复：池里 A 未到期，主队列 buildQueue 同时含 A/B/C —— A 必须从主队列剔除，不能再双份
+localStorage.setItem(RETEST_KEY, JSON.stringify({ date: todayStr(), items: [{ id: 1, dueAt: Date.now() + 80000 }] }));
+session.retest = [];
+retestRestore();
+retestPrune();
+const initial = queueWithoutRetest([A, B, C]);
+assert(session.retest.length === 1 && session.retest[0].w.id === 1, '应恢复出 A 的重考条目');
+assert(initial.map(w => w.id).join(',') === '2,3', '初始主队列不应再包含池中的 A，实际=' + initial.map(w => w.id));
+
+// 2. A 在队列里被评“良好”后 nextDate 到未来，旧池条目必须被剔除
+A.nextDate = '2026-12-18';
+const removed = retestDrop(A);
+if (removed) retestSave();                    // answer() 中 hadOldRetest 时执行
+assert(removed === true && session.retest.length === 0, 'retestDrop 应清掉 A 的旧池条目');
+retestPrune();
+const saved = JSON.parse(localStorage.getItem(RETEST_KEY));
+assert(saved.items.length === 0, '清掉的条目应同步写入持久层，避免下次恢复回来');
+
+// 3. 旧版本重复条目/已排未来条目：prune 去重并保留最早到期
+A.nextDate = '2026-12-16';                    // A 当日重考
+session.retest = [
+  { w: A, dueAt: Date.now() + 90000 },
+  { w: A, dueAt: Date.now() + 30000 },
+  { w: B, dueAt: Date.now() + 20000 }
+];
+B.nextDate = '2026-12-19';
+retestPrune();
+assert(session.retest.length === 1 && session.retest[0].w.id === A.id, '应删掉已评到未来的 B，并保留 A 一条');
+assert(session.retest[0].dueAt < Date.now() + 40000, 'A 应保留最早到期的那条');
+
+// 4. 页面调用点接线检查：启动/手动会话都先剔除池中词，nextCard 先 prune，answer/studyDone 会 drop
+const must = [
+  ['startReview', /retestPrune\\(\\);[\\s\\S]{0,180}queueWithoutRetest\\(b\\.queue\\)/],
+  ['startHardReview', /retestPrune\\(\\);[\\s\\S]{0,180}queueWithoutRetest\\(shuffle\\(hard\\)\\)/],
+  ['startBatch', /retestPrune\\(\\);[\\s\\S]{0,180}queueWithoutRetest\\(shuffle\\(pool\\)\\)/],
+  ['nextCard', /function nextCard\\(\\) \\{\\s*retestPrune\\(\\)/],
+  ['answer', /const hadOldRetest = retestDrop\\(cur\\);/],
+  ['studyDone', /cur\\.previewAt = todayStr\\(\\);[\\s\\S]{0,120}retestDrop\\(cur\\);/]
+];
+for (const [name, re] of must) assert(re.test(__FULL), name + ' 缺少去重防护接线');
+
+console.log('通过 4 组：重开恢复不双份、评非“重来”后清池、重复/未来条目 prune、六处调用点接线');
+`;
+
+const ctx = vm.createContext({ console, Date, JSON, Map, Set, String, Number, Array, Object, Math, RegExp, __FULL: html });
+vm.runInContext(PRELUDE + '\n' + poolCode + '\n' + TESTS, ctx, { filename: 'retest-dedupe-test.js' });
