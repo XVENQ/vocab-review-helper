@@ -83,7 +83,8 @@
     padding:52px 40px;cursor:pointer;user-select:none;margin:0 auto;max-width:640px;
   }
   .flashcard .w{font-size:clamp(40px,10vw,56px);font-weight:700;letter-spacing:-.02em;line-height:1.12}
-  .card-img{width:100%;max-width:380px;height:150px;object-fit:cover;border-radius:14px;
+  .card-img{width:auto;height:auto;max-width:min(100%,440px);max-height:min(46vh,360px);
+    object-fit:contain;object-position:center;border-radius:14px;
     margin:0 auto 16px;display:block;background:rgba(0,0,0,.03);border:1px solid var(--line2)}
   .card-sent{font-size:17px;line-height:1.75;text-align:left;color:var(--ink);
     padding:2px 6px;margin-bottom:14px}
@@ -538,7 +539,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261216_1302</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261216_1715</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
