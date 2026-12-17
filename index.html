@@ -539,7 +539,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261217_0943</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261217_2224</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1061,7 +1061,7 @@ function save() {
   scheduleCloud();                               // 云通道：有 token 即防抖推送（各形态通用）
 }
 
-let session = { queue: [], retest: [], retestTimer: 0, retry: [], round: 0, doneToday: 0, cardT0: 0, cardBase: 0, spentMs: 0, preview: false, hintTimer: 0, hintStage: 0, focusMs: 0, focusT0: 0, hideAt: 0, breakSnooze: 0, breakShown: false };
+let session = { queue: [], retest: [], retestTimer: 0, retry: [], round: 0, doneToday: 0, cardT0: 0, cardBase: 0, spentMs: 0, preview: false, examIds: new Set(), allowFuture: false, hintTimer: 0, hintStage: 0, focusMs: 0, focusT0: 0, hideAt: 0, breakSnooze: 0, breakShown: false };
 try {
   // 带上日期存，跨天自动归零，避免「今日已过」累积成历史总数
   const raw = localStorage.getItem(KEY + "_done");
@@ -2239,21 +2239,50 @@ function retestRestore() {
   } catch (e) {}
 }
 function retestPrune() {
-  // 池只保留“今天仍需重考”的词：已评困难/良好/简单（nextDate 到未来）或已不存在的旧条目必须剔除；
-  // 同一词旧版本可能落了两条，保留最早到期的一条。
-  const t = todayStr(), seen = {}, out = [];
-  (session.retest || []).forEach(x => {
-    if (!x || !x.w || !reviewable(x.w) || String(x.w.nextDate || "") > t) return;
-    const id = String(x.w.id);
+  // 池只保留“今天仍需重考”的活词：已评困难/良好/简单（nextDate 到未来）、跨天旧条目或已不存在的条目剔除；
+  // 引用统一挂回 state.words；同一词旧版本若落了两条，保留最早到期的一条。
+  const t = todayStr(), dayStart = new Date(t + "T00:00:00").getTime();
+  const idx = {}, seen = {}, out = [], old = session.retest || [];
+  (state.words || []).forEach(w => { idx[String(w.id)] = w; });
+  old.forEach(x => {
+    if (!x || !x.w) return;
+    const live = idx[String(x.w.id)];
+    if (!live || !reviewable(live) || String(live.nextDate || "") > t) return;
+    const dueAt = Number(x.dueAt) || 0;
+    if (dueAt < dayStart) return;                    // 昨天遗留的重考条目由今天正常队列接管
+    const id = String(live.id), item = { w: live, dueAt: dueAt };
     if (seen[id] !== undefined) {
-      if (Number(x.dueAt) < Number(out[seen[id]].dueAt)) out[seen[id]] = x;
+      if (dueAt < Number(out[seen[id]].dueAt)) out[seen[id]] = item;
       return;
     }
     seen[id] = out.length;
-    out.push(x);
+    out.push(item);
   });
-  if (out.length !== (session.retest || []).length) { session.retest = out; retestSave(); return true; }
+  let changed = out.length !== old.length;
+  if (!changed) for (let i = 0; i < out.length; i++) {
+    if (out[i].w !== old[i].w || out[i].dueAt !== old[i].dueAt) { changed = true; break; }
+  }
+  session.retest = out;
+  if (changed) { retestSave(); return true; }
   return false;
+}
+function pruneSessionQueue(allowFuture) {
+  // 正常会话只允许显示今天到期的活词，并顺手去掉同 id 的重复副本；
+  // 手动“只过顽固词”允许未到期词，由 allowFuture 显式放行。
+  const t = todayStr(), idx = {}, seen = {}, out = [], old = session.queue || [];
+  (state.words || []).forEach(w => { idx[String(w.id)] = w; });
+  old.forEach(w => {
+    if (!w) return;
+    const id = String(w.id), live = idx[id] || w;
+    if (seen[id] || !reviewable(live)) return;
+    if (!allowFuture && String(live.nextDate || "") > t) return;
+    seen[id] = 1;
+    out.push(live);
+  });
+  let changed = out.length !== old.length;
+  if (!changed) for (let i = 0; i < out.length; i++) if (out[i] !== old[i]) { changed = true; break; }
+  if (changed) session.queue = out;
+  return changed;
 }
 function retestDrop(word) {
   if (!word) return false;
@@ -2383,6 +2412,7 @@ function wordFormInSent(sent, word) {          // 在句子里找单词（含常
 }
 function nextCard() {
   retestPrune();                                          // 先清掉已评到未来/重复的池条目，防止已掌握词再次被塞回
+  pruneSessionQueue(!!session.allowFuture);               // 正常复习再兜底：去掉重复副本与已排到未来的旧词
   if (session.queue.length === 0) {
     if (session.retest.length > 0) {
       // 队列排空、池里有词：到期直接出卡；都没到期则展示「重考排队」等待屏，到点闹钟自动回来
@@ -2392,6 +2422,7 @@ function nextCard() {
         session.retest = session.retest.filter(x => x.dueAt > Date.now());
         retestSave();
         session.queue = dueNow.map(x => x.w);
+        dueNow.forEach(x => session.examIds.add(String(x.w.id)));   // 池里出来直接考试，不能再走一遍预习
       } else return retestWait();
     } else {
       // 再看还有没有今天评「重来」/到期的词（dayPlan 内，nextDate 仍停在今天）就继续；
@@ -2405,10 +2436,11 @@ function nextCard() {
   const now = Date.now();
   const due = session.retest.filter(x => x.dueAt <= now).sort((a, b) => a.dueAt - b.dueAt).map(x => x.w);
   if (due.length) {
-    const dueIds = new Set(due.map(w => w.id));
-    session.retest = session.retest.filter(x => !dueIds.has(x.w.id));
+    const dueIds = new Set(due.map(w => String(w.id)));
+    session.retest = session.retest.filter(x => !dueIds.has(String(x.w.id)));
     retestSave();
-    session.queue = due.concat(session.queue.filter(w => !dueIds.has(w.id)));   // 防重复：手动开新会话可能已把同词排进队列
+    session.queue = due.concat(session.queue.filter(w => !dueIds.has(String(w.id))));   // 防重复：手动开新会话可能已把同词排进队列
+    due.forEach(w => session.examIds.add(String(w.id)));
   }
   const w = session.queue.shift();
   cur = w;
@@ -2432,7 +2464,9 @@ function nextCard() {
       wimg.src = isJpgOnly ? jpgUrl : webpUrl;   // 仅 jpg 词直取 jpg（消除 webp 404 回退链）
     }
   }
-  const preview = shouldPreview(w);
+  const forcedExam = !!(session.examIds && session.examIds.has(String(w.id)));
+  if (forcedExam) session.examIds.delete(String(w.id));
+  const preview = !forcedExam && shouldPreview(w);   // 重考池出来的词直接考试，避免“重考 → 再预习 → 又重考”
   session.preview = preview;
   $("#c-word").textContent = w.word;
   const phon = w.phonetic || lookupPhonetic(w.word);
@@ -2546,6 +2580,7 @@ function answer(r) {
     session.spentMs += spent;
   }
   rate(cur, r, spent);   // spent=本卡回忆用时，喂给熟练值
+  session.queue = (session.queue || []).filter(w => String(w.id) !== String(cur.id));   // 评分后清掉队列中同词的任何重复副本
   const hadOldRetest = retestDrop(cur);
   if (r === 0 && cur.nextDate === todayStr()) {                  // 答错：1–5 分钟后插队重考
     session.retest.push({ w: cur, dueAt: retestDue() });   // 第 3 次重来已被 rate 推到明天，不再入池
@@ -2656,6 +2691,7 @@ function startReview() {
   const initial = queueWithoutRetest(b.queue);   // 池里的词只由池按到期时间调度，主队列不得再装一份
   if (initial.length === 0 && session.retest.length === 0) { finishReview(); return; }
   session.queue = initial; session.retry = []; session.round = 0;
+  session.examIds = new Set(); session.allowFuture = false;
   session.rr = [0, 0, 0, 0]; session.masteredNow = [];
   session.roundBase = {
     mastered: state.words.filter(w => w.word && w.word.toLowerCase() !== "bstar" && vocabState(w) === "mastered").length,
@@ -2685,6 +2721,7 @@ function startHardReview() {
   retestPrune();
   session.queue = queueWithoutRetest(shuffle(hard));
   session.retry = []; session.round = 0;
+  session.examIds = new Set(); session.allowFuture = true;   // 手动巩固允许未到期顽固词
   lastDoneWord = "";
   session.spentMs = 0;
   focusReset();
@@ -2705,6 +2742,7 @@ function startBatch(name) {
   retestPrune();
   session.queue = queueWithoutRetest(shuffle(pool));
   session.retry = []; session.round = 0;
+  session.examIds = new Set(); session.allowFuture = false;
   lastDoneWord = "";
   session.spentMs = 0;
   focusReset();

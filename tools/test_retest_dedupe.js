@@ -61,18 +61,36 @@ retestPrune();
 assert(session.retest.length === 1 && session.retest[0].w.id === A.id, '应删掉已评到未来的 B，并保留 A 一条');
 assert(session.retest[0].dueAt < Date.now() + 40000, 'A 应保留最早到期的那条');
 
+// 3b. 正常会话队列硬约束：剔除重复 id、把引用挂回 state 活词；已排未来的词绝不留在普通队列
+A.nextDate = '2026-12-20';
+B.nextDate = '2026-12-16';
+const staleA = { id: 1, word: 'display', meaning: '展示', nextDate: '2026-12-16' };
+session.queue = [staleA, A, B, { id: 2, word: 'apple', meaning: '苹果', nextDate: '2026-12-18' }];
+pruneSessionQueue(false);
+assert(session.queue.length === 1 && session.queue[0].id === 2, '普通模式应只保留仍在到期的 B 一条活词');
+assert(session.queue[0] === B, '存活词引用应挂回 state.words');
+A.nextDate = '2026-12-16';
+session.queue = [A, { id: 1, word: 'display', meaning: '展示', nextDate: '2026-12-20' }];
+pruneSessionQueue(true);
+assert(session.queue.length === 1 && session.queue[0] === A, '手动顽固词模式允许保留一条未到期词，但必须去重');
+
 // 4. 页面调用点接线检查：启动/手动会话都先剔除池中词，nextCard 先 prune，answer/studyDone 会 drop
 const must = [
   ['startReview', /retestPrune\\(\\);[\\s\\S]{0,180}queueWithoutRetest\\(b\\.queue\\)/],
   ['startHardReview', /retestPrune\\(\\);[\\s\\S]{0,180}queueWithoutRetest\\(shuffle\\(hard\\)\\)/],
   ['startBatch', /retestPrune\\(\\);[\\s\\S]{0,180}queueWithoutRetest\\(shuffle\\(pool\\)\\)/],
-  ['nextCard', /function nextCard\\(\\) \\{\\s*retestPrune\\(\\)/],
+  ['nextCard', /function nextCard\\(\\) \\{\\s*retestPrune\\(\\);[^\\n]*\\n\\s*pruneSessionQueue\\(!!session\\.allowFuture\\)/],
   ['answer', /const hadOldRetest = retestDrop\\(cur\\);/],
-  ['studyDone', /cur\\.previewAt = todayStr\\(\\);[\\s\\S]{0,120}retestDrop\\(cur\\);/]
+  ['answer-queue-clean', /session\\.queue = \\(session\\.queue \\|\\| \\[\\]\\)\\.filter\\(w => String\\(w\\.id\\) !== String\\(cur\\.id\\)\\)/],
+  ['studyDone', /cur\\.previewAt = todayStr\\(\\);[\\s\\S]{0,120}retestDrop\\(cur\\);/],
+  ['retest-examNow1', /dueNow\\.forEach\\(x => session\\.examIds\\.add\\(String\\(x\\.w\\.id\\)\\)\\)/],
+  ['retest-examNow2', /due\\.forEach\\(w => session\\.examIds\\.add\\(String\\(w\\.id\\)\\)\\)/],
+  ['no-repreview', /const forcedExam = !!\\(session\\.examIds && session\\.examIds\\.has\\(String\\(w\\.id\\)\\)\\);[\\s\\S]{0,160}const preview = !forcedExam && shouldPreview\\(w\\)/],
+  ['hard-mode-flag', /session\\.examIds = new Set\\(\\); session\\.allowFuture = true;/]
 ];
 for (const [name, re] of must) assert(re.test(__FULL), name + ' 缺少去重防护接线');
 
-console.log('通过 4 组：重开恢复不双份、评非“重来”后清池、重复/未来条目 prune、六处调用点接线');
+console.log('通过：恢复不双份、评后清池、队列去重/未来词过滤、重考不重复预习及全部调用点接线');
 `;
 
 const ctx = vm.createContext({ console, Date, JSON, Map, Set, String, Number, Array, Object, Math, RegExp, __FULL: html });
