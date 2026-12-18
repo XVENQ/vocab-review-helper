@@ -540,7 +540,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261218_1603</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261218_2159</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1072,6 +1072,47 @@ try {
     else localStorage.removeItem(KEY + "_done");
   }
 } catch (e) {}
+
+// 本轮结算战报持久化：手机 PWA 切后台被回收/刷新后，本轮评分、用时、掌握词仍能恢复，不能在完成页突然消失
+const ROUND_KEY = KEY + "_round";
+function roundSave() {
+  try {
+    localStorage.setItem(ROUND_KEY, JSON.stringify({
+      date: todayStr(),
+      rr: (session.rr || [0, 0, 0, 0]).map(n => Number(n) || 0),
+      masteredNow: session.masteredNow || [],
+      roundBase: session.roundBase || null,
+      spentMs: Number(session.spentMs) || 0
+    }));
+  } catch (e) {}
+}
+function roundRestore() {
+  try {
+    const o = JSON.parse(localStorage.getItem(ROUND_KEY) || "null");
+    if (!o || o.date !== todayStr()) {
+      if (o) localStorage.removeItem(ROUND_KEY);
+      return false;
+    }
+    const rr = Array.isArray(o.rr) ? o.rr.slice(0, 4).map(n => Number(n) || 0) : [];
+    while (rr.length < 4) rr.push(0);
+    session.rr = rr;
+    session.masteredNow = Array.isArray(o.masteredNow) ? o.masteredNow.filter(x => x && x.word) : [];
+    session.roundBase = o.roundBase && typeof o.roundBase === "object" ? o.roundBase : null;
+    session.spentMs = Number(o.spentMs) || 0;
+    return true;
+  } catch (e) { return false; }
+}
+function roundReset() {
+  session.rr = [0, 0, 0, 0];
+  session.masteredNow = [];
+  session.spentMs = 0;
+  session.roundBase = {
+    mastered: (state.words || []).filter(w => w && w.word && w.word.toLowerCase() !== "bstar" && vocabState(w) === "mastered").length,
+    totalReviews: (state.totalReviews || 0)
+  };
+  roundSave();
+}
+roundRestore();
 
 function newId() { let m = 0; (state.words || []).forEach(w => { m = Math.max(m, Number(w.id) || 0); }); (state.deleted || []).forEach(t => { m = Math.max(m, Number(t.id) || 0); }); return m + 1; }
 
@@ -2396,6 +2437,7 @@ function studyDone() {
     cur.timeMs = (cur.timeMs || 0) + spent;
     addTodayTime(spent);
     session.spentMs += spent;
+    roundSave();
   }
   cur.previewAt = todayStr();     // 今天不再预习，等会儿以考试模式再见
   retestDrop(cur);
@@ -2612,6 +2654,7 @@ function answer(r) {
     session.spentMs += spent;
   }
   rate(cur, r, spent);   // spent=本卡回忆用时，喂给熟练值
+  roundSave();           // 每评一张就落盘本轮战报：切后台/刷新不丢正反馈
   session.queue = (session.queue || []).filter(w => String(w.id) !== String(cur.id));   // 评分后清掉队列中同词的任何重复副本
   const hadOldRetest = retestDrop(cur);
   if (r === 0 && cur.nextDate === todayStr()) {                  // 答错：1–5 分钟后插队重考
@@ -2648,15 +2691,21 @@ function finishReview() {
   localStorage.setItem(KEY + "_done", JSON.stringify({ date: todayStr(), n: session.doneToday }));
   // 顺手说清楚今天还有多少欠账，避免误以为没保存
   const t = todayStr();
-  const left = state.words.filter(w => w.nextDate <= t && reviewable(w)).length;
+  let left = 0;
+  try {
+    const plan = ensureDayPlan();
+    const planIds = new Set((plan && plan.ids) || []);
+    left = state.words.filter(w => planIds.has(w.id) && w.nextDate <= t && reviewable(w)).length;
+  } catch (e) {}
   const el = $("#empty-review");
   if (el) {
     const big = el.querySelector(".big"); if (big) big.textContent = "今天该复习的都做完了";   // 可能被重考等待屏改过
     const tip = left > 0
-      ? ("今天计划的词已过完，还有 " + left + " 张待巩固（评过「重来」或欠账的），刷新页面或点「顽固词」可继续；明天也会自动出现，不会丢。")
+      ? ("今天计划还剩 " + left + " 张待巩固，可刷新页面或点「顽固词」继续；明天也会自动出现，不会丢。")
       : "明天到期时再来。想多过一遍，去「词库」里选批次点「复习这批」。";
     el.querySelector(".tip") ? (el.querySelector(".tip").textContent = tip) : null;
   }
+  roundSave();
   const st = $("#sess-time");
   if (st) st.textContent = "";   // 精简：不再显示本次用时
   renderRoundReport();           // 结算战报
@@ -2669,7 +2718,26 @@ function renderRoundReport() {
   if (!box) return;
   const rr = session.rr || [0, 0, 0, 0];
   const total = rr[0] + rr[1] + rr[2] + rr[3];
-  if (!session.roundBase || total < 5) { box.style.display = "none"; return; }   // 太短的一轮不值得战报
+  const allWords0 = (state.words || []).filter(w => w && w.word && w.word.toLowerCase() !== "bstar");
+  const curMastered0 = allWords0.filter(w => vocabState(w) === "mastered").length;
+  const pct0 = allWords0.length ? Math.round(curMastered0 / allWords0.length * 100) : 0;
+  // 兜底：旧版本没有保存本轮统计时，用今天实际评过的词数给一份简版正反馈，绝不让完成页空着
+  if (!session.roundBase || total < 1) {
+    const ratedToday = allWords0.filter(w => String(w.lastRated || "") === todayStr()).length;
+    if (!ratedToday) { box.style.display = "none"; return; }
+    const stk0 = (state.streak && state.streak.count >= 2)
+      ? '<div class="rr-streak">🔥 连续背词 <b>' + state.streak.count + '</b> 天</div>' : "";
+    box.innerHTML = '<div class="rr">' +
+      '<div class="rr-hero"><div class="rr-n">' + ratedToday + ' 词</div>' +
+      '<div class="rr-u">今日已完成 · 累计复习 ' + (Number(state.totalReviews) || 0) + ' 次</div></div>' +
+      stk0 +
+      '<div class="rr-prog"><div class="rr-bar"><i style="width:' + pct0 + '%"></i></div>' +
+      '<div class="rr-cap">词表总进度：已掌握 ' + curMastered0 + ' / ' + allWords0.length + '（' + pct0 + '%）</div></div>' +
+      '<div class="rr-quote">「今天的努力已经记在进度里，明天继续。」</div>' +
+      '</div>';
+    box.style.display = "";
+    return;
+  }
   const onePass = rr[2] + rr[3];
   const passRate = Math.round(onePass / total * 100);
   const mins = Math.max(1, Math.round(session.spentMs / 60000));
@@ -2726,11 +2794,7 @@ function startReview() {
   if (initial.length === 0 && session.retest.length === 0) { finishReview(); return; }
   session.queue = initial; session.retry = []; session.round = 0;
   session.examIds = new Set(); session.allowFuture = false;
-  session.rr = [0, 0, 0, 0]; session.masteredNow = [];
-  session.roundBase = {
-    mastered: state.words.filter(w => w.word && w.word.toLowerCase() !== "bstar" && vocabState(w) === "mastered").length,
-    totalReviews: (state.totalReviews || 0)
-  };
+  if (!session.rr || !session.roundBase) roundReset();   // 新的一天/新轮次才建基线；重载恢复时保留本轮战报
   session.sentIds = new Set();                 // 句子卡：设置开关控制（精简后默认关）
   if (state.settings && state.settings.sentCard) {
     b.queue.forEach(function (w) { if (Math.random() < 0.33) session.sentIds.add(String(w.id)); });
@@ -2738,7 +2802,6 @@ function startReview() {
   prefetchQueueImages();                               // 开背即热：队列前 12 张词图提前拉（不等 20s 批量预取）
   prefetchQueueAudio();                                // 趁连网把整队发音预取进持久缓存
   lastDoneWord = "";
-  session.spentMs = 0;
   focusReset();                                        // 开新会话 = 新的连续专注段
   $("#empty-review").style.display = "none";
   $("#stage .flashcard").style.display = "flex";
@@ -2757,7 +2820,7 @@ function startHardReview() {
   session.retry = []; session.round = 0;
   session.examIds = new Set(); session.allowFuture = true;   // 手动巩固允许未到期顽固词
   lastDoneWord = "";
-  session.spentMs = 0;
+  roundReset();
   focusReset();
   document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x.dataset.tab === "review"));
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-review"));
@@ -2778,7 +2841,7 @@ function startBatch(name) {
   session.retry = []; session.round = 0;
   session.examIds = new Set(); session.allowFuture = false;
   lastDoneWord = "";
-  session.spentMs = 0;
+  roundReset();
   focusReset();
   document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x.dataset.tab === "review"));
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-review"));
