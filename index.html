@@ -489,6 +489,7 @@
         <div class="big">今天该复习的都做完了</div>
         <div id="round-report" style="display:none"></div>
         <div class="tip">明天到期时再来。想多过一遍，去「词库」里选批次点「复习这批」。</div>
+        <button id="retest-now" type="button" style="display:none">现在开始重考</button>
         <div class="meta" id="sess-time"></div>
       </div>
     </div>
@@ -539,7 +540,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261218_0958</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261218_1603</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -2221,6 +2222,7 @@ function retestDue() {                                    // 入池时在窗口�
 }
 // 重考池持久化：碎片化学习（背几个词就放下手机，后台随时被清理）后，重考节奏原样恢复
 const RETEST_KEY = "cihui_retest_v1";
+const RETEST_TAIL_GAP = 10000;   // 队尾无其他卡可填充间隔时：只留 10 秒短暂停顿，不再干等 1–5 分钟
 function retestSave() {
   try { localStorage.setItem(RETEST_KEY, JSON.stringify({
     date: todayStr(),
@@ -2237,6 +2239,24 @@ function retestRestore() {
       .filter(x => x && idx[String(x.id)])
       .map(x => ({ w: idx[String(x.id)], dueAt: Number(x.dueAt) || Date.now() }));
   } catch (e) {}
+}
+function retestTailDue(now) {
+  // 主队列已空且池中词都未到期：把还差 1–5 分钟的池中条目压缩到短停顿，避免“最后几个词”被迫干等
+  const tailAt = Number(now || Date.now()) + RETEST_TAIL_GAP;
+  let changed = false;
+  (session.retest || []).forEach(x => {
+    if (x && Number(x.dueAt) > tailAt) { x.dueAt = tailAt; changed = true; }
+  });
+  if (changed) retestSave();
+  return changed;
+}
+function retestNow() {
+  // 等待屏「现在开始重考」：跳过剩余冷却，立刻开始
+  if (session.retestTimer) { clearTimeout(session.retestTimer); session.retestTimer = 0; }
+  const now = Date.now();
+  (session.retest || []).forEach(x => { if (x && Number(x.dueAt) > now) x.dueAt = now; });
+  retestSave();
+  if ((session.retest || []).length > 0 && session.queue.length === 0 && cur === null) nextCard();
 }
 function retestPrune() {
   // 池只保留“今天仍需重考”的活词：已评困难/良好/简单（nextDate 到未来）、跨天旧条目或已不存在的条目剔除；
@@ -2336,10 +2356,19 @@ function retestWait() {
   $("#hint").textContent = "";
   const pv0 = $("#c-prev"); if (pv0) { pv0.textContent = ""; pv0.style.display = "none"; }
   $("#empty-review").style.display = "";
-  const big = $("#empty-review .big"); if (big) big.textContent = "重考在排队";
+  const big = $("#empty-review .big");
   const tipEl = $("#empty-review .tip");
-  if (tipEl) tipEl.textContent = "还有 " + session.retest.length + " 个词待重考，最早的约 " +
-    fmtShort(Math.max(1000, earliest - Date.now())) + " 后出现——正好歇一下眼，到点会自动弹出。";
+  const waitMs = Math.max(1000, earliest - Date.now());
+  if (waitMs <= RETEST_TAIL_GAP + 2000) {
+    if (big) big.textContent = "马上开始回忆";
+    if (tipEl) tipEl.textContent = "最后 " + session.retest.length + " 个词刚看完，约 " +
+      fmtDur(waitMs) + "后开始自测——也可以直接点下面按钮开始。";
+  } else {
+    if (big) big.textContent = "重考在排队";
+    if (tipEl) tipEl.textContent = "还有 " + session.retest.length + " 个词待重考，最早的约 " +
+      fmtShort(waitMs) + " 后出现——正好歇一下眼，到点会自动弹出。";
+  }
+  const nowBtn = $("#retest-now"); if (nowBtn) nowBtn.style.display = "";
   const stEl = $("#sess-time"); if (stEl) stEl.textContent = "";
   if (session.retestTimer) clearTimeout(session.retestTimer);
   session.retestTimer = setTimeout(() => {
@@ -2423,7 +2452,7 @@ function nextCard() {
         retestSave();
         session.queue = dueNow.map(x => x.w);
         dueNow.forEach(x => session.examIds.add(String(x.w.id)));   // 池里出来直接考试，不能再走一遍预习
-      } else return retestWait();
+      } else { retestTailDue(Date.now()); return retestWait(); }
     } else {
       // 再看还有没有今天评「重来」/到期的词（dayPlan 内，nextDate 仍停在今天）就继续；
       // 排除池里还挂着的（它们由池按到期时间调度，避免双份）
@@ -2444,6 +2473,9 @@ function nextCard() {
   }
   const w = session.queue.shift();
   cur = w;
+  // 从「重考等待」/「完成页」回来时必须恢复卡片舞台，并关掉等待屏与按钮
+  const erEl = $("#empty-review"); if (erEl) erEl.style.display = "none";
+  const fcEl = $("#stage .flashcard"); if (fcEl) fcEl.style.display = "flex";
   // 词图：优先真实照片（<word>.jpg，Commons 来源），次选 AI 插画（<word>.webp）。
   // 提问阶段不显示图（图会泄露词义，破坏检索练习）；翻面显示答案时才出现；预习模式图与释义同显。
   const wimg = $("#c-img");
@@ -2598,6 +2630,7 @@ function answer(r) {
   nextCard();
   checkBreak();    // 连续学习满阈值：在换卡的间隙弹休息提醒，不打断正在看的卡
 }
+{ const rn = $("#retest-now"); if (rn) rn.onclick = retestNow; }
 function finishReview() {
   cur = null;
   stopHint();
@@ -2611,6 +2644,7 @@ function finishReview() {
   $("#rating").style.display = "none";
   $("#hint").textContent = "";
   $("#empty-review").style.display = "";
+  const rnBtn = $("#retest-now"); if (rnBtn) rnBtn.style.display = "none";
   localStorage.setItem(KEY + "_done", JSON.stringify({ date: todayStr(), n: session.doneToday }));
   // 顺手说清楚今天还有多少欠账，避免误以为没保存
   const t = todayStr();
