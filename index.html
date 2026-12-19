@@ -369,6 +369,53 @@
   /* 导入 */
   .card2{background:var(--card);border:1px solid var(--line2);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px}
   .card2 h3{font-size:15px;margin:0 0 10px}
+  /* 设置：分组 + 可折叠说明（感叹号） */
+  .settings-card{padding:18px 18px 10px}
+  .set-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+  .set-head h3{margin:0}
+  .set-head .msg{margin:0;min-height:0;text-align:right;font-size:12px}
+  .set-group{padding:2px 0 4px}
+  .set-group + .set-group{border-top:1px solid var(--line2);margin-top:2px;padding-top:5px}
+  .set-row{display:flex;align-items:center;justify-content:space-between;column-gap:10px;row-gap:6px;flex-wrap:wrap;padding:9px 0}
+  .set-label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);white-space:nowrap;line-height:1.4}
+  .set-label label[for]{cursor:pointer}
+  .set-info{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink3);
+    font:700 11px/1 system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;flex:none;
+    -webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s,color .12s}
+  .set-info:hover,.set-info.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  html.dark .set-info.on,html.dark .set-info:hover{color:#0f2a22}
+  .set-ctrl{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
+  .settings-card input[type="number"],.settings-card input[type="text"],.settings-card input[type="password"],.settings-card select{
+    font:inherit;font-size:13.5px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:10px;
+    background:var(--bg);color:var(--ink);min-width:0;outline:none;max-width:100%}
+  .settings-card input:focus,.settings-card select:focus{border-color:var(--teal);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 14%,transparent)}
+  .set-num{width:70px;text-align:center;font-variant-numeric:tabular-nums}
+  .settings-card select{flex:0 1 auto;max-width:210px;text-overflow:ellipsis}
+  .settings-card .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:13px;line-height:1;
+    padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);cursor:pointer;
+    white-space:nowrap;user-select:none;transition:border-color .12s,color .12s}
+  .settings-card .btn:hover{border-color:var(--teal);color:var(--teal)}
+  .settings-card #set-save{color:var(--teal);border-color:color-mix(in srgb,var(--teal) 35%,var(--line))}
+  .settings-card .seg button{font-size:12.5px;padding:6px 11px;white-space:nowrap}
+  .set-check{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);cursor:pointer}
+  .set-check input{width:18px;height:18px;margin:0;accent-color:var(--teal)}
+  .spk-line{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+  .spk-line input{flex:1;min-width:70px}
+  .set-row-cloud #cloud-token{flex:1;min-width:0}
+  .cloud-state{flex:1 0 100%;font-size:12px;line-height:1.5;color:var(--ink3);background:var(--bg);border-radius:8px;padding:6px 9px}
+  .cloud-state.on{color:var(--teal)}
+  .set-tip{flex:1 0 100%;font-size:12px;line-height:1.65;color:var(--ink2);background:var(--bg);
+    border:1px solid var(--line2);border-radius:10px;padding:8px 10px}
+  .set-tip b{font-weight:600;color:var(--ink)}
+  .settings-card #spk-msg{margin:4px 0 0;min-height:0;font-size:12px;flex:1 0 100%}
+  .settings-card .msg:empty{display:none}
+  @media (max-width:420px){
+    .settings-card{padding:16px 14px 8px}
+    .set-row{padding:8px 0}
+    .set-label{font-size:13px}
+    .settings-card select{max-width:172px}
+    .settings-card .seg button{padding:6px 9px}
+  }
   textarea{width:100%;min-height:140px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
   .row{display:flex;gap:12px;align-items:center;margin:12px 0;flex-wrap:wrap}
   .row label{font-size:13px;color:var(--ink2)}
@@ -540,7 +587,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261218_2159</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261219_1042</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -639,58 +686,93 @@
       <p class="muted">「每批切分」= 每 N 个词自动分成一批（比如 30 个一批），贴合你每天 30 词的学习节奏。</p>
     </div>
 
-    <div class="card2">
-      <h3>设置</h3>
-      <div class="row">
-        <label>复习上限（0 = 不限）</label>
-        <input id="set-max" type="number" value="40" min="0" max="2000" style="width:70px">
-        <span class="btn" id="set-save">保存设置</span>
+    <div class="card2 settings-card">
+      <div class="set-head">
+        <h3>设置</h3>
         <span class="msg" id="set-msg"></span>
       </div>
-      <p class="muted">改完点「保存设置」，或直接按回车/切走输入框自动保存。保存后会立即按新上限重算今日清单。</p>
-      <div class="row">
-        <label>发音偏好</label>
-        <span class="seg" id="acc-seg" style="display:none"><button data-acc="us" class="on">美式</button></span>
-        <span class="muted" style="font-size:12px">只影响音频；卡片上的音标固定为英式 DJ</span>
+
+      <div class="set-group">
+        <div class="set-row">
+          <div class="set-label">
+            <label for="set-max">每日复习上限</label>
+            <button class="set-info" type="button" aria-label="复习上限说明" aria-expanded="false">!</button>
+          </div>
+          <div class="set-ctrl">
+            <input id="set-max" type="number" value="40" min="0" max="2000" class="set-num">
+            <span class="btn" id="set-save">保存</span>
+          </div>
+          <div class="set-tip" hidden>0 = 不限。修改后点「保存」，或按回车 / 切走输入框会自动保存，并立即按新上限重算今日清单。</div>
+        </div>
+        <div class="set-row">
+          <div class="set-label">
+            <label for="set-preview">生词预习</label>
+            <button class="set-info" type="button" aria-label="生词预习说明" aria-expanded="false">!</button>
+          </div>
+          <div class="set-ctrl">
+            <select id="set-preview">
+              <option value="hard">顽固词先看再考</option>
+              <option value="all">所有词先看再考</option>
+              <option value="off">关闭，直接考</option>
+            </select>
+          </div>
+          <div class="set-tip" hidden>「顽固词」= 近期错 ≥2 次的词先看一遍再考；「所有词」= 每天第一次都先看；「关闭」= 直接考。</div>
+        </div>
+        <div class="set-row">
+          <div class="set-label">
+            <label for="set-sentcard">句子卡</label>
+            <button class="set-info" type="button" aria-label="句子卡说明" aria-expanded="false">!</button>
+          </div>
+          <div class="set-ctrl">
+            <label class="set-check"><input id="set-sentcard" type="checkbox"><span>开启</span></label>
+          </div>
+          <div class="set-tip" hidden>开启后约 1/3 的复习卡会变成「例句挖空猜单词」；默认关闭，基础词熟了再开。</div>
+        </div>
       </div>
-      <div class="row">
-        <label>外观主题</label>
-        <span class="seg" id="theme-seg"><button data-theme="auto" class="on">跟随系统</button><button data-theme="light">浅色</button><button data-theme="dark">深色</button></span>
-        <span class="muted" style="font-size:12px">手机系统暗色时自动切换；手动选择后固定</span>
+
+      <div class="set-group">
+        <div class="set-row">
+          <div class="set-label">
+            <span>外观主题</span>
+            <button class="set-info" type="button" aria-label="外观主题说明" aria-expanded="false">!</button>
+          </div>
+          <div class="set-ctrl">
+            <span class="seg" id="theme-seg"><button data-theme="auto" class="on">跟随系统</button><button data-theme="light">浅色</button><button data-theme="dark">深色</button></span>
+          </div>
+          <div class="set-tip" hidden>手机系统是暗色时自动切换；手动选择后固定，不再跟随系统。</div>
+        </div>
+        <div class="set-row">
+          <div class="set-label">
+            <label for="spk-test">发音试听</label>
+            <button class="set-info" type="button" aria-label="发音试听说明" aria-expanded="false">!</button>
+          </div>
+          <div class="set-ctrl">
+            <div class="spk-line">
+              <input id="spk-test" type="text" placeholder="输入英文单词" autocomplete="off">
+              <button class="btn" id="spk-uk" type="button">英式</button>
+              <button class="btn" id="spk-us" type="button">美式</button>
+            </div>
+            <span class="msg" id="spk-msg"></span>
+          </div>
+          <div class="set-tip" hidden>音频来自有道词典发音接口（dict.youdao.com/dictvoice，无需 Key）；取不到时自动改用系统本地语音，失败会在提示里说明。卡片上的音标固定为英式 DJ。</div>
+        </div>
+        <span id="acc-seg" style="display:none"><button data-acc="us" class="on">美式</button></span>
       </div>
-      <div class="row">
-        <label>云端同步</label>
-        <input id="cloud-token" type="password" placeholder="GitHub token（fine-grained，仅勾选 vocab-review-helper 的 Contents 读写）"
-               style="flex:1;min-width:0;font-size:12px;padding:6px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink)">
-        <button class="btn" id="cloud-token-save" style="font-size:12px;padding:6px 10px">保存</button>
+
+      <div class="set-group">
+        <div class="set-row set-row-cloud">
+          <div class="set-label">
+            <label for="cloud-token">云端同步</label>
+            <button class="set-info" type="button" aria-label="云端同步说明" aria-expanded="false">!</button>
+          </div>
+          <div class="set-ctrl">
+            <input id="cloud-token" type="password" placeholder="粘贴 GitHub token" autocomplete="off">
+            <button class="btn" id="cloud-token-save" type="button">保存</button>
+          </div>
+          <div class="cloud-state" id="cloud-state">配置后可在任何网络下同步进度</div>
+          <div class="set-tip" hidden>只需 fine-grained token 对 <b>vocab-review-helper</b> 仓库的 <b>Contents 读写</b> 权限。保存后可在任何网络下同步进度（手机 ↔ GitHub ↔ 电脑）。</div>
+        </div>
       </div>
-      <div class="row" style="margin-top:-6px">
-        <label></label>
-        <span class="muted" style="font-size:12px" id="cloud-state">配置后可在任何网络下同步进度（手机 ↔ GitHub ↔ 电脑）</span>
-      </div>
-      <div class="row">
-        <label>生词预习</label>
-        <select id="set-preview">
-          <option value="hard">顽固词（近期错 ≥2 次）先看一遍再考</option>
-          <option value="all">所有词每天第一次都先看一遍</option>
-          <option value="off">关闭，直接考</option>
-        </select>
-      </div>
-      <div class="row">
-        <label>句子卡</label>
-        <label class="muted" style="display:flex;align-items:center;gap:6px;font-size:13px">
-          <input id="set-sentcard" type="checkbox">
-          <span>开启后约 1/3 的复习卡变为「例句挖空猜单词」（默认关——基础词熟了再开）</span>
-        </label>
-      </div>
-      <div class="row">
-        <label>试听</label>
-        <input id="spk-test" placeholder="输入英文单词，回车发音" style="width:190px">
-        <span class="btn" id="spk-uk">英式</span>
-        <span class="btn" id="spk-us">美式</span>
-        <span class="msg" id="spk-msg"></span>
-      </div>
-      <p class="muted">音频来自<b>有道词典发音接口</b>（`dict.youdao.com/dictvoice`，无需 Key）；取不到时自动改用系统本地语音，失败会在提示里说明。</p>
     </div>
 
     <div class="card2">
@@ -3256,10 +3338,32 @@ $("#theme-seg").addEventListener("click", e => {
 });
 function renderCloudState() {
   const el = document.getElementById("cloud-state");
-  if (el) el.textContent = cloudToken()
-    ? "已配置（" + cloudToken().slice(0, 8) + "…）——任何网络下自动同步进度"
-    : "未配置：只能拉取云端内容；配置 token 后手机背的进度也能推上云";
+  if (!el) return;
+  const tok = cloudToken();
+  el.textContent = tok
+    ? "已配置（" + tok.slice(0, 8) + "…）· 任何网络自动同步"
+    : "未配置 · 仅拉取云端，不能推送进度";
+  el.classList.toggle("on", !!tok);
 }
+(function () {
+  const card = document.querySelector(".settings-card");
+  if (!card) return;
+  card.addEventListener("click", e => {
+    const btn = e.target.closest(".set-info");
+    if (!btn) return;
+    const row = btn.closest(".set-row");
+    const tip = row && row.querySelector(".set-tip");
+    if (!tip) return;
+    const opening = tip.hidden;
+    card.querySelectorAll(".set-tip").forEach(t => { t.hidden = true; });
+    card.querySelectorAll(".set-info").forEach(b => { b.classList.remove("on"); b.setAttribute("aria-expanded", "false"); });
+    if (opening) {
+      tip.hidden = false;
+      btn.classList.add("on");
+      btn.setAttribute("aria-expanded", "true");
+    }
+  });
+})();
 (function () {
   const inp = document.getElementById("cloud-token"), btn = document.getElementById("cloud-token-save");
   if (inp) inp.value = cloudToken();
