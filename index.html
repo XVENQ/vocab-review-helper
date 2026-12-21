@@ -493,9 +493,48 @@
     #show-answer{background:var(--card)}
   }
   .app{padding-bottom:96px}                     /* 给固定按钮栏留出空间 */
+  /* 手机导航紧凑：5 个标签一行放下，避免换行白占高度 */
+  nav{gap:2px;margin:8px 0 8px}
+  nav button{padding:8px 10px;font-size:14px;white-space:nowrap}
 }
 @media (hover:none){
   .wordline .delbtn{color:var(--ink3)}
+}
+/* —— 预习卡一屏模式：一次性展示图/词/释义/例句/助记/按钮，收紧图高与间距，尽量一屏看完不上下滑 —— */
+body.is-preview .app{padding-bottom:14px}
+body.is-preview .rev-top{margin:2px 0 8px}
+body.is-preview .stage .hint{margin-bottom:6px;font-size:12.5px}
+body.is-preview .flashcard.preview{padding:10px 16px 8px;min-height:0;border-radius:22px}
+body.is-preview .flashcard.preview .hifreq{position:static;transform:none;left:auto;top:auto;margin:0 0 1px}
+body.is-preview .flashcard.preview .hifreq .freq-badge{padding:2px 7px 2px 5px;font-size:10.5px;letter-spacing:.04em;gap:2px}
+body.is-preview .flashcard.preview .hifreq .freq-badge svg{width:9px;height:9px}
+body.is-preview .flashcard.preview .card-img{max-width:min(100%,320px);max-height:clamp(112px,23dvh,185px);margin:0 auto 8px;border-radius:12px}
+body.is-preview .flashcard.preview .w{font-size:clamp(30px,8.4vw,38px);line-height:1.1}
+body.is-preview .flashcard.preview .phonline{margin-top:2px;gap:5px}
+body.is-preview .flashcard.preview .phon{font-size:14px}
+body.is-preview .flashcard.preview .spk{font-size:18px;padding:4px 8px;border-radius:9px;min-width:34px;min-height:32px}
+body.is-preview .flashcard.preview .hardtag{font-size:11.5px;margin-top:2px}
+body.is-preview .flashcard.preview .m{font-size:14.5px;margin-top:7px;line-height:1.5}
+body.is-preview .flashcard.preview .m > div{margin-top:4px !important;font-size:12.5px !important;line-height:1.45 !important}
+body.is-preview .flashcard.preview .colloc-box{margin-top:4px !important;padding:5px 8px 6px !important;border-radius:9px}
+body.is-preview .flashcard.preview .colloc-title{margin-bottom:2px;font-size:10px}
+body.is-preview .flashcard.preview .colloc-list{gap:2px}
+body.is-preview .flashcard.preview .colloc-en{font-size:12px}
+body.is-preview .flashcard.preview .colloc-zh{font-size:11px}
+body.is-preview .flashcard.preview .hintbox{margin-top:5px;padding:3px 7px 4px;font-size:11px;line-height:1.45}
+body.is-preview .flashcard.preview .hintbox .hint-line{margin:1px 0}
+body.is-preview .flashcard.preview .hintbox b{font-size:10px;margin-right:3px}
+body.is-preview .flashcard.preview .studybar{margin-top:6px;gap:2px}
+body.is-preview .flashcard.preview .studybar .btn{padding:4px 14px;font-size:13.5px;border-radius:10px}
+body.is-preview .flashcard.preview .studyhint{font-size:10.5px}
+body.is-preview .prevword{margin-top:4px;font-size:11.5px;line-height:15px;min-height:15px}
+body.is-preview .footer{display:none}
+@media (max-height:700px){
+  /* 矮屏再收一档：保证图、词、释义、例句、助记、按钮仍能一屏收入 */
+  body.is-preview .flashcard.preview .card-img{max-height:clamp(96px,20dvh,160px)}
+  body.is-preview .flashcard.preview .m{margin-top:5px}
+  body.is-preview .flashcard.preview .hintbox{margin-top:4px}
+  body.is-preview .flashcard.preview .studybar{margin-top:4px}
 }
 </style>
 </head>
@@ -599,7 +638,7 @@
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261221_1231</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261221_1253</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -2503,6 +2542,8 @@ function retestWait() {
   cur = null; stopHint(); timerReset(); focusPause();     // 等待空档不计入连续学习时长
   const earliest = Math.min.apply(null, session.retest.map(x => x.dueAt));
   $("#stage .flashcard").style.display = "none";
+  document.body.classList.remove("is-preview");
+  $("#card").classList.remove("preview");
   $("#rating").style.display = "none";
   $("#hint").textContent = "";
   const pv0 = $("#c-prev"); if (pv0) { pv0.textContent = ""; pv0.style.display = "none"; }
@@ -2715,6 +2756,8 @@ function nextCard() {
   const saBtn = $("#show-answer"); if (saBtn) saBtn.style.display = preview ? "none" : "block";
   $("#c-study").style.display = preview ? "" : "none";
   $("#card").classList.toggle("revealed", preview);
+  $("#card").classList.toggle("preview", preview);              // 预习态紧凑一屏布局
+  document.body.classList.toggle("is-preview", preview);
   const leftN = session.queue.length + session.retest.length + 1;  // 含当前这张与重考池
   $("#hint").textContent = (isSent ? "句子卡 · " : preview ? "预习 · " : "复习 · ") + "还剩 " + leftN + " 张" +
     (session.retest.length > 0 ? "（含 " + session.retest.length + " 张稍后重考）" : "");
@@ -2803,6 +2846,8 @@ function finishReview() {
   const pv0 = $("#c-prev");
   if (pv0) { pv0.textContent = ""; pv0.style.display = "none"; }
   $("#stage .flashcard").style.display = "none";
+  document.body.classList.remove("is-preview");
+  $("#card").classList.remove("preview");
   $("#rating").style.display = "none";
   $("#hint").textContent = "";
   $("#empty-review").style.display = "";
