@@ -17,6 +17,13 @@ const rb = html.indexOf('function startReview() {', ra);
 assert(ra > 0 && rb > ra, '找不到 renderRoundReport');
 const reportCode = html.slice(ra, rb);
 
+// 2b) 高频徽标真实助手（renderRoundReport 的掌握词会调用 isHighFreq / freqBadgeHtml）
+const ha = html.indexOf('function isHighFreq(');
+const hb = html.indexOf('// 派生词回退', ha);
+assert(ha > 0 && hb > ha, '找不到 isHighFreq / freqBadgeHtml');
+const hfCode = html.slice(ha, hb);
+const escFn = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
 function makeEnv() {
   const store = new Map();
   const localStorage = {
@@ -32,12 +39,14 @@ function makeEnv() {
     console, Date, JSON, Math, Number, String, Array, Object, RegExp, Set, Map,
     localStorage, state, session, box,
     KEY: 'beici',
+    esc: escFn,
+    HIGH_FREQ_SET: new Set(['alpha']),   // 测试基准：alpha 视为高频词，其余普通词
     todayStr: () => today,
     setToday: v => { today = v; },
     vocabState: w => w && w.prof >= 75 ? 'mastered' : 'learning',
     $: sel => sel === '#round-report' ? box : null
   });
-  vm.runInContext(roundCode + '\n' + reportCode, ctx);
+  vm.runInContext(hfCode + '\n' + roundCode + '\n' + reportCode, ctx);
   return { ctx, store, state, session, box };
 }
 
@@ -82,6 +91,7 @@ function makeEnv() {
   assert(box.innerHTML.includes('5 词'), '战报应显示 5 词');
   assert(box.innerHTML.includes('一遍过率 60%'), '战报应显示一遍过率 60%，实际=' + box.innerHTML.slice(0, 200));
   assert(box.innerHTML.includes('本轮 1 个词升级为已掌握'), '战报应显示新掌握里程碑');
+  assert(box.innerHTML.includes('freq-badge') && box.innerHTML.includes('高频'), '战报里高频掌握词应带统一高频徽标，实际=' + box.innerHTML.slice(0, 400));
 }
 
 // 4. 跨天：旧日期轮次应作废，不脏新一天的战报
