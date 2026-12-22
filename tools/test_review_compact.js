@@ -13,8 +13,8 @@ assert(html.includes('document.body.classList.toggle("is-preview", preview);'), 
 const start = html.indexOf('/* —— 复习卡：占满屏幕');
 const css = html.slice(start, html.indexOf('</style>', start));
 assert(start > 0 && css.length > 1200, '找不到复习卡占满屏幕样式块');
-assert(css.includes('body.is-review .app{height:100vh;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;padding:10px 12px 20px}'),
-  '复习态应让 .app 以 100dvh 的弹性列布局占满视口，避免整页滚动');
+assert(css.includes('body.is-review .app{height:100vh;height:100dvh;height:var(--rvh,100dvh);display:flex;flex-direction:column;box-sizing:border-box;padding:10px 12px 20px}'),
+  '复习态应让 .app 以 100dvh 的弹性列布局占满视口，并接受 --rvh 实测高度兜底，避免整页滚动');
 assert(css.includes('body.is-review .panel.on#p-review{flex:1;display:flex;flex-direction:column;min-height:0}'), '复习面板应弹性填满');
 assert(css.includes('body.is-review .stage{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:0}'), '舞台应弹性填满');
 assert(css.includes('body.is-review .flashcard{flex:1 1 auto;width:100%;min-height:0;padding:20px 18px 22px;border-radius:24px;justify-content:safe center;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}'),
@@ -64,7 +64,15 @@ assert(css.includes('body.is-review .flashcard.dense .card-media.on{height:clamp
 
 // 6. 固定底栏留白 + 矮屏降档
 const mq480 = css.slice(css.indexOf('@media (max-width:480px){'));
-assert(mq480.includes('body.is-review .app{padding:10px 12px calc(76px + env(safe-area-inset-bottom))}'), '手机端底部留白应等于固定底栏高度');
+assert(mq480.includes('body.is-review .app{padding:10px 12px calc(var(--rbh, 84px) + 8px)}'),
+  '手机端底部留白应跟随 JS 实测的固定底栏高度（--rbh），不再依赖 env() 在 calc 里的兼容性');
+assert(html.includes('function syncReviewViewport()'), '应有实测底栏与可视高度的 syncReviewViewport');
+assert(html.includes('["rating", "show-answer"].forEach'), 'syncReviewViewport 应同时量评分栏与显示答案按钮');
+assert(html.includes('root.style.setProperty("--rbh", Math.ceil(bh) + "px")'), '应按底栏实测高度写 --rbh');
+assert(html.includes('root.style.setProperty("--rvh", Math.ceil(hpx) + "px")'), '应按可视高度写 --rvh');
+assert((html.match(/syncReviewViewport\(\);/g) || []).length >= 2, 'nextCard 与 reveal 都应刷新底栏高度');
+assert(html.includes('window.addEventListener("resize", syncReviewViewport)'), 'resize 时应重新量底栏高度');
+assert(!/env\(safe-area-inset-bottom\)/.test(html), 'env() 均应带 0px 兜底，避免整条 padding 失效');
 assert(html.includes('.rating{position:fixed') && html.includes('#show-answer{position:fixed'), '评分栏与显示答案仍固定在屏幕底部');
 assert(css.includes('@media (max-height:700px){') && css.includes('body.is-review .flashcard .card-media.on{height:clamp(120px,30dvh,250px)}'),
   '矮屏应有图区降档');

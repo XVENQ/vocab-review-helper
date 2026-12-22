@@ -337,7 +337,7 @@
   .reader.fs-1{--rd-fs:21.5px}
   .reader.fs-2{--rd-fs:24px}
   .rd-bar{flex:none;position:relative;z-index:2;display:flex;align-items:center;gap:8px;
-    padding:calc(8px + env(safe-area-inset-top)) 14px 8px;
+    padding:calc(8px + env(safe-area-inset-top, 0px)) 14px 8px;
     background:var(--bg);background:color-mix(in srgb,var(--bg) 86%,transparent);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
   .rd-back{flex:none;border:none;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);
@@ -351,7 +351,7 @@
   .rd-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden;pointer-events:none}
   .rd-progress i{display:block;height:100%;width:0;background:var(--teal);border-radius:0 2px 2px 0;transition:width .12s linear}
   .rd-scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-  .rd-article{max-width:680px;margin:0 auto;padding:34px 26px calc(64px + env(safe-area-inset-bottom))}
+  .rd-article{max-width:680px;margin:0 auto;padding:34px 26px calc(64px + env(safe-area-inset-bottom, 0px))}
   .rd-crumb{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:12.5px;color:var(--ink3);margin-bottom:14px}
   .rd-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,7vw,40px);line-height:1.2;
     letter-spacing:-.012em;font-weight:700;margin:0 0 12px;color:var(--ink);overflow-wrap:break-word}
@@ -392,7 +392,7 @@
     .reader.fs-2{--rd-fs:22.5px}
     .rd-bar{gap:4px;padding-left:10px;padding-right:10px}
     .rd-back{font-size:13.5px;padding:8px 6px}
-    .rd-article{padding:24px 22px calc(56px + env(safe-area-inset-bottom))}
+    .rd-article{padding:24px 22px calc(56px + env(safe-area-inset-bottom, 0px))}
     .rd-meta{margin-bottom:22px;padding-bottom:15px}
     .rd-lvnote{margin:-10px 0 20px;font-size:11.5px;padding:5px 9px}
     .rd-body{line-height:1.95}
@@ -401,7 +401,7 @@
   .wd-mask{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.3);display:none;align-items:flex-end;justify-content:center}
   .wd-mask.open{display:flex}
   .wd-sheet{width:100%;max-width:560px;max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line2);
-    border-radius:22px 22px 0 0;padding:16px 20px calc(18px + env(safe-area-inset-bottom));
+    border-radius:22px 22px 0 0;padding:16px 20px calc(18px + env(safe-area-inset-bottom, 0px));
     box-shadow:0 -12px 40px rgba(0,0,0,.22);animation:wdUp .18s ease}
   @keyframes wdUp{from{transform:translateY(16px);opacity:.4}to{transform:none;opacity:1}}
   .wd-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
@@ -513,7 +513,7 @@
   #show-answer:active{transform:scale(.99)}
   html.dark #show-answer{color:#0f2a22}
 @media (display-mode:standalone){
-  .app{padding-top:calc(10px + env(safe-area-inset-top))}
+  .app{padding-top:calc(10px + env(safe-area-inset-top, 0px))}
 }
 @media (max-width:480px){
   .stats{grid-template-columns:repeat(2,1fr)}
@@ -522,7 +522,7 @@
   /* 评分栏固定在屏幕底部：翻面立刻可见，不用滑动找按钮（手机上原布局在折叠线以下） */
   /* 毛玻璃底：不背单词式的轻盈浮层；不支持 backdrop-filter 时回退实色 */
   .rating{position:fixed;left:0;right:0;bottom:0;z-index:60;max-width:none;margin:0;
-    gap:6px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+    gap:6px;padding:10px 10px;padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px));
     background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-top:1px solid var(--line2);
     box-shadow:0 -6px 20px rgba(0,0,0,.08)}
@@ -535,7 +535,7 @@
   .rating button .k{display:none}               /* 触屏没有键盘，快捷键提示无意义 */
   /* 未翻面：底栏是全宽「显示答案」主按钮（同款毛玻璃） */
   #show-answer{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;max-width:none;border-radius:0;
-    padding:16px;font-size:17px;
+    padding:16px 16px calc(16px + env(safe-area-inset-bottom, 0px));font-size:17px;
     background:rgba(255,255,255,.88);color:var(--teal);box-shadow:0 -6px 20px rgba(0,0,0,.08);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   html.dark #show-answer{background:rgba(30,33,39,.88);color:var(--teal)}
@@ -587,7 +587,7 @@ body.is-preview .footer{display:none}
   body.is-preview .flashcard.preview .studybar{margin-top:4px}
 }
 /* —— 复习卡：占满屏幕的沉浸布局（卡片撑满剩余高度，图区弹性伸缩，任意比例图片都不冲出屏幕） —— */
-body.is-review .app{height:100vh;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;padding:10px 12px 20px}
+body.is-review .app{height:100vh;height:100dvh;height:var(--rvh,100dvh);display:flex;flex-direction:column;box-sizing:border-box;padding:10px 12px 20px}
 body.is-review .panel.on#p-review{flex:1;display:flex;flex-direction:column;min-height:0}
 body.is-review .rev-top{margin:2px 0 10px}
 body.is-review .stage{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:0}
@@ -637,8 +637,8 @@ body.is-review .flashcard.dense .colloc-zh{font-size:11.5px}
 body.is-review .stage .rating{width:100%}
 body.is-review .prevword{flex:none;width:100%;max-width:640px;margin:5px auto 0;font-size:12px;line-height:16px;min-height:16px}
 @media (max-width:480px){
-  /* 固定底栏（评分 / 显示答案）约 73px：留出等高下边距，卡片与「刚过」提示刚好停在底栏上方 */
-  body.is-review .app{padding:10px 12px calc(76px + env(safe-area-inset-bottom))}
+  /* 固定底栏（评分 / 显示答案）实测高度写入 --rbh（见 syncReviewViewport）：动态留白，任何机型都不会被底栏挡住 */
+  body.is-review .app{padding:10px 12px calc(var(--rbh, 84px) + 8px)}
 }
 @media (max-height:700px){
   /* 矮屏再收一档：字号间距略收，图区高度上限降低，保证最重的词也不出屏 */
@@ -753,7 +753,7 @@ body.is-review .prevword{flex:none;width:100%;max-width:640px;margin:5px auto 0;
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261222_1515</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261222_1529</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -3051,6 +3051,25 @@ function nextCard() {
   timerStart();
   startHint(w);
   $("#card").focus();
+  syncReviewViewport();
+}
+// 复习卡整屏适配：把「真实可视高度」和「底部固定栏实测高度」写进 CSS 变量，
+// 不依赖 env(safe-area-inset-*) 与 dvh 在不同浏览器/机型上的表现差异（真机曾出现底栏压住卡片底部）。
+function syncReviewViewport() {
+  const root = document.documentElement;
+  const vv = window.visualViewport;
+  const hpx = (vv && vv.height) || window.innerHeight || 0;
+  if (hpx > 0) root.style.setProperty("--rvh", Math.ceil(hpx) + "px");
+  let bh = 0;
+  ["rating", "show-answer"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const cs = getComputedStyle(el);
+    if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") return;
+    const r = el.getBoundingClientRect();
+    if (r.height > bh) bh = r.height;
+  });
+  if (bh > 0) root.style.setProperty("--rbh", Math.ceil(bh) + "px");
 }
 function reveal() {
   if (!cur || $("#card").classList.contains("revealed")) return;
@@ -3083,6 +3102,7 @@ function reveal() {
     if (isHighFreq(cur)) { const hfEl = $("#c-hf"); if (hfEl) hfEl.style.display = ""; }   // 句子卡揭晓答案后补显高频徽标
     $("#c-phon").textContent = cur.phonetic || lookupPhonetic(cur.word);
   }
+  syncReviewViewport();          // 翻面后底栏从「显示答案」换成评分栏，高度变了，重新量一次
 }
 function answer(r) {
   if (!cur || session.preview) return;
@@ -3622,6 +3642,11 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   if (b.dataset.tab === "vocab") renderVocab();
   if (b.dataset.tab === "lib") renderImgProgress();
 });
+
+// 视口/地址栏/工具栏变化后重新量底栏与可视高度（防底栏压住卡片）
+window.addEventListener("resize", syncReviewViewport);
+window.addEventListener("orientationchange", () => setTimeout(syncReviewViewport, 120));
+if (window.visualViewport) window.visualViewport.addEventListener("resize", syncReviewViewport);
 
 $("#card").onclick = reveal;
 $("#show-answer").onclick = reveal;
