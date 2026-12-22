@@ -20,6 +20,7 @@ assert(!/object-fit:\s*cover/.test(rule), '.card-img 仍为 cover 裁切');
 // 无图时隐藏、加载失败隐藏、有图显示的原交互保留
 assert(html.includes('wimg.onerror = function ()'), '缺少图片加载失败兜底');
 assert(html.includes('wimg.onload = showIfVisible'), '缺少图片加载成功后按翻面状态显示');
-assert(html.includes('else { wimg.onerror = null; wimg.style.display = "none"; wimg.removeAttribute("src"); }'), '缺图失败隐藏逻辑丢失');
+assert(html.includes('else { wimg.onerror = null; setCardImg(false); wimg.removeAttribute("src"); }'), '缺图失败隐藏逻辑丢失');
+assert(html.includes('function setCardImg(on) {') && html.includes('<div class="card-media" id="c-media">'), '词图应经 setCardImg 同步自适应图区');
 
 console.log('通过：卡片图片按原比例完整展示（contain / auto / 最大宽高约束），无固定裁切');

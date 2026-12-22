@@ -83,6 +83,8 @@
     padding:52px 40px;cursor:pointer;user-select:none;margin:0 auto;max-width:640px;
   }
   .flashcard .w{font-size:clamp(40px,10vw,56px);font-weight:700;letter-spacing:-.02em;line-height:1.12}
+  .card-media{display:none}
+  .card-media.on{display:contents}
   .card-img{width:auto;height:auto;max-width:min(100%,440px);max-height:min(46vh,360px);
     object-fit:contain;object-position:center;border-radius:14px;
     margin:0 auto 16px;display:block;background:rgba(0,0,0,.03);border:1px solid var(--line2)}
@@ -584,43 +586,70 @@ body.is-preview .footer{display:none}
   body.is-preview .flashcard.preview .hintbox{margin-top:4px}
   body.is-preview .flashcard.preview .studybar{margin-top:4px}
 }
-/* —— 复习卡一屏模式：正反面统一收紧（内边距/字阶/图高/搭配/例句/评分栏留白），翻面后尽量一屏看完不上下滑 —— */
-body.is-review .app{padding-bottom:8px}
-body.is-review nav{margin-bottom:6px}
-body.is-review .rev-top{margin:0 0 6px}
-body.is-review .stage .hint{margin-bottom:4px;font-size:12.5px}
-body.is-review .flashcard{padding:8px 16px 8px;min-height:clamp(240px,44dvh,360px);border-radius:22px}
-body.is-review .flashcard .hifreq{position:static;transform:none;left:auto;top:auto;margin:0 0 2px}
-body.is-review .flashcard .hifreq .freq-badge{padding:2px 7px 2px 5px;font-size:10.5px;letter-spacing:.04em;gap:2px}
-body.is-review .flashcard .hifreq .freq-badge svg{width:9px;height:9px}
-body.is-review .flashcard .card-img{max-width:min(100%,320px);max-height:clamp(88px,18dvh,160px);margin:0 auto 5px;border-radius:12px}
-body.is-review .flashcard .w{font-size:clamp(32px,9vw,40px);line-height:1.05}
-body.is-review .flashcard .phonline{margin-top:2px;gap:5px}
-body.is-review .flashcard .phon{font-size:14px}
-body.is-review .flashcard .spk{font-size:18px;padding:3px 8px;border-radius:9px;min-width:34px;min-height:28px}
-body.is-review .flashcard .hardtag{font-size:11.5px;margin-top:1px}
-body.is-review .flashcard .tap{font-size:12px;margin-top:10px}
-body.is-review .flashcard .card-sent{font-size:15px;line-height:1.65;padding:2px 4px;margin-bottom:8px}
-body.is-review .flashcard .card-sent .sent-zh{font-size:12px;margin-top:3px}
-body.is-review .flashcard .m{font-size:14.5px;margin-top:4px;line-height:1.45}
-body.is-review .flashcard .m > div{margin-top:3px !important;font-size:12.5px !important;line-height:1.4 !important;text-align:left}
-body.is-review .flashcard .m > div[style] > div{margin-top:1px !important;font-size:11px !important;line-height:1.38 !important}
-body.is-review .flashcard .colloc-box{margin-top:3px !important;padding:4px 8px 5px !important;border-radius:9px}
-body.is-review .flashcard .colloc-title{margin-bottom:1px;font-size:10px}
-body.is-review .flashcard .colloc-list{gap:2px}
-body.is-review .flashcard .colloc-en{font-size:12px}
-body.is-review .flashcard .colloc-zh{font-size:11px}
-body.is-review .prevword{margin-top:3px;font-size:11.5px;line-height:15px;min-height:15px}
+/* —— 复习卡：占满屏幕的沉浸布局（卡片撑满剩余高度，图区弹性伸缩，任意比例图片都不冲出屏幕） —— */
+body.is-review .app{height:100vh;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;padding:10px 12px 20px}
+body.is-review .panel.on#p-review{flex:1;display:flex;flex-direction:column;min-height:0}
+body.is-review .rev-top{margin:2px 0 10px}
+body.is-review .stage{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:0}
+body.is-review .stage .hint{margin-bottom:8px;font-size:13px}
 body.is-review .footer{display:none}
+body.is-review .flashcard{flex:1 1 auto;width:100%;min-height:0;padding:20px 18px 22px;border-radius:24px;justify-content:safe center;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+body.is-review .flashcard::-webkit-scrollbar{display:none}
+body.is-review .flashcard .hifreq{position:static;transform:none;left:auto;top:auto;flex:none;margin:0 0 8px}
+body.is-review .flashcard .hifreq .freq-badge{padding:3px 9px 3px 7px;font-size:11.5px;letter-spacing:.04em;gap:4px}
+body.is-review .flashcard .hifreq .freq-badge svg{width:10px;height:10px}
+/* 图区：按屏高取舒适高度，但可被压缩（flex-shrink）；内容再多只会压小图区，不会把卡片顶出屏幕；超高/超宽图都按 contain 完整收进图区 */
+body.is-review .flashcard .card-media.on{display:block;position:relative;flex:0 1 auto;width:100%;height:clamp(132px,34dvh,320px);min-height:0;margin:0 0 8px}
+body.is-review .flashcard .card-media .card-img{position:absolute;top:0;right:0;bottom:0;left:0;margin:auto;width:auto;height:auto;
+  max-width:100%;max-height:100%;object-fit:contain;object-position:center;border-radius:14px}
+body.is-review .flashcard .w{flex:none;font-size:clamp(40px,11vw,56px);line-height:1.1}
+body.is-review .flashcard .phonline{flex:none;margin-top:6px;gap:8px}
+body.is-review .flashcard .phon{font-size:16px}
+body.is-review .flashcard .spk{font-size:20px;padding:6px 10px;border-radius:11px;min-width:42px;min-height:40px}
+body.is-review .flashcard .hardtag{flex:none;font-size:12px;margin-top:5px}
+body.is-review .flashcard .tap{flex:none;font-size:13px;margin-top:14px}
+body.is-review .flashcard .card-sent{flex:none;font-size:16px;line-height:1.7;padding:2px 4px;margin-bottom:12px}
+body.is-review .flashcard .card-sent .sent-zh{font-size:13px;margin-top:4px}
+body.is-review .flashcard .m{flex:none;font-size:17px;margin-top:12px;line-height:1.68;max-width:560px}
+body.is-review .flashcard .m > div{margin-top:9px !important;font-size:14px !important;line-height:1.55 !important;text-align:left}
+body.is-review .flashcard .m > div[style] > div{margin-top:3px !important;font-size:12.5px !important;line-height:1.45 !important}
+body.is-review .flashcard .colloc-box{margin-top:10px !important;padding:8px 11px 9px !important;border-radius:11px}
+body.is-review .flashcard .colloc-title{margin-bottom:4px;font-size:10.5px}
+body.is-review .flashcard .colloc-list{gap:3px}
+body.is-review .flashcard .colloc-en{font-size:13.5px}
+body.is-review .flashcard .colloc-zh{font-size:12.5px}
+/* 重词卡（多义/多搭配/长例句）：字阶与间距略收一档，让图区仍留得下可见高度 */
+body.is-review .flashcard.dense{padding:16px 16px 18px}
+body.is-review .flashcard.dense .w{font-size:clamp(34px,9.5vw,46px)}
+body.is-review .flashcard.dense .phonline{margin-top:4px}
+body.is-review .flashcard.dense .phon{font-size:14.5px}
+body.is-review .flashcard.dense .spk{font-size:18px;padding:4px 8px;min-width:36px;min-height:34px}
+body.is-review .flashcard.dense .hardtag{margin-top:3px}
+body.is-review .flashcard.dense .card-media.on{height:clamp(112px,24dvh,220px);margin-bottom:6px}
+body.is-review .flashcard.dense .m{font-size:15px;margin-top:8px;line-height:1.55}
+body.is-review .flashcard.dense .m > div{margin-top:6px !important;font-size:13px !important;line-height:1.45 !important}
+body.is-review .flashcard.dense .m > div[style] > div{margin-top:2px !important;font-size:12px !important;line-height:1.4 !important}
+body.is-review .flashcard.dense .colloc-box{margin-top:7px !important;padding:6px 9px 7px !important}
+body.is-review .flashcard.dense .colloc-title{margin-bottom:2px}
+body.is-review .flashcard.dense .colloc-list{gap:2px}
+body.is-review .flashcard.dense .colloc-en{font-size:12.5px}
+body.is-review .flashcard.dense .colloc-zh{font-size:11.5px}
+body.is-review .stage .rating{width:100%}
+body.is-review .prevword{flex:none;width:100%;max-width:640px;margin:5px auto 0;font-size:12px;line-height:16px;min-height:16px}
 @media (max-width:480px){
-  /* 固定评分栏约 73px：内容刚好收在栏上方时不产生滚动；超长时也能滚到栏上方而不被遮住 */
-  body.is-review .app{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+  /* 固定底栏（评分 / 显示答案）约 73px：留出等高下边距，卡片与「刚过」提示刚好停在底栏上方 */
+  body.is-review .app{padding:10px 12px calc(76px + env(safe-area-inset-bottom))}
 }
 @media (max-height:700px){
-  /* 矮屏再收一档：图高、释义与提示间距继续压缩 */
-  body.is-review .flashcard .card-img{max-height:clamp(76px,15dvh,120px)}
-  body.is-review .flashcard .m{margin-top:3px}
-  body.is-review .flashcard .tap{margin-top:6px}
+  /* 矮屏再收一档：字号间距略收，图区高度上限降低，保证最重的词也不出屏 */
+  body.is-review .flashcard{padding:16px 16px 18px}
+  body.is-review .flashcard .w{font-size:clamp(34px,9.6vw,46px)}
+  body.is-review .flashcard .m{font-size:16px;margin-top:9px}
+  body.is-review .flashcard .m > div{margin-top:7px !important;font-size:13.5px !important}
+  body.is-review .flashcard .card-media.on{height:clamp(120px,30dvh,250px)}
+  body.is-review .flashcard.dense .m{font-size:14px}
+  body.is-review .flashcard.dense .m > div{margin-top:5px !important;font-size:12.5px !important}
+  body.is-review .flashcard.dense .card-media.on{height:clamp(100px,20dvh,180px)}
 }
 </style>
 </head>
@@ -649,7 +678,7 @@ body.is-review .footer{display:none}
         <div class="cardtime" id="c-time"></div>
         <div class="card-sent" id="c-sent" style="display:none"></div>
         <div class="hifreq" id="c-hf" style="display:none"></div>
-        <img id="c-img" class="card-img" alt="" style="display:none">
+        <div class="card-media" id="c-media"><img id="c-img" class="card-img" alt="" style="display:none"></div>
         <div class="w" id="c-word"></div>
         <div class="phonline" id="c-phonline"><span class="phon" id="c-phon"></span><span class="spk" id="c-spk" title="播放发音（快捷键 P）">🔊</span></div>
         <div class="hardtag" id="c-tag"></div>
@@ -724,7 +753,7 @@ body.is-review .footer{display:none}
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261221_2014</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261222_1515</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -2870,6 +2899,12 @@ function wordFormInSent(sent, word) {          // 在句子里找单词（含常
   }
   return null;
 }
+// 词图显隐：同步图片与外层自适应图区（复习卡里图区参与弹性伸缩，避免超高/超宽图把卡片顶出屏幕）
+function setCardImg(on) {
+  const img = $("#c-img"), box = $("#c-media");
+  if (img) img.style.display = on ? "block" : "none";
+  if (box) box.classList.toggle("on", !!on);
+}
 function nextCard() {
   retestPrune();                                          // 先清掉已评到未来/重复的池条目，防止已掌握词再次被塞回
   pruneSessionQueue(!!session.allowFuture);               // 正常复习再兜底：去掉重复副本与已排到未来的旧词
@@ -2911,17 +2946,17 @@ function nextCard() {
   // 提问阶段不显示图（图会泄露词义，破坏检索练习）；翻面显示答案时才出现；预习模式图与释义同显。
   const wimg = $("#c-img");
   if (wimg) {
-    wimg.style.display = "none";
+    setCardImg(false);
     const inList = !WORDS_IMG.length || WORDS_IMG.indexOf(String(w.word).toLowerCase()) >= 0;   // 清单外=无图词：直接跳过（避免 404 请求 + 破损图标）
     if (!inList) {
       wimg.onerror = null; wimg.onload = null; wimg.removeAttribute("src");
     } else {
-      const showIfVisible = () => { if (preview || $("#card").classList.contains("revealed")) wimg.style.display = "block"; };
+      const showIfVisible = () => { if (preview || $("#card").classList.contains("revealed")) setCardImg(true); };
       const isJpgOnly = WORDS_JPG_ONLY.indexOf(String(w.word).toLowerCase()) >= 0;
       const webpUrl = wordImgUrl(w.word, ".webp"), jpgUrl = wordImgUrl(w.word, ".jpg");
       wimg.onerror = function () {
         if (!isJpgOnly && /\.webp(?:\?|$)/.test(wimg.src)) { wimg.src = jpgUrl; }   // webp 缺才回退 jpg
-        else { wimg.onerror = null; wimg.style.display = "none"; wimg.removeAttribute("src"); }
+        else { wimg.onerror = null; setCardImg(false); wimg.removeAttribute("src"); }
       };
       wimg.onload = showIfVisible;
       wimg.src = isJpgOnly ? jpgUrl : webpUrl;   // 仅 jpg 词直取 jpg（消除 webp 404 回退链）
@@ -2979,6 +3014,12 @@ function nextCard() {
           (exZh ? '<div style="font-size:13px;color:var(--ink3);margin-top:3px">' + esc(normZh(exZh)) + '</div>' : "") + '</div>' : "") +
     extraHtml +
     (w.note ? '<div style="margin-top:6px;font-size:13px;color:var(--amber)">备注：' + esc(w.note) + '</div>' : "");
+  // 重词卡（例句之外还有又义/备注等多块内容）：启用紧凑一档的字阶，避免把图区挤到看不清
+  (function () {
+    const meanEl = $("#c-mean");
+    const blocks = meanEl ? Array.prototype.filter.call(meanEl.children, n => n.tagName === "DIV" && n.hasAttribute("style")).length : 0;
+    $("#card").classList.toggle("dense", blocks >= 2);
+  })();
   $("#c-mean").style.display = preview ? "" : "none";
   $("#c-tap").style.display = preview ? "none" : "";
   $("#c-tap").textContent = isSent ? "凭语境想出横线处的单词 · 点击卡片 对答案" : "点击卡片或按空格 显示释义";
@@ -3020,9 +3061,9 @@ function reveal() {
   const wimg = $("#c-img");
   if (wimg) {
     const src = wimg.getAttribute("src");
-    if (!src) wimg.style.display = "none";                        // 无图词：保持隐藏
-    else if (wimg.complete && wimg.naturalWidth === 0) wimg.style.display = "none";   // 加载失败：不露破损图标
-    else wimg.style.display = "block";                            // 有图或加载中：显示占位，onload 填充
+    if (!src) setCardImg(false);                                  // 无图词：保持隐藏
+    else if (wimg.complete && wimg.naturalWidth === 0) setCardImg(false);   // 加载失败：不露破损图标
+    else setCardImg(true);                                        // 有图或加载中：显示占位，onload 填充
   }
   const saBtn = $("#show-answer"); if (saBtn) saBtn.style.display = "none";
   $("#rating").style.display = "grid";

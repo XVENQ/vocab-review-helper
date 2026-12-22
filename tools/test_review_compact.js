@@ -9,51 +9,74 @@ assert(html.includes('document.body.classList.toggle("is-review", !preview);'), 
 assert((html.match(/document\.body\.classList\.remove\("is-review"\);/g) || []).length >= 2, 'finishReview 与 retestWait 都应清掉 is-review');
 assert(html.includes('document.body.classList.toggle("is-preview", preview);'), '预习态 is-preview 切换保持不变');
 
-// 2. 一屏布局核心：正反面统一收紧
-const start = html.indexOf('/* —— 复习卡一屏模式');
+// 2. 复习卡占满屏幕的高度链：app 定高 100dvh → 面板/舞台弹性 → 卡片 flex:1 撑满剩余高度
+const start = html.indexOf('/* —— 复习卡：占满屏幕');
 const css = html.slice(start, html.indexOf('</style>', start));
-assert(css.length > 800, '找不到复习一屏样式块');
-assert(css.includes('body.is-review .app{padding-bottom:8px}'), '复习态应减小默认底部留白');
-assert(css.includes('body.is-review nav{margin-bottom:6px}'), '复习态应收紧导航与进度条之间的间距');
-assert(css.includes('body.is-review .rev-top{margin:0 0 6px}'), '复习态进度条应贴紧导航');
-assert(css.includes('body.is-review .stage .hint{margin-bottom:4px;font-size:12.5px}'), '复习态顶部提示应缩小并收紧');
-assert(css.includes('body.is-review .flashcard{padding:8px 16px 8px;min-height:clamp(240px,44dvh,360px);border-radius:22px}'), '复习卡应取消 380 固定最小高度、内边距收紧且正反面同高自适应');
-assert(css.includes('body.is-review .flashcard .w{font-size:clamp(32px,9vw,40px);line-height:1.05}'), '复习卡词头字号应收紧');
-assert(css.includes('body.is-review .flashcard .phonline{margin-top:2px;gap:5px}'), '音标行间距应收紧');
-assert(css.includes('body.is-review .flashcard .phon{font-size:14px}'), '音标字号应收紧');
-assert(css.includes('body.is-review .flashcard .spk{font-size:18px;padding:3px 8px;border-radius:9px;min-width:34px;min-height:28px}'), '发音按钮应收紧');
-assert(css.includes('body.is-review .flashcard .hardtag{font-size:11.5px;margin-top:1px}'), '顽固词标签应收紧');
-assert(css.includes('body.is-review .flashcard .tap{font-size:12px;margin-top:10px}'), '翻面提示应收紧');
-assert(css.includes('body.is-review .flashcard .card-sent{font-size:15px;line-height:1.65;padding:2px 4px;margin-bottom:8px}'), '句子卡题干应收紧');
-assert(css.includes('body.is-review .flashcard .card-sent .sent-zh{font-size:12px;margin-top:3px}'), '句子卡译文应收紧');
-assert(css.includes('body.is-review .flashcard .m{font-size:14.5px;margin-top:4px;line-height:1.45}'), '释义区字阶与间距应压缩');
-assert(css.includes('body.is-review .flashcard .m > div{margin-top:3px !important;font-size:12.5px !important;line-height:1.4 !important;text-align:left}'), '释义内例句/又义/备注块应统一收紧并左对齐');
-assert(css.includes('body.is-review .flashcard .m > div[style] > div{margin-top:1px !important;font-size:11px !important;line-height:1.38 !important}'), '例句中文译文应同步缩小');
-assert(css.includes('body.is-review .flashcard .colloc-box{margin-top:3px !important;padding:4px 8px 5px !important;border-radius:9px}'), '固定搭配框应压缩');
-assert(css.includes('body.is-review .flashcard .colloc-en{font-size:12px}') && css.includes('body.is-review .flashcard .colloc-zh{font-size:11px}'), '搭配中英字号应压缩');
-assert(css.includes('body.is-review .prevword{margin-top:3px;font-size:11.5px;line-height:15px;min-height:15px}'), '刚过提示应压缩');
-
-// 3. 词图仍完整展示：仅按 dvh 限高，保持 contain 不裁切
-assert(css.includes('body.is-review .flashcard .card-img{max-width:min(100%,320px);max-height:clamp(88px,18dvh,160px);margin:0 auto 5px;border-radius:12px}'), '复习卡词图应按 dvh 限高');
-assert(html.includes('object-fit:contain'), '词图仍保持完整展示（object-fit:contain）');
-assert(css.includes('@media (max-height:700px){') && css.includes('body.is-review .flashcard .card-img{max-height:clamp(76px,15dvh,120px)}'), '矮屏应有更紧一档的图高与间距');
-
-// 4. 高频徽标回到文档流（正反面都不压住收紧后的图片/单词）
-assert(css.includes('body.is-review .flashcard .hifreq{position:static;transform:none;left:auto;top:auto;margin:0 0 2px}'), '复习态高频徽标应回到文档流');
-assert(css.includes('body.is-review .flashcard .hifreq .freq-badge{padding:2px 7px 2px 5px;font-size:10.5px'), '复习态高频徽标应缩小');
-
-// 5. 固定评分栏留白：手机端 app 底部留白等于评分栏高度，内容刚好收在栏上方时零滚动；超长时也能滚到栏上方
-const mq480Start = css.indexOf('@media (max-width:480px){');
-assert(mq480Start > 0, '复习紧凑块内应有 ≤480px 媒体查询');
-const mq480 = css.slice(mq480Start, css.indexOf('@media (max-height:700px){', mq480Start));
-assert(mq480.includes('body.is-review .app{padding-bottom:calc(74px + env(safe-area-inset-bottom))}'), '手机端复习态底部留白应等于固定评分栏高度');
-assert(html.includes('.rating{position:fixed'), '评分栏仍固定屏幕底部，翻面可见');
-assert(html.includes('#show-answer{position:fixed'), '未翻面时「显示答案」仍固定屏幕底部');
-
-// 6. 页脚技术说明在复习时收起，离开复习（完成/等待/预习）恢复
+assert(start > 0 && css.length > 1200, '找不到复习卡占满屏幕样式块');
+assert(css.includes('body.is-review .app{height:100vh;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;padding:10px 12px 20px}'),
+  '复习态应让 .app 以 100dvh 的弹性列布局占满视口，避免整页滚动');
+assert(css.includes('body.is-review .panel.on#p-review{flex:1;display:flex;flex-direction:column;min-height:0}'), '复习面板应弹性填满');
+assert(css.includes('body.is-review .stage{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:0}'), '舞台应弹性填满');
+assert(css.includes('body.is-review .flashcard{flex:1 1 auto;width:100%;min-height:0;padding:20px 18px 22px;border-radius:24px;justify-content:safe center;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}'),
+  '卡片应撑满舞台剩余高度、留白放宽，并在极窄小屏时安全居中（内容超出只卡内滚动，不外溢）');
+assert(css.includes('body.is-review .flashcard::-webkit-scrollbar{display:none}'), '卡内滚动条应隐藏');
+assert(css.includes('body.is-review .flashcard.dense .card-media.on{height:clamp(100px,20dvh,180px)}'),
+  '矮屏+重词卡应再降一档图区基准，减少卡内滚动出现');
 assert(css.includes('body.is-review .footer{display:none}'), '复习态应隐藏页脚说明');
+assert(css.includes('body.is-review .stage .rating{width:100%}'), '桌面端评分栏应撑满卡片等宽');
+assert(css.includes('body.is-review .prevword{flex:none;width:100%;max-width:640px;margin:5px auto 0;font-size:12px;line-height:16px;min-height:16px}'),
+  '「刚过」提示应保持整行宽度且不再压缩');
 
-// 7. 原有交互不变：翻面/评分/预习按钮逻辑仍在
+// 3. 图区自适应：可收缩（flex-shrink），超高/超宽图都受图区约束，绝不顶出卡片
+assert(html.includes('<div class="card-media" id="c-media"><img id="c-img" class="card-img" alt="" style="display:none"></div>'),
+  '词图应包在一层自适应图区 .card-media 中');
+assert(html.includes('.card-media{display:none}') && html.includes('.card-media.on{display:contents}'),
+  '基础样式：图区默认隐藏，.on 时 display:contents 保持预习态原布局');
+assert(css.includes('body.is-review .flashcard .card-media.on{display:block;position:relative;flex:0 1 auto;width:100%;height:clamp(132px,34dvh,320px);min-height:0;margin:0 0 8px}'),
+  '复习态图区应占屏高比例且允许 flex 压缩（min-height:0）');
+assert(css.includes('body.is-review .flashcard .card-media .card-img{position:absolute;top:0;right:0;bottom:0;left:0;margin:auto;width:auto;height:auto;'), '图区图片应绝对居中且保持原比例');
+assert(css.includes('max-width:100%;max-height:100%;object-fit:contain;object-position:center;border-radius:14px}'),
+  '图片最大宽高同时受图区约束、contain 完整展示，超高/超宽图都不会溢出');
+assert(html.includes('function setCardImg(on) {'), '应有统一的词图显隐 helper');
+assert(html.includes('if (img) img.style.display = on ? "block" : "none";') && html.includes('if (box) box.classList.toggle("on", !!on);'),
+  'setCardImg 应同时切换图片与图区');
+assert(!/wimg\.style\.display/.test(html), '不应再有绕过图区直接改图片 display 的旧代码');
+assert((html.match(/setCardImg\((true|false)\)/g) || []).length >= 5, '加载成功/失败、翻面、换卡等路径都应走 setCardImg');
+
+// 4. 字体与间距回到舒适档（不再像上一版那样全面压小）
+assert(css.includes('body.is-review .flashcard .w{flex:none;font-size:clamp(40px,11vw,56px);line-height:1.1}'), '单词字号应回到 40–56px');
+assert(css.includes('body.is-review .flashcard .phon{font-size:16px}') && css.includes('body.is-review .flashcard .spk{font-size:20px;padding:6px 10px;border-radius:11px;min-width:42px;min-height:40px}'),
+  '音标与发音按钮应回到舒适尺寸');
+assert(css.includes('body.is-review .flashcard .m{flex:none;font-size:17px;margin-top:12px;line-height:1.68;max-width:560px}'), '释义字号与行距应更宽松');
+assert(css.includes('body.is-review .flashcard .m > div{margin-top:9px !important;font-size:14px !important;line-height:1.55 !important;text-align:left}'),
+  '例句/又义块间距与字号应放宽并左对齐');
+assert(css.includes('body.is-review .flashcard .colloc-box{margin-top:10px !important;padding:8px 11px 9px !important;border-radius:11px}'), '搭配框应恢复舒适内边距');
+assert(css.includes('body.is-review .flashcard .colloc-en{font-size:13.5px}') && css.includes('body.is-review .flashcard .colloc-zh{font-size:12.5px}'), '搭配中英字号应恢复');
+assert(css.includes('body.is-review .flashcard .tap{flex:none;font-size:13px;margin-top:14px}'), '翻面提示间距应恢复');
+assert(css.includes('body.is-review .flashcard .card-sent{flex:none;font-size:16px;line-height:1.7;padding:2px 4px;margin-bottom:12px}'), '句子卡题干应恢复');
+assert(css.includes('body.is-review .flashcard .hifreq{position:static;transform:none;left:auto;top:auto;flex:none;margin:0 0 8px}'), '高频徽标保持文档流内不遮挡');
+assert(css.includes('body.is-review .flashcard .hifreq .freq-badge{padding:3px 9px 3px 7px;font-size:11.5px;letter-spacing:.04em;gap:4px}'), '高频徽标应恢复可见尺寸');
+
+// 5. 重词卡（多义/多搭配/长例句）自动收一档，避免把图区挤没
+assert(html.includes('$("#card").classList.toggle("dense", blocks >= 2);'), '应按释义块数量为重词卡打 dense 类');
+assert(css.includes('body.is-review .flashcard.dense .m{font-size:15px;margin-top:8px;line-height:1.55}'), '重词卡字阶应略收一档');
+assert(css.includes('body.is-review .flashcard.dense .card-media.on{height:clamp(112px,24dvh,220px);margin-bottom:6px}'), '重词卡图区基准高度应收低（但弹性收缩仍生效）');
+
+// 6. 固定底栏留白 + 矮屏降档
+const mq480 = css.slice(css.indexOf('@media (max-width:480px){'));
+assert(mq480.includes('body.is-review .app{padding:10px 12px calc(76px + env(safe-area-inset-bottom))}'), '手机端底部留白应等于固定底栏高度');
+assert(html.includes('.rating{position:fixed') && html.includes('#show-answer{position:fixed'), '评分栏与显示答案仍固定在屏幕底部');
+assert(css.includes('@media (max-height:700px){') && css.includes('body.is-review .flashcard .card-media.on{height:clamp(120px,30dvh,250px)}'),
+  '矮屏应有图区降档');
+assert(css.includes('body.is-review .flashcard.dense .card-media.on{height:clamp(100px,20dvh,180px)}'), '矮屏+重词卡应再降一档图区基准');
+
+// 7. 预习态布局不受影响（is-preview 规则原样保留）
+assert(html.includes('/* —— 预习卡一屏模式'), '预习卡一屏样式块应保留');
+assert(html.includes('body.is-preview .flashcard.preview .card-media') === false, '预习态不应被 .card-media 覆盖样式污染');
+assert(html.includes('body.is-preview .flashcard.preview .card-img{max-width:min(100%,320px);max-height:clamp(112px,23dvh,185px);margin:0 auto 8px;border-radius:12px}'),
+  '预习卡词图规则应保持原样');
+
+// 8. 原有交互不变：翻面/评分/预习按钮逻辑仍在
 assert(html.includes('$("#card").classList.toggle("revealed", preview);'), '预习卡翻面逻辑不变');
 assert(html.includes('$("#card").classList.add("revealed");'), '复习卡点击翻面逻辑不变');
 assert(html.includes('$("#c-mean").style.display = "";'), '翻面显示释义逻辑不变');
@@ -61,4 +84,4 @@ assert(html.includes('$("#rating").style.display = "grid";'), '翻面显示评�
 assert(html.includes('$("#c-study").style.display = preview ? "" : "none";'), '预习按钮显隐逻辑不变');
 assert(html.includes('$("#card").classList.toggle("preview", preview);'), '预习态预览类切换不变');
 
-console.log('通过：复习卡一屏模式（is-review 同步与清理、正反面字阶/图高/搭配/例句/提示压缩、徽标流内化、页脚收起、固定评分栏留白、交互不变）');
+console.log('通过：复习卡占满屏幕布局（100dvh 弹性高度链、图区自适应收缩、超高/超宽图 contain 不溢出、舒适字阶、重词卡降档、底栏留白、预习态不受影响、交互不变）');
