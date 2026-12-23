@@ -31,7 +31,7 @@ assert(css.includes('body.is-review .prevword{flex:none;width:100%;max-width:640
 assert(html.includes('<div class="card-media" id="c-media"><img id="c-img" class="card-img" alt="" style="display:none"></div>'),
   '词图应包在一层自适应图区 .card-media 中');
 assert(html.includes('.card-media{display:none}') && html.includes('.card-media.on{display:contents}'),
-  '基础样式：图区默认隐藏，.on 时 display:contents 保持预习态原布局');
+  '基础样式：图区默认隐藏，.on 时 display:contents（无预览/复习态时按流内排）');
 assert(css.includes('body.is-review .flashcard .card-media.on{display:block;position:relative;flex:0 1 auto;width:100%;height:clamp(132px,34dvh,320px);min-height:0;margin:0 0 8px}'),
   '复习态图区应占屏高比例且允许 flex 压缩（min-height:0）');
 assert(css.includes('body.is-review .flashcard .card-media .card-img{position:absolute;top:0;right:0;bottom:0;left:0;margin:auto;width:auto;height:auto;'), '图区图片应绝对居中且保持原比例');
@@ -78,11 +78,14 @@ assert(css.includes('@media (max-height:700px){') && css.includes('body.is-revie
   '矮屏应有图区降档');
 assert(css.includes('body.is-review .flashcard.dense .card-media.on{height:clamp(100px,20dvh,180px)}'), '矮屏+重词卡应再降一档图区基准');
 
-// 7. 预习态布局不受影响（is-preview 规则原样保留）
-assert(html.includes('/* —— 预习卡一屏模式'), '预习卡一屏样式块应保留');
-assert(html.includes('body.is-preview .flashcard.preview .card-media') === false, '预习态不应被 .card-media 覆盖样式污染');
-assert(html.includes('body.is-preview .flashcard.preview .card-img{max-width:min(100%,320px);max-height:clamp(112px,23dvh,185px);margin:0 auto 8px;border-radius:12px}'),
-  '预习卡词图规则应保持原样');
+// 7. 预习态有自己的占满屏幕块（与复习块彼此独立、互不污染）
+assert(html.includes('/* —— 预习卡：占满屏幕的沉浸布局'), '预习卡占满屏幕样式块应存在');
+const pvStart = html.indexOf('/* —— 预习卡：占满屏幕的沉浸布局');
+const pvBlock = html.slice(pvStart, start);
+assert(pvStart > 0 && pvBlock.length > 800, '预习样式块应位于复习块之前且完整');
+assert(pvBlock.includes('body.is-preview .flashcard.preview{flex:1 1 auto;width:100%;min-height:0;'), '预习卡应独立撑满剩余高度');
+assert(pvBlock.includes('body.is-preview .flashcard.preview .card-media.on{display:block;position:relative;flex:1 1 auto;'), '预习图区应独立弹性伸缩');
+assert(!pvBlock.includes('body.is-review'), '预习块不应包含 is-review 规则（避免串样式）');
 
 // 8. 原有交互不变：翻面/评分/预习按钮逻辑仍在
 assert(html.includes('$("#card").classList.toggle("revealed", preview);'), '预习卡翻面逻辑不变');
