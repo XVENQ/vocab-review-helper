@@ -198,5 +198,25 @@ const W = (id, word, extra) => Object.assign({ id: id, word: word, meaning: "n. 
   eq("T21c 不改原数组", due[0].word === "cat");
 })();
 
+// T22 助记字段跨端合并保留：进度较新但无 mn 的一侧获胜时，也要带上另一侧的 mn
+(() => {
+  const local = W(1, "apple", { mt: 5000, step: 4 });                 // 本机进度新，但无 mn（旧版本数据）
+  const server = W(1, "apple", { mt: 1000, step: 1, mn: "an apple a day 一天一个苹果 → 苹果" });
+  const r = mergeWords([local], [server], [], []);
+  eq("T22a 进度新侧胜仍保留 mn", r.words[0].step === 4 && r.words[0].mn === server.mn);
+  const r2 = mergeWords([server], [local], [], []);
+  eq("T22b 反向互相同样保留 mn", r2.words[0].mn === server.mn);
+  const r3 = mergeWords(r.words, [local], [], []);
+  eq("T22c 保留 mn 后仍幂等", JSON.stringify(r3) === JSON.stringify(r));
+})();
+
+// T23 词条已各自有 mn：取获胜一侧的 mn（不混拼）
+(() => {
+  const a = W(1, "apple", { mt: 10, mn: "old 旧助记 → 苹果" });
+  const b = W(1, "apple", { mt: 99, mn: "new 新助记 → 苹果" });
+  const r = mergeWords([a], [b], [], []);
+  eq("T23 双方都有 mn 取新侧", r.words[0].mn === "new 新助记 → 苹果");
+})();
+
 console.log("\n通过 %d / %d", pass, pass + fail);
 process.exit(fail ? 1 : 0);

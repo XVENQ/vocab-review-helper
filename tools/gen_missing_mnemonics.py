@@ -120,10 +120,11 @@ def main():
         raise SystemExit("找不到 HINT_MN")
     hint = json.loads(m.group(1))
     words = [w for w in read_json(DATA)["words"] if clean(w.get("meaning"))]
-    todo = [w for w in words if w["word"].lower() not in hint]
+    # 以词条自身的 mn 字段为准：空 mn 的词才需要生成（页面 HINT_MN 的旧兜底不算已有助记）
     done = read_json(RESULT) if os.path.exists(RESULT) else {}
-    todo = [w for w in todo if w["word"].lower() not in done]
-    print("有效词 %d | 已有 %d | 待生成 %d" % (len(words), len(hint), len(todo)), flush=True)
+    todo = [w for w in words if not clean(w.get("mn")) and w["word"].lower() not in done]
+    print("有效词 %d | 词条已有mn %d | 生成档已有 %d | 待生成 %d" %
+          (len(words), len([w for w in words if clean(w.get("mn"))]), len(done), len(todo)), flush=True)
     if not todo:
         return
     key = load_key()

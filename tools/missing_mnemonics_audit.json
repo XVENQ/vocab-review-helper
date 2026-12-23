@@ -1181,5 +1181,1376 @@
  },
  "education": {
   "ok": true
+ },
+ "clash": {
+  "ok": true
+ },
+ "crash": {
+  "ok": true
+ },
+ "smash": {
+  "ok": true
+ },
+ "ashamed": {
+  "ok": true
+ },
+ "shame": {
+  "ok": true
+ },
+ "cash": {
+  "ok": true
+ },
+ "flash": {
+  "ok": true
+ },
+ "uneasy": {
+  "ok": true
+ },
+ "dash": {
+  "ok": true
+ },
+ "rush": {
+  "ok": true
+ },
+ "thrust": {
+  "ok": true
+ },
+ "trust": {
+  "ok": true
+ },
+ "plunge": {
+  "ok": true
+ },
+ "dive": {
+  "ok": true
+ },
+ "drown": {
+  "ok": true
+ },
+ "ash": {
+  "ok": true
+ },
+ "nonsense": {
+  "ok": true
+ },
+ "tense": {
+  "ok": true
+ },
+ "intense": {
+  "ok": true
+ },
+ "intensive": {
+  "ok": true
+ },
+ "intensively": {
+  "ok": true
+ },
+ "sturdy": {
+  "ok": true
+ },
+ "stand": {
+  "ok": true
+ },
+ "steady": {
+  "ok": true
+ },
+ "ease": {
+  "ok": true
+ },
+ "relax": {
+  "ok": true
+ },
+ "upset": {
+  "ok": true
+ },
+ "up-to-date": {
+  "ok": true
+ },
+ "sense": {
+  "ok": true
+ },
+ "sensitive": {
+  "ok": true
+ },
+ "sensible": {
+  "ok": true
+ },
+ "commonsense": {
+  "ok": true
+ },
+ "stable": {
+  "ok": true
+ },
+ "stability": {
+  "ok": true
+ },
+ "establish": {
+  "ok": true
+ },
+ "establishment": {
+  "ok": true
+ },
+ "found": {
+  "ok": true
+ },
+ "foundation": {
+  "ok": true
+ },
+ "construction": {
+  "ok": true
+ },
+ "fountain": {
+  "ok": true
+ },
+ "mountain": {
+  "ok": true
+ },
+ "mount": {
+  "ok": true
+ },
+ "amount": {
+  "ok": true
+ },
+ "beg": {
+  "ok": true
+ },
+ "beggar": {
+  "ok": true
+ },
+ "bold": {
+  "ok": true
+ },
+ "bald": {
+  "ok": true
+ },
+ "ball": {
+  "ok": true
+ },
+ "exact": {
+  "ok": true
+ },
+ "exactly": {
+  "ok": true
+ },
+ "precise": {
+  "ok": true
+ },
+ "precisely": {
+  "ok": true
+ },
+ "react": {
+  "ok": true
+ },
+ "reaction": {
+  "ok": true
+ },
+ "reactor": {
+  "ok": true
+ },
+ "behave": {
+  "ok": true
+ },
+ "act": {
+  "ok": true
+ },
+ "action": {
+  "ok": true
+ },
+ "active": {
+  "ok": true
+ },
+ "activity": {
+  "ok": true
+ },
+ "actor": {
+  "ok": true
+ },
+ "actress": {
+  "ok": true
+ },
+ "actual": {
+  "ok": true
+ },
+ "actually": {
+  "ok": true
+ },
+ "behavior": {
+  "ok": true
+ },
+ "able": {
+  "ok": true
+ },
+ "ability": {
+  "ok": true
+ },
+ "enable": {
+  "ok": true
+ },
+ "cable": {
+  "ok": true
+ },
+ "capacity": {
+  "ok": true
+ },
+ "capital": {
+  "ok": true
+ },
+ "capture": {
+  "ok": true
+ },
+ "escape": {
+  "ok": true
+ },
+ "avoid": {
+  "ok": true
+ },
+ "labor": {
+  "ok": true
+ },
+ "sweat": {
+  "ok": true
+ },
+ "sweet": {
+  "ok": true
+ },
+ "sweater": {
+  "ok": true
+ },
+ "salt": {
+  "ok": true
+ },
+ "sugar": {
+  "ok": true
+ },
+ "calm": {
+  "ok": true
+ },
+ "mature": {
+  "ok": true
+ },
+ "immature": {
+  "ok": true
+ },
+ "item": {
+  "ok": true
+ },
+ "champion": {
+  "ok": true
+ },
+ "camp": {
+  "ok": true
+ },
+ "campaign": {
+  "ok": true
+ },
+ "campus": {
+  "ok": true
+ },
+ "tent": {
+  "ok": true
+ },
+ "content": {
+  "ok": true
+ },
+ "satisfy": {
+  "ok": true
+ },
+ "satisfactory": {
+  "ok": true
+ },
+ "satisfaction": {
+  "ok": true
+ },
+ "classic": {
+  "ok": true
+ },
+ "classical": {
+  "ok": true
+ },
+ "classify": {
+  "ok": true
+ },
+ "clarify": {
+  "ok": true
+ },
+ "clarification": {
+  "ok": true
+ },
+ "clarity": {
+  "ok": true
+ },
+ "officer": {
+  "ok": true
+ },
+ "official": {
+  "ok": true
+ },
+ "combine": {
+  "ok": true
+ },
+ "combination": {
+  "ok": true
+ },
+ "connect": {
+  "ok": true
+ },
+ "connection": {
+  "ok": true
+ },
+ "link": {
+  "ok": true
+ },
+ "join": {
+  "ok": true
+ },
+ "joint": {
+  "ok": true
+ },
+ "loose": {
+  "ok": true
+ },
+ "loosen": {
+  "ok": true
+ },
+ "code": {
+  "ok": true
+ },
+ "communicate": {
+  "ok": true
+ },
+ "communication": {
+  "ok": true
+ },
+ "mutual": {
+  "ok": true
+ },
+ "community": {
+  "ok": true
+ },
+ "barber": {
+  "ok": true
+ },
+ "beard": {
+  "ok": true
+ },
+ "rear": {
+  "ok": true
+ },
+ "tear": {
+  "ok": true
+ },
+ "bathe": {
+  "ok": true
+ },
+ "basin": {
+  "ok": true
+ },
+ "shower": {
+  "ok": true
+ },
+ "basis": {
+  "ok": true
+ },
+ "basic": {
+  "ok": true
+ },
+ "basically": {
+  "ok": true
+ },
+ "backward": {
+  "ok": true
+ },
+ "inward": {
+  "ok": true
+ },
+ "outward": {
+  "ok": true
+ },
+ "undertake": {
+  "ok": true
+ },
+ "cast": {
+  "ok": true
+ },
+ "forth": {
+  "ok": true
+ },
+ "forecast": {
+  "ok": true
+ },
+ "forehead": {
+  "ok": true
+ },
+ "ahead": {
+  "ok": true
+ },
+ "shoulder": {
+  "ok": true
+ },
+ "abroad": {
+  "ok": true
+ },
+ "outdoors": {
+  "ok": true
+ },
+ "indoors": {
+  "ok": true
+ },
+ "nearby": {
+  "ok": true
+ },
+ "nearly": {
+  "ok": true
+ },
+ "beneath": {
+  "ok": true
+ },
+ "underneath": {
+  "ok": true
+ },
+ "lower": {
+  "ok": true
+ },
+ "undergo": {
+  "ok": true
+ },
+ "broad": {
+  "ok": true
+ },
+ "road": {
+  "ok": true
+ },
+ "breadth": {
+  "ok": true
+ },
+ "broadcast": {
+  "ok": true
+ },
+ "width": {
+  "ok": true
+ },
+ "wide": {
+  "ok": true
+ },
+ "blackboard": {
+  "ok": true
+ },
+ "cupboard": {
+  "ok": true
+ },
+ "aboard": {
+  "ok": true
+ },
+ "deck": {
+  "ok": true
+ },
+ "ditch": {
+  "ok": true
+ },
+ "receive": {
+  "ok": true
+ },
+ "receiver": {
+  "ok": true
+ },
+ "reception": {
+  "ok": true
+ },
+ "receipt": {
+  "ok": true
+ },
+ "accept": {
+  "ok": true
+ },
+ "display": {
+  "ok": true
+ },
+ "forbid": {
+  "ok": true
+ },
+ "adventure": {
+  "ok": true
+ },
+ "invent": {
+  "ok": true
+ },
+ "invention": {
+  "ok": true
+ },
+ "gradual": {
+  "ok": true
+ },
+ "gradually": {
+  "ok": true
+ },
+ "final": {
+  "ok": true
+ },
+ "concept": {
+  "ok": true
+ },
+ "conceptual": {
+  "ok": true
+ },
+ "accident": {
+  "ok": true
+ },
+ "incident": {
+  "ok": true
+ },
+ "eventually": {
+  "ok": true
+ },
+ "prevent": {
+  "ok": true
+ },
+ "prohibit": {
+  "ok": true
+ },
+ "exhibit": {
+  "ok": true
+ },
+ "finally": {
+  "ok": true
+ },
+ "ache": {
+  "ok": true
+ },
+ "headache": {
+  "ok": true
+ },
+ "owe": {
+  "ok": true
+ },
+ "event": {
+  "ok": true
+ },
+ "adopt": {
+  "ok": true
+ },
+ "adapt": {
+  "ok": true
+ },
+ "adjust": {
+  "ok": true
+ },
+ "sunset": {
+  "ok": true
+ },
+ "sunrise": {
+  "ok": true
+ },
+ "sunshine": {
+  "ok": true
+ },
+ "daylight": {
+  "ok": true
+ },
+ "moonlight": {
+  "ok": true
+ },
+ "merit": {
+  "ok": true
+ },
+ "advantage": {
+  "ok": true
+ },
+ "disadvantage": {
+  "ok": true
+ },
+ "justify": {
+  "ok": true
+ },
+ "just": {
+  "ok": true
+ },
+ "unjustified": {
+  "ok": true
+ },
+ "justice": {
+  "ok": true
+ },
+ "judge": {
+  "ok": true
+ },
+ "judgement": {
+  "ok": true
+ },
+ "sunlight": {
+  "ok": true
+ },
+ "solar": {
+  "ok": true
+ },
+ "gratitude": {
+  "ok": true
+ },
+ "grave": {
+  "ok": true
+ },
+ "gravity": {
+  "ok": true
+ },
+ "severe": {
+  "ok": true
+ },
+ "grant": {
+  "ok": true
+ },
+ "aloud": {
+  "ok": true
+ },
+ "junior": {
+  "ok": true
+ },
+ "senior": {
+  "ok": true
+ },
+ "weak": {
+  "ok": true
+ },
+ "weakness": {
+  "ok": true
+ },
+ "shortcoming": {
+  "ok": true
+ },
+ "enemy": {
+  "ok": true
+ },
+ "envious": {
+  "ok": true
+ },
+ "jealous": {
+  "ok": true
+ },
+ "grateful": {
+  "ok": true
+ },
+ "thankful": {
+  "ok": true
+ },
+ "ancient": {
+  "ok": true
+ },
+ "angle": {
+  "ok": true
+ },
+ "triangle": {
+  "ok": true
+ },
+ "square": {
+  "ok": true
+ },
+ "cube": {
+  "ok": true
+ },
+ "reply": {
+  "ok": true
+ },
+ "response": {
+  "ok": true
+ },
+ "responsible": {
+  "ok": true
+ },
+ "responsibility": {
+  "ok": true
+ },
+ "correspond": {
+  "ok": true
+ },
+ "corresponding": {
+  "ok": true
+ },
+ "apologize": {
+  "ok": true
+ },
+ "apology": {
+  "ok": true
+ },
+ "approach": {
+  "ok": true
+ },
+ "elegant": {
+  "ok": true
+ },
+ "elegance": {
+  "ok": true
+ },
+ "grace": {
+  "ok": true
+ },
+ "race": {
+  "ok": true
+ },
+ "graceful": {
+  "ok": true
+ },
+ "compete": {
+  "ok": true
+ },
+ "competitor": {
+  "ok": true
+ },
+ "competition": {
+  "ok": true
+ },
+ "complete": {
+  "ok": true
+ },
+ "compare": {
+  "ok": true
+ },
+ "despair": {
+  "ok": true
+ },
+ "appear": {
+  "ok": true
+ },
+ "appearance": {
+  "ok": true
+ },
+ "disappear": {
+  "ok": true
+ },
+ "vanish": {
+  "ok": true
+ },
+ "astonish": {
+  "ok": true
+ },
+ "astonished": {
+  "ok": true
+ },
+ "astonishing": {
+  "ok": true
+ },
+ "amuse": {
+  "ok": true
+ },
+ "amusement": {
+  "ok": true
+ },
+ "amaze": {
+  "ok": true
+ },
+ "amazing": {
+  "ok": true
+ },
+ "arrest": {
+  "ok": true
+ },
+ "rest": {
+  "ok": true
+ },
+ "ambition": {
+  "ok": true
+ },
+ "bother": {
+  "ok": true
+ },
+ "trouble": {
+  "ok": true
+ },
+ "burden": {
+  "ok": true
+ },
+ "camel": {
+  "ok": true
+ },
+ "carbon": {
+  "ok": true
+ },
+ "born": {
+  "ok": true
+ },
+ "castle": {
+  "ok": true
+ },
+ "merry": {
+  "ok": true
+ },
+ "cheer": {
+  "ok": true
+ },
+ "cheerful": {
+  "ok": true
+ },
+ "clap": {
+  "ok": true
+ },
+ "celebrate": {
+  "ok": true
+ },
+ "congratulate": {
+  "ok": true
+ },
+ "congratulations": {
+  "ok": true
+ },
+ "greet": {
+  "ok": true
+ },
+ "great": {
+  "ok": true
+ },
+ "greeting": {
+  "ok": true
+ },
+ "fortunate": {
+  "ok": true
+ },
+ "fortunately": {
+  "ok": true
+ },
+ "fortune": {
+  "ok": true
+ },
+ "wealth": {
+  "ok": true
+ },
+ "wealthy": {
+  "ok": true
+ },
+ "rich": {
+  "ok": true
+ },
+ "poor": {
+  "ok": true
+ },
+ "poverty": {
+  "ok": true
+ },
+ "wear": {
+  "ok": true
+ },
+ "spoil": {
+  "ok": true
+ },
+ "destroy": {
+  "ok": true
+ },
+ "soil": {
+  "ok": true
+ },
+ "boil": {
+  "ok": true
+ },
+ "spread": {
+  "ok": true
+ },
+ "widespread": {
+  "ok": true
+ },
+ "stream": {
+  "ok": true
+ },
+ "scream": {
+  "ok": true
+ },
+ "cream": {
+  "ok": true
+ },
+ "sweep": {
+  "ok": true
+ },
+ "scissors": {
+  "ok": true
+ },
+ "sphere": {
+  "ok": true
+ },
+ "shell": {
+  "ok": true
+ },
+ "scare": {
+  "ok": true
+ },
+ "care": {
+  "ok": true
+ },
+ "employ": {
+  "ok": true
+ },
+ "employment": {
+  "ok": true
+ },
+ "employee": {
+  "ok": true
+ },
+ "employer": {
+  "ok": true
+ },
+ "spite": {
+  "ok": true
+ },
+ "spit": {
+  "ok": true
+ },
+ "split": {
+  "ok": true
+ },
+ "swear": {
+  "ok": true
+ },
+ "scared": {
+  "ok": true
+ },
+ "threat": {
+  "ok": true
+ },
+ "throw": {
+  "ok": true
+ },
+ "threaten": {
+  "ok": true
+ },
+ "fight": {
+  "ok": true
+ },
+ "frighten": {
+  "ok": true
+ },
+ "frightening": {
+  "ok": true
+ },
+ "beat": {
+  "ok": true
+ },
+ "beast": {
+  "ok": true
+ },
+ "bat": {
+  "ok": true
+ },
+ "battle": {
+  "ok": true
+ },
+ "battery": {
+  "ok": true
+ },
+ "struggle": {
+  "ok": true
+ },
+ "pat": {
+  "ok": true
+ },
+ "tap": {
+  "ok": true
+ },
+ "whip": {
+  "ok": true
+ },
+ "alarm": {
+  "ok": true
+ },
+ "starve": {
+  "ok": true
+ },
+ "thirsty": {
+  "ok": true
+ },
+ "courage": {
+  "ok": true
+ },
+ "courageous": {
+  "ok": true
+ },
+ "brave": {
+  "ok": true
+ },
+ "encourage": {
+  "ok": true
+ },
+ "discourage": {
+  "ok": true
+ },
+ "stage": {
+  "ok": true
+ },
+ "postage": {
+  "ok": true
+ },
+ "manage": {
+  "ok": true
+ },
+ "manager": {
+  "ok": true
+ },
+ "management": {
+  "ok": true
+ },
+ "dam": {
+  "ok": true
+ },
+ "damp": {
+  "ok": true
+ },
+ "moist": {
+  "ok": true
+ },
+ "moisture": {
+  "ok": true
+ },
+ "wet": {
+  "ok": true
+ },
+ "damage": {
+  "ok": true
+ },
+ "image": {
+  "ok": true
+ },
+ "imaging": {
+  "ok": true
+ },
+ "imagine": {
+  "ok": true
+ },
+ "imagination": {
+  "ok": true
+ },
+ "imaginary": {
+  "ok": true
+ },
+ "delivery": {
+  "ok": true
+ },
+ "devil": {
+  "ok": true
+ },
+ "mask": {
+  "ok": true
+ },
+ "screen": {
+  "ok": true
+ },
+ "cover": {
+  "ok": true
+ },
+ "discover": {
+  "ok": true
+ },
+ "discovery": {
+  "ok": true
+ },
+ "recover": {
+  "ok": true
+ },
+ "mend": {
+  "ok": true
+ },
+ "cottage": {
+  "ok": true
+ },
+ "cotton": {
+  "ok": true
+ },
+ "wool": {
+  "ok": true
+ },
+ "silk": {
+  "ok": true
+ },
+ "credit": {
+  "ok": true
+ },
+ "evil": {
+  "ok": true
+ },
+ "deliver": {
+  "ok": true
+ },
+ "recovery": {
+  "ok": true
+ },
+ "enthusiasm": {
+  "ok": true
+ },
+ "enthusiastic": {
+  "ok": true
+ },
+ "passion": {
+  "ok": true
+ },
+ "passionate": {
+  "ok": true
+ },
+ "error": {
+  "ok": true
+ },
+ "fault": {
+  "ok": true
+ },
+ "trial": {
+  "ok": true
+ },
+ "laboratory": {
+  "ok": true
+ },
+ "fate": {
+  "ok": true
+ },
+ "fetch": {
+  "ok": true
+ },
+ "torch": {
+  "ok": true
+ },
+ "accomplish": {
+  "ok": true
+ },
+ "accomplishment": {
+  "ok": true
+ },
+ "accomplished": {
+  "ok": true
+ },
+ "achieve": {
+  "ok": true
+ },
+ "achievement": {
+  "ok": true
+ },
+ "fulfill": {
+  "ok": true
+ },
+ "fulfillment": {
+  "ok": true
+ },
+ "fulfilling": {
+  "ok": true
+ },
+ "occupy": {
+  "ok": true
+ },
+ "equal": {
+  "ok": true
+ },
+ "equality": {
+  "ok": true
+ },
+ "adequate": {
+  "ok": true
+ },
+ "inadequate": {
+  "ok": true
+ },
+ "equivalent": {
+  "ok": true
+ },
+ "accent": {
+  "ok": true
+ },
+ "absolute": {
+  "ok": true
+ },
+ "cent": {
+  "ok": true
+ },
+ "absolutely": {
+  "ok": true
+ },
+ "extreme": {
+  "ok": true
+ },
+ "extremely": {
+  "ok": true
+ },
+ "flexible": {
+  "ok": true
+ },
+ "reflect": {
+  "ok": true
+ },
+ "reflection": {
+  "ok": true
+ },
+ "flight": {
+  "ok": true
+ },
+ "fly": {
+  "ok": true
+ },
+ "jet": {
+  "ok": true
+ },
+ "airline": {
+  "ok": true
+ },
+ "lightning": {
+  "ok": true
+ },
+ "thunder": {
+  "ok": true
+ },
+ "slight": {
+  "ok": true
+ },
+ "slightly": {
+  "ok": true
+ },
+ "delight": {
+  "ok": true
+ },
+ "delighted": {
+  "ok": true
+ },
+ "frank": {
+  "ok": true
+ },
+ "gene": {
+  "ok": true
+ },
+ "generate": {
+  "ok": true
+ },
+ "rat": {
+  "ok": true
+ },
+ "generator": {
+  "ok": true
+ },
+ "generation": {
+  "ok": true
+ },
+ "general": {
+  "ok": true
+ },
+ "generally": {
+  "ok": true
+ },
+ "generous": {
+  "ok": true
+ },
+ "greedy": {
+  "ok": true
+ },
+ "confidence": {
+  "ok": true
+ },
+ "confident": {
+  "ok": true
+ },
+ "philosophy": {
+  "ok": true
+ },
+ "schedule": {
+  "ok": true
+ },
+ "routine": {
+  "ok": true
+ },
+ "scheme": {
+  "ok": true
+ },
+ "plot": {
+  "ok": true
+ },
+ "plough": {
+  "ok": true
+ },
+ "rise": {
+  "ok": true
+ },
+ "individual": {
+  "ok": true
+ },
+ "personal": {
+  "ok": true
+ },
+ "journey": {
+  "ok": true
+ },
+ "tour": {
+  "ok": true
+ },
+ "tourist": {
+  "ok": true
+ },
+ "vacation": {
+  "ok": true
+ },
+ "trip": {
+  "ok": true
+ },
+ "voyage": {
+  "ok": true
+ },
+ "arise": {
+  "ok": true
+ },
+ "arouse": {
+  "ok": true
+ },
+ "raise": {
+  "ok": false,
+  "word": "raise",
+  "mn": "raise funds for charity events → 举起；lift something up → 举起",
+  "reason": ""
+ },
+ "praise": {
+  "ok": true
+ },
+ "prize": {
+  "ok": true
+ },
+ "add": {
+  "ok": true
+ },
+ "addition": {
+  "ok": true
+ },
+ "additional": {
+  "ok": true
+ },
+ "present": {
+  "ok": true
+ },
+ "peasant": {
+  "ok": true
+ },
+ "peas": {
+  "ok": true
+ },
+ "absent": {
+  "ok": true
+ },
+ "absence": {
+  "ok": true
+ },
+ "represent": {
+  "ok": true
+ },
+ "representative": {
+  "ok": true
+ },
+ "sail": {
+  "ok": true
+ },
+ "sailor": {
+  "ok": true
+ },
+ "sight": {
+  "ok": false,
+  "word": "sight",
+  "mn": "catch sight of 看见 → 视力",
+  "reason": "原短语不自然"
+ },
+ "sightseeing": {
+  "ok": true
+ },
+ "eyesight": {
+  "ok": true
+ },
+ "insight": {
+  "ok": true
+ },
+ "wander": {
+  "ok": true
+ },
+ "gift": {
+  "ok": true
  }
 }
