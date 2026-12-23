@@ -34,10 +34,10 @@ assert(css.includes('body.is-preview .flashcard.preview .hifreq .freq-badge{padd
 assert(css.includes('body.is-preview .footer{display:none}'), '预习态应隐藏页脚说明');
 // 手机导航紧凑应确实处在 ≤480px 媒体查询块内
 const mq480 = html.slice(html.indexOf('@media (max-width:480px){'), html.indexOf('@media (hover:none)'));
-assert(mq480.includes('nav{gap:2px;margin:8px 0 8px}') && mq480.includes('nav button{padding:8px 10px;font-size:14px;white-space:nowrap}'), '导航紧凑规则必须在 ≤480px 媒体查询内');
+assert(mq480.includes('nav{gap:2px;margin:8px 0 8px}') && mq480.includes('nav{flex-wrap:nowrap} nav button{padding:8px 5px;font-size:13px;white-space:nowrap;flex:1 1 auto;text-align:center}'), '导航紧凑规则必须在 ≤480px 媒体查询内');
 
 // 5. 手机导航紧凑为一行（避免换行多占高度），仅在 ≤480px 生效
-assert(html.includes('nav{gap:2px;margin:8px 0 8px}') && html.includes('nav button{padding:8px 10px;font-size:14px;white-space:nowrap}'), '≤480px 导航应单行紧凑');
+assert(html.includes('nav{gap:2px;margin:8px 0 8px}') && html.includes('nav{flex-wrap:nowrap} nav button{padding:8px 5px;font-size:13px;white-space:nowrap;flex:1 1 auto;text-align:center}'), '≤480px 导航应单行紧凑');
 
 // 6. 不影响原有预习交互：记住了按钮、空格、点击翻面逻辑仍在
 assert(html.includes('$("#c-study-ok").onclick = e => { e.stopPropagation(); studyDone(); };'), '记住了按钮仍应调用 studyDone');

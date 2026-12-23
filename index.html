@@ -545,7 +545,7 @@
   .app{padding-bottom:96px}                     /* 给固定按钮栏留出空间 */
   /* 手机导航紧凑：5 个标签一行放下，避免换行白占高度 */
   nav{gap:2px;margin:8px 0 8px}
-  nav button{padding:8px 10px;font-size:14px;white-space:nowrap}
+  nav{flex-wrap:nowrap} nav button{padding:8px 5px;font-size:13px;white-space:nowrap;flex:1 1 auto;text-align:center}
 }
 @media (hover:none){
   .wordline .delbtn{color:var(--ink3)}
@@ -651,6 +651,122 @@ body.is-review .prevword{flex:none;width:100%;max-width:640px;margin:5px auto 0;
   body.is-review .flashcard.dense .m > div{margin-top:5px !important;font-size:12.5px !important}
   body.is-review .flashcard.dense .card-media.on{height:clamp(100px,20dvh,180px)}
 }
+/* —— 双向词典（英 ⇄ 中） —— */
+.dict-wrap{display:flex;flex-direction:column;gap:12px}
+.dict-searchbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dict-box-wrap{position:relative;flex:1 1 300px;min-width:0}
+.dict-box{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 8px 0 13px;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:border-color .15s,box-shadow .15s}
+.dict-box:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 16%,transparent)}
+.dict-box>svg{width:18px;height:18px;color:var(--ink3);flex:none}
+#dict-q{flex:1;min-width:0;border:none;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:12px 4px;outline:none}
+#dict-q::-webkit-search-cancel-button,#dict-q::-webkit-search-decoration{-webkit-appearance:none;display:none}
+#dict-q::placeholder{color:var(--ink3)}
+.dict-clear{border:none;background:var(--line2);color:var(--ink2);width:24px;height:24px;border-radius:50%;font-size:15px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0 0 2px;flex:none}
+.dict-clear.on{display:inline-flex}
+.dict-go{border:none;background:var(--teal);color:#fff;font:inherit;font-size:14px;font-weight:600;border-radius:12px;padding:10px 16px;cursor:pointer;white-space:nowrap;flex:none}
+.dict-go:active{transform:scale(.98)}
+html.dark .dict-go{color:#0f2a22}
+.dict-dir{display:inline-flex;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:3px;gap:2px;flex:none}
+.dict-dir button{border:none;background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;padding:7px 10px;border-radius:11px;cursor:pointer;white-space:nowrap}
+.dict-dir button.on{background:var(--tealbg);color:var(--teal);font-weight:600}
+.dict-hint{font-size:12.5px;color:var(--ink3);line-height:1.5;min-height:18px}
+.dict-hint b{color:var(--teal);font-weight:600}
+.dict-sug{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:45;background:var(--card);border:1px solid var(--line2);border-radius:14px;box-shadow:var(--card-shadow);max-height:min(52vh,380px);overflow-y:auto;padding:4px}
+.dict-sug[hidden]{display:none}
+.dict-sug-item{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;border:none;background:transparent;color:var(--ink);font:inherit;padding:8px 10px;border-radius:10px;cursor:pointer}
+.dict-sug-item:hover,.dict-sug-item.act{background:var(--tealbg)}
+.dict-sug-item .si-w{font-weight:650;font-size:14.5px;white-space:nowrap;color:var(--ink)}
+.dict-sug-item .si-ph{font-size:12px;color:var(--ink3);white-space:nowrap}
+.dict-sug-item .si-m{font-size:12.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto;max-width:58%;min-width:0}
+.dict-body{display:grid;grid-template-columns:232px minmax(0,1fr);gap:16px;align-items:start}
+.dict-side{display:flex;flex-direction:column;gap:10px;position:sticky;top:10px}
+.ds-card{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:11px 12px 10px}
+.ds-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:650;color:var(--ink2);letter-spacing:.02em;margin-bottom:7px}
+.ds-head button{border:none;background:none;color:var(--ink3);font:inherit;font-size:11.5px;font-weight:400;cursor:pointer;padding:0}
+.ds-head button:hover{color:var(--red)}
+.ds-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ds-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line2);background:var(--bg);color:var(--ink2);font:inherit;font-size:12.5px;padding:4px 9px;border-radius:999px;cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-chip:hover{border-color:var(--teal);color:var(--teal)}
+.ds-chip.fav{background:var(--amberbg);border-color:transparent;color:var(--amber)}
+.ds-empty{font-size:12px;color:var(--ink3);line-height:1.6;padding:1px 0}
+.dict-result{min-width:0}
+.dr-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:0 0 8px}
+.dr-count{font-size:12.5px;color:var(--ink3)}
+.dr-sec-title{font-size:12px;font-weight:650;color:var(--ink2);letter-spacing:.03em;margin:14px 0 6px}
+.dr-list{display:flex;flex-direction:column;gap:8px}
+.dict-card{background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:18px 18px 16px;box-shadow:var(--card-shadow)}
+.dc-top{display:flex;align-items:flex-start;gap:8px}
+.dc-word-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;flex:1;min-width:0}
+.dc-word{font-size:clamp(26px,5.4vw,34px);font-weight:750;letter-spacing:-.02em;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.dc-phon{font-size:14px;color:var(--ink2);white-space:nowrap}
+.dc-spk{border:1px solid var(--line2);background:var(--bg);color:var(--ink2);width:34px;height:34px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none;padding:0}
+.dc-spk:hover{border-color:var(--teal);color:var(--teal)}
+.dc-fav{border:none;background:transparent;color:var(--ink3);font-size:22px;line-height:1;cursor:pointer;padding:2px 4px;flex:none}
+.dc-fav.on{color:#d99a1c}
+html.dark .dc-fav.on{color:#f0bf5a}
+.dc-tag{font-size:11px;color:var(--ink3);border:1px solid var(--line2);border-radius:5px;padding:1px 6px;white-space:nowrap}
+.dc-spk-msg{font-size:12px;margin:4px 0 0;min-height:0;line-height:1.5}
+.dc-spk-msg:empty{display:none}
+.dc-senses{margin:12px 0 0;display:flex;flex-direction:column;gap:7px}
+.dc-sense{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.65;color:var(--ink)}
+.dc-pos{flex:none;font-size:11px;font-weight:700;color:var(--teal);background:var(--tealbg);border-radius:5px;padding:1px 6px;margin-top:3px;letter-spacing:.02em;white-space:nowrap}
+.dc-zh{min-width:0}
+.dc-sec{margin-top:13px;border-top:1px dashed var(--line2);padding-top:9px}
+.dc-sec-title{font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:.05em;margin-bottom:6px}
+.dc-colloc{display:flex;flex-direction:column;gap:5px}
+.dc-colloc-row{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13.5px;line-height:1.55}
+.dc-colloc-en{font-weight:600;color:var(--ink)}
+.dc-colloc-zh{color:var(--ink2)}
+.dc-mn{font-size:13px;color:var(--ink);line-height:1.65;background:var(--amberbg);border-radius:10px;padding:8px 10px}
+.dc-ex{font-size:14px;line-height:1.75;color:var(--ink)}
+.dc-ex-zh{font-size:13px;color:var(--ink2);margin-top:2px;line-height:1.6}
+.dr-row{display:flex;align-items:center;gap:8px;width:100%;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:9px 8px 9px 12px;cursor:pointer;color:var(--ink);transition:border-color .12s,transform .12s}
+.dr-row:hover{border-color:color-mix(in srgb,var(--teal) 45%,transparent);transform:translateY(-1px)}
+.dr-row:focus-visible,.ds-chip:focus-visible,.dict-sug-item:focus-visible,.dict-go:focus-visible,.dc-spk:focus-visible,.dc-fav:focus-visible,.dict-dir button:focus-visible,.dict-back:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dr-row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dr-row-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.dr-row-word{font-size:16px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.dr-row-ph{font-size:12px;color:var(--ink3);white-space:nowrap}
+.dr-row-zh{font-size:13px;color:var(--ink2);line-height:1.5;overflow-wrap:anywhere}
+.dr-others{color:var(--ink3)}
+.dr-tag{font-size:10.5px;font-weight:600;color:var(--blue);background:var(--bluebg);border-radius:4px;padding:1px 5px}
+.dr-src{color:var(--teal);font-weight:600}
+.dr-row-go{color:var(--ink3);font-size:17px;flex:none;line-height:1;padding-right:2px}
+.dr-row .dc-fav{font-size:19px;padding:2px 3px}
+.dict-back{display:inline-flex;align-items:center;gap:5px;border:none;background:transparent;color:var(--teal);font:inherit;font-size:13px;font-weight:500;cursor:pointer;padding:4px 0;margin:0 0 8px}
+.dict-welcome{text-align:center;padding:22px 12px 12px;color:var(--ink2)}
+.dw-ico{font-size:30px;line-height:1;margin-bottom:8px}
+.dw-title{font-size:16.5px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.dw-sub{font-size:13px;color:var(--ink3);line-height:1.75;margin:0}
+.dw-sub b{color:var(--ink2);font-weight:650}
+.dict-try{margin-top:14px}
+.dt-label{font-size:12px;color:var(--ink3);margin-bottom:6px}
+.dict-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.dict-empty{padding:24px 14px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:18px}
+.dict-empty .de-ico{font-size:26px;line-height:1;margin-bottom:6px}
+.de-title{font-size:15px;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.de-sub{font-size:12.5px;color:var(--ink3);margin:6px 0 0;line-height:1.7}
+.dict-empty .dict-chips{margin-top:10px}
+mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0 1px;font-weight:600}
+@media (max-width:760px){
+  .dict-body{grid-template-columns:1fr;gap:10px}
+  .dict-result{order:-1}            /* 手机：先看结果，历史/收藏放到结果下方 */
+  .dict-side{position:static;flex-direction:column;gap:8px}
+  .dict-side .ds-card{padding:9px 11px 8px}
+  .ds-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .ds-chips::-webkit-scrollbar{display:none}
+  .ds-chip{flex:none}
+  .ds-empty{white-space:nowrap}
+  .dict-searchbar{gap:8px}
+  .dict-box-wrap{flex:1 1 100%}
+  .dict-go{padding:9px 13px;font-size:13.5px}
+  .dict-dir{flex:1;justify-content:space-between}
+  .dict-dir button{flex:1;padding:7px 6px}
+  .dict-card{padding:15px 14px 13px;border-radius:18px}
+  .dc-spk{width:32px;height:32px}
+  .dict-welcome{padding:14px 8px 8px}
+}
+.ds-count{font-size:11.5px;color:var(--ink3);font-weight:400}
 </style>
 </head>
 <body>
@@ -661,6 +777,7 @@ body.is-review .prevword{flex:none;width:100%;max-width:640px;margin:5px auto 0;
   <nav>
     <button data-tab="review" class="on">今日复习</button>
     <button data-tab="vocab">词表</button>
+    <button data-tab="dict">词典</button>
     <button data-tab="lib">词库</button>
     <button data-tab="import">导入</button>
     <button data-tab="story">故事</button>
@@ -753,7 +870,7 @@ body.is-review .prevword{flex:none;width:100%;max-width:640px;margin:5px auto 0;
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261223_1603</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261223_2035</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -796,6 +913,48 @@ body.is-review .prevword{flex:none;width:100%;max-width:640px;margin:5px auto 0;
       <button data-lv="3">L3 挑战 <b>0</b></button>
     </div>
     <div id="story-list"></div>
+  </section>
+
+  <!-- 词典：双向查词（英⇄中），词源为现有词库 + 内置 DICT_EXTRA 扩展条目，离线可用 -->
+  <section class="panel" id="p-dict">
+    <div class="shelf-head">
+      <div class="shelf-title-row">
+        <h2 class="shelf-title">双向词典</h2>
+        <span class="shelf-sub">英 ⇄ 中 · 输入联想 · 回车查询</span>
+      </div>
+    </div>
+    <div class="dict-wrap">
+      <div class="dict-searchbar">
+        <div class="dict-box-wrap">
+          <div class="dict-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+            <input id="dict-q" type="search" placeholder="输入英文或中文，如 company / 公司" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <button type="button" class="dict-clear" id="dict-clear" aria-label="清空输入">×</button>
+          </div>
+          <div class="dict-sug" id="dict-sug" hidden></div>
+        </div>
+        <button type="button" class="dict-go" id="dict-go">查询</button>
+        <div class="dict-dir" id="dict-dir" role="group" aria-label="查询方向">
+          <button type="button" data-dir="auto" class="on">自动</button>
+          <button type="button" data-dir="en">英 → 中</button>
+          <button type="button" data-dir="zh">中 → 英</button>
+        </div>
+      </div>
+      <div class="dict-hint" id="dict-hint"></div>
+      <div class="dict-body">
+        <aside class="dict-side">
+          <div class="ds-card">
+            <div class="ds-head"><span>搜索历史</span><button type="button" id="dict-hist-clear">清空</button></div>
+            <div class="ds-chips" id="dict-hist"></div>
+          </div>
+          <div class="ds-card">
+            <div class="ds-head"><span>我的收藏</span><span id="dict-fav-count" class="ds-count"></span></div>
+            <div class="ds-chips" id="dict-fav"></div>
+          </div>
+        </aside>
+        <div class="dict-result" id="dict-result" aria-live="polite"></div>
+      </div>
+    </div>
   </section>
 
   <!-- 编辑/新增单词弹窗 -->
@@ -3634,7 +3793,701 @@ function importBackupFile(file) {
   r.readAsText(file);
 }
 
-function renderAll() { renderStats(); renderFilter(); renderLib(); }
+/* ======================================================================
+   双向词典（英 ⇄ 中）：词源 = 现有词库（state.words）+ 下方 DICT_EXTRA 扩展条目。
+   · 词条数据便于扩展：向 DICT_EXTRA 追加对象即可（字段与词库词条一致）：
+     { word, phonetic, meaning, example, exampleZh, colloc: [[英文搭配, 中文释义], ...] }
+   · 中文→英 直接解析词条释义（"v. 猛冲, 猛撞；n. …"），无需另维护一份反向索引。
+   ====================================================================== */
+const DICT_EXTRA = [
+  { word: "hello", phonetic: "həˈləʊ", meaning: "int. 你好；喂", example: "Hello! Nice to meet you.", exampleZh: "你好！很高兴见到你。", colloc: [["say hello to", "向…问好"]] },
+  { word: "hi", phonetic: "haɪ", meaning: "int. 嗨；你好（非正式）", example: "Hi, how are you?", exampleZh: "嗨，你好吗？", colloc: [["hi there", "嗨，你好"]] },
+  { word: "goodbye", phonetic: "ˌɡʊdˈbaɪ", meaning: "int. 再见", example: "Goodbye! See you tomorrow.", exampleZh: "再见！明天见。", colloc: [["say goodbye to", "向…告别"]] },
+  { word: "thanks", phonetic: "θæŋks", meaning: "n. 谢谢；感谢；int. 谢谢", example: "Thanks for your help.", exampleZh: "谢谢你的帮助。", colloc: [["thanks to", "多亏；由于"], ["many thanks", "非常感谢"]] },
+  { word: "sorry", phonetic: "ˈsɒri", meaning: "adj. 抱歉的；难过的", example: "I'm sorry for being late.", exampleZh: "很抱歉我迟到了。", colloc: [["be sorry for", "为…感到抱歉"], ["feel sorry for", "同情"]] },
+  { word: "welcome", phonetic: "ˈwelkəm", meaning: "v. 欢迎；adj. 受欢迎的；int. 欢迎", example: "Welcome to our school!", exampleZh: "欢迎来到我们学校！", colloc: [["welcome to", "欢迎来到"]] },
+  { word: "yes", phonetic: "jes", meaning: "adv. 是；是的", example: "Yes, I can help you.", exampleZh: "是的，我可以帮你。", colloc: [["say yes", "同意"]] },
+  { word: "no", phonetic: "nəʊ", meaning: "adv. 不；det. 没有", example: "No, thank you.", exampleZh: "不了，谢谢。", colloc: [["no longer", "不再"], ["no problem", "没问题"]] },
+  { word: "book", phonetic: "bʊk", meaning: "n. 书；本子；v. 预订", example: "I read a book every week.", exampleZh: "我每周读一本书。", colloc: [["book a ticket", "订票"], ["read a book", "读书"]] },
+  { word: "time", phonetic: "taɪm", meaning: "n. 时间；次数；v. 计时", example: "What time is it now?", exampleZh: "现在几点了？", colloc: [["in time", "及时"], ["on time", "准时"]] },
+  { word: "day", phonetic: "deɪ", meaning: "n. 天；白天；日子", example: "Have a nice day!", exampleZh: "祝你今天愉快！", colloc: [["every day", "每天"], ["all day", "一整天"]] },
+  { word: "week", phonetic: "wiːk", meaning: "n. 星期；周", example: "I go swimming twice a week.", exampleZh: "我每周游泳两次。", colloc: [["last week", "上周"], ["next week", "下周"]] },
+  { word: "month", phonetic: "mʌnθ", meaning: "n. 月；月份", example: "There are twelve months in a year.", exampleZh: "一年有十二个月。", colloc: [["last month", "上个月"], ["next month", "下个月"]] },
+  { word: "year", phonetic: "jɪə", meaning: "n. 年；岁", example: "She is ten years old.", exampleZh: "她十岁了。", colloc: [["last year", "去年"], ["this year", "今年"]] },
+  { word: "morning", phonetic: "ˈmɔːnɪŋ", meaning: "n. 早晨；上午", example: "I get up early every morning.", exampleZh: "我每天早晨起得很早。", colloc: [["in the morning", "在上午"], ["good morning", "早上好"]] },
+  { word: "afternoon", phonetic: "ˌɑːftəˈnuːn", meaning: "n. 下午", example: "We have classes in the afternoon.", exampleZh: "我们下午上课。", colloc: [["in the afternoon", "在下午"]] },
+  { word: "evening", phonetic: "ˈiːvnɪŋ", meaning: "n. 傍晚；晚上", example: "My family has dinner together in the evening.", exampleZh: "我们一家人晚上一起吃晚饭。", colloc: [["in the evening", "在晚上"]] },
+  { word: "night", phonetic: "naɪt", meaning: "n. 夜晚；夜间", example: "I usually go to bed at ten at night.", exampleZh: "我通常晚上十点睡觉。", colloc: [["at night", "在夜间"], ["good night", "晚安"]] },
+  { word: "teacher", phonetic: "ˈtiːtʃə", meaning: "n. 教师；老师", example: "Our English teacher is very kind.", exampleZh: "我们的英语老师非常和蔼。", colloc: [["head teacher", "班主任"], ["English teacher", "英语老师"]] },
+  { word: "apple", phonetic: "ˈæpl", meaning: "n. 苹果", example: "An apple a day keeps the doctor away.", exampleZh: "一天一个苹果，医生远离我。", colloc: [["an apple a day", "一天一个苹果"]] },
+  { word: "banana", phonetic: "bəˈnɑːnə", meaning: "n. 香蕉", example: "The monkey is eating a banana.", exampleZh: "猴子正在吃香蕉。", colloc: [["a bunch of bananas", "一串香蕉"]] },
+  { word: "red", phonetic: "red", meaning: "adj. 红色的；n. 红色", example: "She is wearing a red coat.", exampleZh: "她穿着一件红色外套。", colloc: [["in red", "穿红色衣服"], ["red light", "红灯"]] },
+  { word: "blue", phonetic: "bluː", meaning: "adj. 蓝色的；忧郁的；n. 蓝色", example: "The sky is blue today.", exampleZh: "今天天空是蓝色的。", colloc: [["dark blue", "深蓝色"], ["feel blue", "情绪低落"]] },
+  { word: "big", phonetic: "bɪɡ", meaning: "adj. 大的；重要的", example: "They live in a big house.", exampleZh: "他们住在一座大房子里。", colloc: [["big city", "大城市"], ["big problem", "大问题"]] },
+  { word: "small", phonetic: "smɔːl", meaning: "adj. 小的；少的", example: "There is a small garden behind the house.", exampleZh: "房子后面有一个小花园。", colloc: [["small talk", "闲聊"], ["small size", "小号"]] },
+  { word: "good", phonetic: "ɡʊd", meaning: "adj. 好的；擅长的", example: "She is good at playing the piano.", exampleZh: "她擅长弹钢琴。", colloc: [["be good at", "擅长"], ["good idea", "好主意"]] },
+  { word: "bad", phonetic: "bæd", meaning: "adj. 坏的；糟糕的", example: "Smoking is bad for your health.", exampleZh: "吸烟有害健康。", colloc: [["be bad for", "对…有害"], ["bad habit", "坏习惯"]] },
+  { word: "nice", phonetic: "naɪs", meaning: "adj. 美好的；友好的", example: "It's a nice day today.", exampleZh: "今天天气真好。", colloc: [["nice to meet you", "很高兴见到你"], ["be nice to", "对…友好"]] },
+  { word: "fine", phonetic: "faɪn", meaning: "adj. 好的；晴朗的；n. 罚款", example: "I'm fine, thank you.", exampleZh: "我很好，谢谢。", colloc: [["fine weather", "晴朗的天气"], ["get a fine", "被罚款"]] },
+  { word: "ok", phonetic: "ˌəʊˈkeɪ", meaning: "int. 好的；adj. 可以的；行", example: "OK, let's start.", exampleZh: "好的，我们开始吧。", colloc: [["be OK", "没事；还好"]] },
+  { word: "friend", phonetic: "frend", meaning: "n. 朋友", example: "A friend in need is a friend indeed.", exampleZh: "患难见真情。", colloc: [["make friends", "交朋友"], ["best friend", "最好的朋友"]] },
+  { word: "cat", phonetic: "kæt", meaning: "n. 猫", example: "The cat is sleeping on the sofa.", exampleZh: "猫正在沙发上睡觉。", colloc: [["keep a cat", "养猫"]] },
+  { word: "dog", phonetic: "dɒɡ", meaning: "n. 狗", example: "He walks his dog every evening.", exampleZh: "他每天傍晚遛狗。", colloc: [["walk the dog", "遛狗"], ["guide dog", "导盲犬"]] },
+  { word: "how", phonetic: "haʊ", meaning: "adv. 怎样；如何；多么", example: "How do you go to school?", exampleZh: "你怎么去上学？", colloc: [["how about", "…怎么样"], ["how many", "多少（可数）"]] },
+  { word: "what", phonetic: "wɒt", meaning: "pron. 什么；det. 什么", example: "What is your name?", exampleZh: "你叫什么名字？", colloc: [["what about", "…怎么样"]] },
+  { word: "where", phonetic: "weə", meaning: "adv. 在哪里；到哪里", example: "Where do you live?", exampleZh: "你住在哪里？", colloc: [["where to go", "去哪里"]] },
+  { word: "when", phonetic: "wen", meaning: "adv. 什么时候；conj. 当…时", example: "When does the film start?", exampleZh: "电影什么时候开始？", colloc: [["when to start", "何时开始"]] },
+  { word: "who", phonetic: "huː", meaning: "pron. 谁", example: "Who is that girl?", exampleZh: "那个女孩是谁？", colloc: [["who else", "还有谁"]] },
+  { word: "why", phonetic: "waɪ", meaning: "adv. 为什么", example: "Why are you so happy?", exampleZh: "你为什么这么开心？", colloc: [["why not", "为什么不呢"]] },
+  { word: "thank you", phonetic: "θæŋk juː", meaning: "phr. 谢谢；感谢", example: "Thank you for your help.", exampleZh: "谢谢你的帮助。", colloc: [["thank you very much", "非常感谢"]] },
+  { word: "excuse me", phonetic: "ɪkˈskjuːz miː", meaning: "phr. 打扰一下；对不起", example: "Excuse me, where is the station?", exampleZh: "打扰一下，车站在哪里？", colloc: [["excuse me for", "请原谅我"]] },
+  { word: "good morning", phonetic: "ɡʊd ˈmɔːnɪŋ", meaning: "phr. 早上好", example: "Good morning, class!", exampleZh: "同学们，早上好！", colloc: [] },
+  { word: "good night", phonetic: "ɡʊd naɪt", meaning: "phr. 晚安", example: "Good night, Mum.", exampleZh: "妈妈，晚安。", colloc: [] }
+];
+
+/* ==== DICT-CORE-BEGIN 双向词典纯逻辑（tools/test_dictionary.js 单测） ==== */
+function dictNorm(s) { return String(s == null ? "" : s).trim().toLowerCase().replace(/\s+/g, " "); }
+function dictHasCJK(s) { return /[\u3400-\u9fff]/.test(String(s || "")); }
+function dictParseSenses(meaning) {
+  const out = [];
+  String(meaning || "").split(/[；;]/).forEach(raw => {
+    let seg = String(raw || "").trim();
+    if (!seg) return;
+    let pos = "", note = "";
+    // 先剥离开头的中文括号备注，如 "（fulfill 的现在分词）v. 实现, 满足"
+    const pm0 = seg.match(/^[（(]([^）)]{1,24})[）)]\s*/);
+    if (pm0 && pm0[0].length < seg.length) { note = pm0[1]; seg = seg.slice(pm0[0].length).trim(); }
+    const pm = seg.match(/^((?:[a-z]{1,5}\.)+\s*)/i);
+    if (pm) { pos = pm[1].replace(/\s+/g, "").toLowerCase(); seg = seg.slice(pm[0].length).trim(); }
+    if (!seg) { seg = note; note = ""; }
+    const terms = seg.split(/[,，、]/).map(x => x.trim()).filter(Boolean);
+    out.push({ pos: pos, text: seg, terms: terms, note: note });
+  });
+  return out;
+}
+function dictEditDist(a, b) {
+  a = String(a || ""); b = String(b || "");
+  const m = a.length, n = b.length;
+  if (!m) return n; if (!n) return m;
+  if (Math.abs(m - n) > 2) return 3;
+  let prev = [], cur = [];
+  for (let j = 0; j <= n; j++) prev[j] = j;
+  for (let i = 1; i <= m; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= n; j++) {
+      const cost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    const t = prev; prev = cur; cur = t;
+  }
+  return prev[n];
+}
+function dictStems(q) {
+  const out = [];
+  const add = s => { if (s && s.length >= 2 && s !== q && out.indexOf(s) < 0) out.push(s); };
+  const rules = [
+    [/ies$/, "y"], [/ied$/, "y"], [/ing$/, ""], [/ing$/, "e"], [/ed$/, ""], [/ed$/, "e"],
+    [/es$/, ""], [/s$/, ""], [/er$/, ""], [/er$/, "e"], [/est$/, ""], [/est$/, "e"], [/ly$/, ""]
+  ];
+  rules.forEach(pair => { if (pair[0].test(q)) add(q.replace(pair[0], pair[1])); });
+  if (/(ing|ed)$/.test(q)) {
+    const t = q.replace(/(ing|ed)$/, "");
+    if (/([b-df-hj-np-tv-z])\1$/.test(t)) add(t.slice(0, -1));   // running → run
+  }
+  return out;
+}
+function dictMnPairs(mn) {
+  const out = [];
+  String(mn || "").split("→")[0].split(/[；;]/).forEach(part => {
+    const m = String(part).match(/^\s*([A-Za-z][A-Za-z'’\- ]*?)\s*([\u4e00-\u9fff][\s\S]*)$/);
+    if (m) {
+      const en = m[1].trim().replace(/\s+/g, " "), zh = m[2].trim();
+      if (en && zh && en.length >= 2) out.push([en, zh]);
+    }
+  });
+  return out;
+}
+function dictBuildIndex(words, extra, colloc, highSet) {
+  const entries = [], byWord = Object.create(null), phrases = [], pseen = Object.create(null);
+  function addPhrase(en, zh, word, key) {
+    const e = dictNorm(en), z = String(zh || "").trim();
+    if (!e || !z) return;
+    const id = key + "|" + e;
+    if (pseen[id]) return;
+    pseen[id] = 1;
+    phrases.push({ en: String(en).trim().replace(/\s+/g, " "), zh: z, word: word, key: key });
+  }
+  function addEntry(w, isExtra) {
+    if (!w) return;
+    const word = String(w.word || "").trim();
+    const k = dictNorm(word);
+    if (!k || byWord[k]) return;
+    const meaning = String(w.meaning || "").trim();
+    const senses = dictParseSenses(meaning);
+    if (!senses.length) return;
+    const e = {
+      key: k, word: word, meaning: meaning, senses: senses,
+      phonetic: String(w.phonetic || "").trim(),
+      example: String(w.example || "").trim(),
+      exampleZh: String(w.exampleZh || "").trim(),
+      mn: String(w.mn || "").trim(),
+      colloc: (colloc && colloc[k]) || (Array.isArray(w.colloc) && w.colloc.length ? w.colloc : null),
+      high: !!(highSet && highSet.has && highSet.has(k)),
+      extra: !!isExtra
+    };
+    byWord[k] = e; entries.push(e);
+  }
+  (words || []).forEach(w => addEntry(w, false));
+  (extra || []).forEach(w => addEntry(w, true));
+  entries.forEach(e => {
+    if (e.colloc) e.colloc.forEach(p => { if (p && p.length >= 2) addPhrase(p[0], p[1], e.word, e.key); });
+    if (e.mn) dictMnPairs(e.mn).forEach(p => addPhrase(p[0], p[1], e.word, e.key));
+  });
+  return { entries: entries, byWord: byWord, phrases: phrases };
+}
+function dictCommonPrefix(a, b) {
+  let i = 0; const n = Math.min(a.length, b.length);
+  while (i < n && a.charCodeAt(i) === b.charCodeAt(i)) i++;
+  return i;
+}
+function dictScoreEn(entry, rawQ) {
+  const q = dictNorm(rawQ); if (!q) return 0;
+  const w = entry.key;
+  let s = 0;
+  if (w === q) s = 1000;
+  else if (q.length >= 3 && dictStems(q).indexOf(w) >= 0) s = 760 - Math.min(60, Math.max(0, q.length - w.length) * 6);
+  else if (w.indexOf(q) === 0) s = 620 - Math.min(80, (w.length - q.length) * 5);
+  else if (q.length >= 2 && w.indexOf(q) > 0) s = 440 - Math.min(140, w.indexOf(q) * 8) - Math.min(40, (w.length - q.length) * 2);
+  else if (q.length >= 3 && Math.abs(w.length - q.length) <= Math.min(2, Math.floor(q.length / 2))) {
+    const d = dictEditDist(q, w);
+    if (d === 1) s = 320 - Math.abs(w.length - q.length) * 12 + dictCommonPrefix(q, w) * 8;
+    else if (d === 2 && q.length >= 5) s = 170 + dictCommonPrefix(q, w) * 8;
+  }
+  if (s > 0) s += entry.high ? 24 : 0;
+  return s;
+}
+function dictScorePhrase(ph, rawQ) {
+  const q = dictNorm(rawQ), e = dictNorm(ph.en);
+  if (!q || !e) return 0;
+  if (e === q) return 900;
+  if (e.indexOf(q) === 0) return 560 - Math.min(90, (e.length - q.length) * 4);
+  if (q.length >= 3 && e.indexOf(q) >= 0) return 360 - Math.min(100, e.indexOf(q) * 6);
+  return 0;
+}
+function dictScoreZh(entry, rawQ) {
+  const q = String(rawQ || "").trim(); if (!q) return { score: 0, hits: [] };
+  const ql = q.toLowerCase();
+  let score = 0; const hits = [];
+  entry.senses.forEach(s => {
+    s.terms.forEach(t => {
+      const tl = t.toLowerCase();
+      let sc = 0;
+      if (tl === ql) sc = 520;
+      else if (tl.indexOf(ql) === 0) sc = 430 - Math.min(60, (t.length - q.length) * 3);
+      else if (tl.indexOf(ql) > 0) sc = 360 - Math.min(90, tl.indexOf(ql) * 6);
+      if (sc > 0) { if (sc > score) score = sc; if (hits.indexOf(t) < 0) hits.push(t); }
+    });
+  });
+  if (!score && entry.meaning.toLowerCase().indexOf(ql) >= 0) { score = 230; hits.push(q); }
+  if (score > 0) score += entry.high ? 18 : 0;
+  return { score: score, hits: hits };
+}
+function dictSearchEn(index, rawQ) {
+  const q = dictNorm(rawQ); if (!q) return { words: [], phrases: [] };
+  const words = [];
+  index.entries.forEach(e => { const s = dictScoreEn(e, q); if (s > 0) words.push({ entry: e, score: s }); });
+  words.sort((a, b) => b.score - a.score || (a.entry.key < b.entry.key ? -1 : 1));
+  const phrases = [];
+  index.phrases.forEach(p => { const s = dictScorePhrase(p, q); if (s > 0) phrases.push({ phrase: p, score: s }); });
+  phrases.sort((a, b) => b.score - a.score || (a.phrase.en.length - b.phrase.en.length) || (a.phrase.en < b.phrase.en ? -1 : 1));
+  return { words: words, phrases: phrases };
+}
+function dictSearchZh(index, rawQ) {
+  const q = String(rawQ || "").trim(); if (!q) return { words: [], phrases: [] };
+  const ql = q.toLowerCase();
+  const words = [];
+  index.entries.forEach(e => { const r = dictScoreZh(e, q); if (r.score > 0) words.push({ entry: e, score: r.score, hits: r.hits }); });
+  words.sort((a, b) => b.score - a.score || (a.entry.key.length - b.entry.key.length) || (a.entry.key < b.entry.key ? -1 : 1));
+  const phrases = [];
+  index.phrases.forEach(p => {
+    const zl = p.zh.toLowerCase(), el = dictNorm(p.en);
+    let s = 0;
+    if (zl === ql) s = 500;
+    else if (zl.indexOf(ql) === 0) s = 400 - Math.min(60, (p.zh.length - q.length) * 3);
+    else if (zl.indexOf(ql) > 0) s = 330 - Math.min(80, zl.indexOf(ql) * 5);
+    else if (el === ql) s = 600;
+    if (s > 0) phrases.push({ phrase: p, score: s });
+  });
+  phrases.sort((a, b) => b.score - a.score || (a.phrase.en.length - b.phrase.en.length) || (a.phrase.en < b.phrase.en ? -1 : 1));
+  return { words: words, phrases: phrases };
+}
+function dictPosLabel(pos) { return pos === "phr." ? "短语" : pos; }
+function dictShortZh(entry) {
+  const s = entry.senses && entry.senses[0];
+  return s ? s.text : (entry.meaning || "");
+}
+function dictSuggest(index, rawQ, dir) {
+  const q = String(rawQ || "").trim(); if (!q) return [];
+  const out = [], seen = Object.create(null);
+  if (dir === "zh") {
+    const r = dictSearchZh(index, q);
+    r.words.slice(0, 8).forEach(it => {
+      const term = (it.hits && it.hits[0]) || q;
+      const id = "w|" + it.entry.key; if (seen[id]) return; seen[id] = 1;
+      out.push({ kind: "word", query: term, label: term, sub: it.entry.word + " · " + dictShortZh(it.entry), phonetic: "" });
+    });
+    r.phrases.slice(0, 4).forEach(it => {
+      const id = "p|" + it.phrase.key + "|" + dictNorm(it.phrase.en); if (seen[id]) return; seen[id] = 1;
+      out.push({ kind: "phrase", query: it.phrase.zh, label: it.phrase.zh, sub: it.phrase.en + " · 短语", phonetic: "" });
+    });
+    return out.slice(0, 10);
+  }
+  const r = dictSearchEn(index, q);
+  r.words.slice(0, 8).forEach(it => {
+    const id = "w|" + it.entry.key; if (seen[id]) return; seen[id] = 1;
+    out.push({ kind: "word", query: it.entry.word, label: it.entry.word, sub: dictShortZh(it.entry), phonetic: it.entry.phonetic });
+  });
+  r.phrases.slice(0, 4).forEach(it => {
+    const id = "p|" + dictNorm(it.phrase.en); if (seen[id]) return; seen[id] = 1;
+    out.push({ kind: "phrase", query: it.phrase.en, label: it.phrase.en, sub: it.phrase.zh, phonetic: "" });
+  });
+  return out.slice(0, 10);
+}
+function dictResolveDir(q, mode) {
+  if (mode === "en" || mode === "zh") return mode;
+  return dictHasCJK(q) ? "zh" : "en";
+}
+function dictHl(text, q) {
+  const s = String(text == null ? "" : text), qq = String(q || "").trim();
+  if (!qq) return dictEsc(s);
+  const low = s.toLowerCase(), ql = qq.toLowerCase();
+  let out = "", pos = 0, i;
+  while ((i = low.indexOf(ql, pos)) >= 0) {
+    out += dictEsc(s.slice(pos, i)) + '<mark class="dh">' + dictEsc(s.slice(i, i + ql.length)) + "</mark>";
+    pos = i + ql.length;
+  }
+  out += dictEsc(s.slice(pos));
+  return out;
+}
+function dictEsc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+/* ==== DICT-CORE-END ==== */
+
+/* ==== 词典界面（依赖 DOM / state / localStorage） ==== */
+const DICT_FAV_KEY = "cihui_dict_fav_v1", DICT_HIST_KEY = "cihui_dict_history_v1", DICT_DIR_KEY = "cihui_dict_dir_v1";
+let dictMode = "auto";
+try { const _m = localStorage.getItem(DICT_DIR_KEY); if (_m === "auto" || _m === "en" || _m === "zh") dictMode = _m; } catch (e) {}
+let dictFavs = dictReadList(DICT_FAV_KEY);
+let dictHist = dictReadList(DICT_HIST_KEY);
+let DICT_CACHE = null;
+let dictLast = { q: "", dir: "en", words: [], phrases: [], detailKey: null, fromList: false };
+let dictSugList = [], dictSugIdx = -1;
+let dictInited = false;
+
+function dictReadList(key) {
+  try {
+    const a = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(a) ? a.filter(x => typeof x === "string" && x.trim()) : [];
+  } catch (e) { return []; }
+}
+function dictWriteList(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {} }
+function dictIsFav(k) { return dictFavs.indexOf(dictNorm(k)) >= 0; }
+function dictIndex() {
+  if (DICT_CACHE) return DICT_CACHE;
+  const highSet = (typeof HIGH_FREQ_SET !== "undefined") ? HIGH_FREQ_SET
+    : new Set((typeof HIGH_FREQ !== "undefined" ? HIGH_FREQ : []).map(x => String(x).toLowerCase()));
+  const colloc = (typeof COLLOC !== "undefined") ? COLLOC : {};
+  const extra = (typeof DICT_EXTRA !== "undefined") ? DICT_EXTRA : [];
+  const words = (state && Array.isArray(state.words)) ? state.words : [];
+  DICT_CACHE = dictBuildIndex(words, extra, colloc, highSet);
+  return DICT_CACHE;
+}
+function dictCardHtml(e, opts) {
+  opts = opts || {};
+  const k = e.key;
+  const phon = e.phonetic || (typeof lookupPhonetic === "function" ? lookupPhonetic(e.word) : "");
+  const fav = dictIsFav(k);
+  const high = (typeof freqBadgeHtml === "function") ? (freqBadgeHtml(e.word) || "") : "";
+  let h = '<article class="dict-card" data-dword="' + dictEsc(k) + '">';
+  h += '<div class="dc-top"><div class="dc-word-row"><h3 class="dc-word">' + dictEsc(e.word) + "</h3>" +
+    (phon ? '<span class="dc-phon">/' + dictEsc(phon) + "/</span>" : "") +
+    '<button type="button" class="dc-spk" data-dspeak="' + dictEsc(e.word) + '" aria-label="朗读 ' + dictEsc(e.word) + '" title="听发音">🔊</button>' +
+    high + (e.extra ? '<span class="dc-tag">补充词典</span>' : "") +
+    '</div><button type="button" class="dc-fav' + (fav ? " on" : "") + '" data-dfav="' + dictEsc(k) +
+    '" aria-pressed="' + (fav ? "true" : "false") + '" aria-label="收藏" title="收藏 / 取消收藏">' + (fav ? "★" : "☆") + "</button></div>";
+  h += '<div class="dc-spk-msg" id="dict-spk-msg" role="status"></div>';
+  h += '<div class="dc-senses">';
+  e.senses.forEach(s => {
+    h += '<div class="dc-sense">' + (s.pos ? '<span class="dc-pos">' + dictEsc(dictPosLabel(s.pos)) + "</span>" : "") +
+      '<span class="dc-zh">' + dictEsc(s.text) + "</span></div>";
+  });
+  h += "</div>";
+  const collocPairs = (e.colloc && e.colloc.length) ? e.colloc.filter(p => p && p.length >= 2) : [];
+  const pairs = collocPairs.length ? collocPairs : dictMnPairs(e.mn);
+  if (pairs.length) {
+    h += '<div class="dc-sec"><div class="dc-sec-title">' + (collocPairs.length ? "常见搭配" : "常见搭配 · 助记") + '</div><div class="dc-colloc">';
+    pairs.forEach(p => {
+      h += '<div class="dc-colloc-row"><span class="dc-colloc-en">' + dictEsc(p[0]) + '</span><span class="dc-colloc-zh">' + dictEsc(p[1]) + "</span></div>";
+    });
+    h += "</div></div>";
+    if (collocPairs.length && e.mn) {
+      h += '<div class="dc-sec"><div class="dc-sec-title">助记</div><div class="dc-mn">' + dictEsc(e.mn) + "</div></div>";
+    }
+  } else if (e.mn) {
+    h += '<div class="dc-sec"><div class="dc-sec-title">助记</div><div class="dc-mn">' + dictEsc(e.mn) + "</div></div>";
+  }
+  if (e.example) {
+    h += '<div class="dc-sec"><div class="dc-sec-title">例句</div><div class="dc-ex">' + dictEsc(e.example) + "</div>" +
+      (e.exampleZh ? '<div class="dc-ex-zh">' + dictEsc(e.exampleZh) + "</div>" : "") + "</div>";
+  }
+  h += "</article>";
+  return h;
+}
+function dictEnRowHtml(e) {
+  const fav = dictIsFav(e.key);
+  const phon = e.phonetic || "";
+  const high = (typeof freqBadgeHtml === "function") ? (freqBadgeHtml(e.word) || "") : "";
+  return '<div class="dr-row" data-dopen="' + dictEsc(e.key) + '" role="button" tabindex="0">' +
+    '<div class="dr-row-main"><div class="dr-row-top"><span class="dr-row-word">' + dictEsc(e.word) + "</span>" +
+    (phon ? '<span class="dr-row-ph">/' + dictEsc(phon) + "/</span>" : "") + high + "</div>" +
+    '<div class="dr-row-zh">' + dictEsc(e.senses.map(s => s.text).join("；")) + "</div></div>" +
+    '<button type="button" class="dc-fav row-fav' + (fav ? " on" : "") + '" data-dfav="' + dictEsc(e.key) +
+    '" aria-pressed="' + (fav ? "true" : "false") + '" aria-label="收藏">' + (fav ? "★" : "☆") + "</button>" +
+    '<span class="dr-row-go">›</span></div>';
+}
+function dictZhRowHtml(it, q) {
+  const e = it.entry;
+  const fav = dictIsFav(e.key);
+  const phon = e.phonetic || "";
+  const high = (typeof freqBadgeHtml === "function") ? (freqBadgeHtml(e.word) || "") : "";
+  const hitSet = it.hits || [];
+  const zh = hitSet.length ? hitSet.map(t => dictHl(t, q)).join("、") : dictEsc(e.senses.map(s => s.text).join("；"));
+  const others = e.senses.map(s => s.text).filter(t => hitSet.indexOf(t) < 0).join("；");
+  return '<div class="dr-row" data-dopen="' + dictEsc(e.key) + '" role="button" tabindex="0">' +
+    '<div class="dr-row-main"><div class="dr-row-top"><span class="dr-row-word">' + dictEsc(e.word) + "</span>" +
+    (phon ? '<span class="dr-row-ph">/' + dictEsc(phon) + "/</span>" : "") + high + "</div>" +
+    '<div class="dr-row-zh">' + zh + (others ? ' <span class="dr-others">/ ' + dictEsc(others) + "</span>" : "") + "</div></div>" +
+    '<button type="button" class="dc-fav row-fav' + (fav ? " on" : "") + '" data-dfav="' + dictEsc(e.key) +
+    '" aria-pressed="' + (fav ? "true" : "false") + '" aria-label="收藏">' + (fav ? "★" : "☆") + "</button>" +
+    '<span class="dr-row-go">›</span></div>';
+}
+function dictPhraseRowHtml(p, q) {
+  return '<div class="dr-row phrase-row" data-dopen="' + dictEsc(p.key) + '" role="button" tabindex="0">' +
+    '<div class="dr-row-main"><div class="dr-row-top"><span class="dr-row-word">' + (q ? dictHl(p.en, q) : dictEsc(p.en)) +
+    '</span><span class="dr-tag">短语</span></div>' +
+    '<div class="dr-row-zh">' + (q ? dictHl(p.zh, q) : dictEsc(p.zh)) + ' <span class="dr-others">/ 见</span> <span class="dr-src">' +
+    dictEsc(p.word) + "</span></div></div>" +
+    '<span class="dr-row-go">›</span></div>';
+}
+function dictSyncFavButtons() {
+  document.querySelectorAll("#p-dict [data-dfav]").forEach(b => {
+    const on = dictIsFav(b.getAttribute("data-dfav"));
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    const isRow = b.classList.contains("row-fav");
+    b.textContent = on ? "★" : "☆";
+    if (isRow) b.setAttribute("aria-label", on ? "取消收藏" : "收藏");
+  });
+}
+function renderDictSide() {
+  const hbox = document.getElementById("dict-hist"), fbox = document.getElementById("dict-fav");
+  if (hbox) {
+    hbox.innerHTML = dictHist.length
+      ? dictHist.map(q => '<button type="button" class="ds-chip" data-dhist="' + dictEsc(q) + '" title="再次查询：' + dictEsc(q) + '">' + dictEsc(q) + "</button>").join("")
+      : '<span class="ds-empty">还没有搜索记录</span>';
+  }
+  if (fbox) {
+    const idx = dictIndex();
+    fbox.innerHTML = dictFavs.length
+      ? dictFavs.map(k => { const e = idx.byWord[k]; return '<button type="button" class="ds-chip fav" data-dfav-chip="' + dictEsc(k) + '">★ ' + dictEsc(e ? e.word : k) + "</button>"; }).join("")
+      : '<span class="ds-empty">点结果右上角 ☆ 可收藏单词</span>';
+    const cnt = document.getElementById("dict-fav-count");
+    if (cnt) cnt.textContent = dictFavs.length ? String(dictFavs.length) : "";
+  }
+}
+function dictUpdateHint() {
+  const el = document.getElementById("dict-hint"); if (!el) return;
+  const input = document.getElementById("dict-q");
+  const q = input ? input.value.trim() : "";
+  let txt;
+  if (dictMode === "en") txt = '手动方向：<b>英 → 中</b> · 输入英文单词或短语，查中文释义';
+  else if (dictMode === "zh") txt = '手动方向：<b>中 → 英</b> · 输入中文词语，找对应英文表达';
+  else if (q) txt = '已自动识别：<b>' + (dictHasCJK(q) ? "中 → 英" : "英 → 中") + "</b> · 回车查询";
+  else txt = '自动识别输入语言：<b>英文</b> 查中文释义，<b>中文</b> 找英文表达';
+  el.innerHTML = txt;
+}
+function dictSetMode(mode) {
+  dictMode = (mode === "en" || mode === "zh") ? mode : "auto";
+  try { localStorage.setItem(DICT_DIR_KEY, dictMode); } catch (e) {}
+  document.querySelectorAll("#dict-dir button").forEach(b => b.classList.toggle("on", b.getAttribute("data-dir") === dictMode));
+  dictUpdateHint();
+  const q = (document.getElementById("dict-q") || {}).value || "";
+  if (q.trim()) renderDictSuggest();
+}
+function dictAddHist(q) {
+  q = String(q || "").trim(); if (!q) return;
+  const k = dictNorm(q);
+  dictHist = [q].concat(dictHist.filter(x => dictNorm(x) !== k)).slice(0, 20);
+  dictWriteList(DICT_HIST_KEY, dictHist);
+  renderDictSide();
+}
+function dictHideSug() {
+  const box = document.getElementById("dict-sug");
+  if (box) { box.hidden = true; box.innerHTML = ""; }
+  dictSugList = []; dictSugIdx = -1;
+}
+function dictSyncSugAct() {
+  const box = document.getElementById("dict-sug"); if (!box) return;
+  box.querySelectorAll(".dict-sug-item").forEach((b, i) => {
+    b.classList.toggle("act", i === dictSugIdx);
+    if (i === dictSugIdx && b.scrollIntoView) { try { b.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+  });
+}
+function renderDictSuggest() {
+  const input = document.getElementById("dict-q"), box = document.getElementById("dict-sug");
+  if (!input || !box) return;
+  const q = input.value.trim();
+  const clr = document.getElementById("dict-clear");
+  if (clr) clr.classList.toggle("on", q.length > 0);
+  dictUpdateHint();
+  if (!q) { dictHideSug(); return; }
+  const dir = dictResolveDir(q, dictMode);
+  const list = dictSuggest(dictIndex(), q, dir);
+  dictSugList = list; dictSugIdx = -1;
+  if (!list.length) { box.hidden = true; box.innerHTML = ""; return; }
+  box.innerHTML = list.map((it, i) => {
+    if (dir === "zh") {
+      return '<button type="button" class="dict-sug-item" data-sug="' + i + '"><span class="si-w">' + dictEsc(it.label) +
+        '</span><span class="si-m">' + dictEsc(it.sub) + "</span></button>";
+    }
+    return '<button type="button" class="dict-sug-item" data-sug="' + i + '"><span class="si-w">' + dictEsc(it.label) + "</span>" +
+      (it.phonetic ? '<span class="si-ph">/' + dictEsc(it.phonetic) + "/</span>" : "") +
+      '<span class="si-m">' + dictEsc(it.sub) + "</span></button>";
+  }).join("");
+  box.hidden = false;
+}
+function dictPickSug(i) {
+  const it = dictSugList[i]; if (!it) return;
+  const input = document.getElementById("dict-q");
+  dictHideSug();
+  if (input) input.value = it.query;
+  dictRun(it.query, true);
+}
+function dictShowWelcome() {
+  const box = document.getElementById("dict-result"); if (!box) return;
+  dictLast = { q: "", dir: "en", words: [], phrases: [], detailKey: null, fromList: false };
+  const idx = dictIndex();
+  const exEn = ["company", "environment", "achieve", "abandon"].filter(w => idx.byWord[w]);
+  const exZh = ["公司", "环境", "实现", "放弃"];
+  box.innerHTML = '<div class="dict-welcome"><div class="dw-ico">📖</div>' +
+    '<div class="dw-title">双向词典 · 英 ⇄ 中</div>' +
+    '<p class="dw-sub">收录 <b>' + idx.entries.length + "</b> 个词条、" + idx.phrases.length + " 组搭配短语<br>输入英文查中文释义，输入中文找英文表达</p>" +
+    '<div class="dict-try"><div class="dt-label">试试这些词</div><div class="dict-chips">' +
+    exEn.concat(exZh).map(w => '<button type="button" class="ds-chip" data-dq="' + dictEsc(w) + '">' + dictEsc(w) + "</button>").join("") +
+    "</div></div></div>";
+}
+function dictRenderResult() {
+  const box = document.getElementById("dict-result"); if (!box) return;
+  const st = dictLast;
+  if (!st || !st.q) { dictShowWelcome(); return; }
+  const isZh = st.dir === "zh";
+  const words = st.words || [], phrases = st.phrases || [];
+  const idx = dictIndex();
+  if (st.detailKey) {
+    const e = idx.byWord[st.detailKey];
+    if (e) {
+      box.innerHTML = (st.fromList ? '<button type="button" class="dict-back" data-dback="1">← 返回「' + dictEsc(st.q) + "」的搜索结果</button>" : "") + dictCardHtml(e);
+      dictSyncFavButtons();
+      return;
+    }
+  }
+  if (!words.length && !phrases.length) {
+    let html = '<div class="dict-empty"><div class="de-ico">🔍</div><div class="de-title">没有找到「' + dictEsc(st.q) + "」的相关词条</div>" +
+      '<p class="de-sub">' + (isZh
+        ? "可以输入更短的核心词试试（如「公司」而不是整句）；或点上方切换为「英 → 中」。"
+        : "检查一下拼写；或只输入词根 / 前几个字母；也可以切换为「中 → 英」查询中文。") + "</p>";
+    if (!isZh && st.q.length >= 3) {
+      const sug = dictSuggest(idx, st.q, "en").filter(x => x.kind === "word").slice(0, 5);
+      if (sug.length) html += '<div class="dict-chips">' + sug.map(x => '<button type="button" class="ds-chip" data-dq="' + dictEsc(x.query) + '">' + dictEsc(x.label) + "</button>").join("") + "</div>";
+    }
+    html += "</div>";
+    box.innerHTML = html;
+    return;
+  }
+  let html = '<div class="dr-head"><span class="dr-count">' + (isZh ? "中 → 英" : "英 → 中") + " · 共 " + (words.length + phrases.length) + " 条结果</span></div>";
+  if (!isZh) {
+    const exact = (words.length && words[0].score >= 1000) ? words[0].entry : null;
+    if (exact) {
+      html += dictCardHtml(exact);
+      const rest = words.slice(1);
+      if (rest.length) {
+        html += '<div class="dr-sec-title">其他相关词（' + rest.length + "）</div>";
+        html += '<div class="dr-list">' + rest.slice(0, 20).map(it => dictEnRowHtml(it.entry)).join("") + "</div>";
+      }
+    } else {
+      html += '<div class="dr-list">' + words.slice(0, 20).map(it => dictEnRowHtml(it.entry)).join("") + "</div>";
+    }
+    if (phrases.length) {
+      html += '<div class="dr-sec-title">相关短语（' + phrases.length + "）</div>";
+      html += '<div class="dr-list">' + phrases.slice(0, 12).map(it => dictPhraseRowHtml(it.phrase, "")).join("") + "</div>";
+    }
+  } else {
+    html += '<div class="dr-list">' +
+      words.slice(0, 25).map(it => dictZhRowHtml(it, st.q)).join("") +
+      phrases.slice(0, 10).map(it => dictPhraseRowHtml(it.phrase, "")).join("") + "</div>";
+    if (words.length > 25 || phrases.length > 10) html += '<p class="muted" style="margin-top:8px">仅显示前 25 条，输入更具体的中文词可以缩小范围。</p>';
+  }
+  box.innerHTML = html;
+  dictSyncFavButtons();
+}
+function dictRun(q, record) {
+  const input = document.getElementById("dict-q");
+  q = String(q == null ? (input ? input.value : "") : q).trim();
+  if (!q) { dictShowWelcome(); return; }
+  if (input && input.value !== q) input.value = q;
+  const dir = dictResolveDir(q, dictMode);
+  const idx = dictIndex();
+  const res = dir === "zh" ? dictSearchZh(idx, q) : dictSearchEn(idx, q);
+  dictLast = { q: q, dir: dir, words: res.words || [], phrases: res.phrases || [], detailKey: null, fromList: false };
+  if (record !== false) dictAddHist(q);
+  dictRenderResult();
+  dictHideSug();
+  dictUpdateHint();
+  const clr = document.getElementById("dict-clear");
+  if (clr) clr.classList.toggle("on", q.length > 0);
+}
+function dictOpenDetail(key, fromList) {
+  const idx = dictIndex();
+  const e = idx.byWord[key]; if (!e) return;
+  dictLast.detailKey = e.key;
+  dictLast.fromList = !!fromList;
+  dictRenderResult();
+}
+function dictToggleFav(key) {
+  key = dictNorm(key); if (!key) return;
+  const e = dictIndex().byWord[key];
+  const label = e ? e.word : key;
+  const i = dictFavs.indexOf(key);
+  if (i >= 0) { dictFavs.splice(i, 1); toast("已取消收藏：" + label); }
+  else { dictFavs.unshift(key); dictFavs = dictFavs.slice(0, 60); toast("已收藏：" + label); }
+  dictWriteList(DICT_FAV_KEY, dictFavs);
+  renderDictSide();
+  dictSyncFavButtons();
+}
+function dictOnShow() {
+  dictInited = true;
+  renderDictSide();
+  dictUpdateHint();
+  const input = document.getElementById("dict-q");
+  if (input && input.value.trim()) {
+    if (!dictLast || !dictLast.q) dictRun(input.value, false);
+  } else if (!dictLast || !dictLast.q) {
+    dictShowWelcome();
+  }
+}
+function dictOnDataChange() {
+  DICT_CACHE = null;
+  const p = document.getElementById("p-dict");
+  if (!p || !p.classList.contains("on")) return;
+  renderDictSide();
+  const input = document.getElementById("dict-q");
+  const q = input ? input.value.trim() : "";
+  if (q) dictRun(q, false); else dictShowWelcome();
+}
+
+(function initDictUi() {
+  const q = document.getElementById("dict-q");
+  if (!q) return;
+  document.querySelectorAll("#dict-dir button").forEach(b => b.classList.toggle("on", b.getAttribute("data-dir") === dictMode));
+  dictUpdateHint();
+  renderDictSide();
+  dictShowWelcome();
+
+  q.addEventListener("input", renderDictSuggest);
+  q.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") {
+      if (dictSugList.length) { e.preventDefault(); dictSugIdx = (dictSugIdx + 1) % dictSugList.length; dictSyncSugAct(); }
+    } else if (e.key === "ArrowUp") {
+      if (dictSugList.length) { e.preventDefault(); dictSugIdx = (dictSugIdx - 1 + dictSugList.length) % dictSugList.length; dictSyncSugAct(); }
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (dictSugIdx >= 0 && dictSugList[dictSugIdx]) dictPickSug(dictSugIdx);
+      else { dictHideSug(); dictRun(); }
+    } else if (e.key === "Escape") {
+      dictHideSug();
+    }
+  });
+  q.addEventListener("blur", () => setTimeout(dictHideSug, 130));
+  q.addEventListener("focus", () => { if (q.value.trim()) renderDictSuggest(); });
+
+  const sug = document.getElementById("dict-sug");
+  if (sug) sug.addEventListener("mousedown", e => {
+    const b = e.target.closest("[data-sug]");
+    if (b) { e.preventDefault(); dictPickSug(Number(b.getAttribute("data-sug"))); }
+  });
+
+  const clr = document.getElementById("dict-clear");
+  if (clr) clr.onclick = () => { q.value = ""; renderDictSuggest(); dictShowWelcome(); q.focus(); };
+  const go = document.getElementById("dict-go");
+  if (go) go.onclick = () => { dictHideSug(); dictRun(); };
+  const dir = document.getElementById("dict-dir");
+  if (dir) dir.addEventListener("click", e => {
+    const b = e.target.closest("button[data-dir]"); if (!b) return;
+    const d = b.getAttribute("data-dir");
+    if (d === dictMode) return;
+    dictSetMode(d);
+    const cur = q.value.trim();
+    if (cur) dictRun(cur, false);
+  });
+
+  const hist = document.getElementById("dict-hist");
+  if (hist) hist.addEventListener("click", e => {
+    const b = e.target.closest("[data-dhist]"); if (!b) return;
+    dictSetMode("auto");
+    dictRun(b.getAttribute("data-dhist"), false);
+  });
+  const histClear = document.getElementById("dict-hist-clear");
+  if (histClear) histClear.onclick = () => { if (!dictHist.length) return; dictHist = []; dictWriteList(DICT_HIST_KEY, dictHist); renderDictSide(); };
+  const fav = document.getElementById("dict-fav");
+  if (fav) fav.addEventListener("click", e => {
+    const b = e.target.closest("[data-dfav-chip]"); if (!b) return;
+    const k = b.getAttribute("data-dfav-chip");
+    const e2 = dictIndex().byWord[k];
+    const w = e2 ? e2.word : k;
+    dictSetMode("auto");
+    dictRun(w, true);
+  });
+
+  const result = document.getElementById("dict-result");
+  if (result) {
+    result.addEventListener("click", e => {
+      const favBtn = e.target.closest("[data-dfav]");
+      if (favBtn) { e.stopPropagation(); dictToggleFav(favBtn.getAttribute("data-dfav")); return; }
+      const spk = e.target.closest("[data-dspeak]");
+      if (spk) {
+        const msg = document.getElementById("dict-spk-msg");
+        if (typeof speak === "function") speak(spk.getAttribute("data-dspeak"), typeof curAccent === "function" ? curAccent() : "us", msg || undefined);
+        return;
+      }
+      const back = e.target.closest("[data-dback]");
+      if (back) { dictLast.detailKey = null; dictLast.fromList = false; dictRenderResult(); return; }
+      const open = e.target.closest("[data-dopen]");
+      if (open) { dictOpenDetail(open.getAttribute("data-dopen"), true); return; }
+      const dq = e.target.closest("[data-dq]");
+      if (dq) { dictRun(dq.getAttribute("data-dq"), true); }
+    });
+    result.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const row = e.target.closest && e.target.closest(".dr-row");
+      if (!row) return;
+      e.preventDefault();
+      dictOpenDetail(row.getAttribute("data-dopen"), true);
+    });
+  }
+})();
+
+function renderAll() { renderStats(); renderFilter(); renderLib(); if (typeof dictOnDataChange === "function") dictOnDataChange(); }
 
 // ---------- 事件 ----------
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
@@ -3645,6 +4498,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   if (b.dataset.tab === "lib") renderLib();
   if (b.dataset.tab === "vocab") renderVocab();
   if (b.dataset.tab === "lib") renderImgProgress();
+  if (b.dataset.tab === "dict") dictOnShow();
 });
 
 // 视口/地址栏/工具栏变化后重新量底栏与可视高度（防底栏压住卡片）
