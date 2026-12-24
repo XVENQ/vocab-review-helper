@@ -221,6 +221,7 @@ self.addEventListener("fetch", e => {
   const base = new URL(self.registration.scope).pathname;
   const p = url.pathname.startsWith(base) ? url.pathname.slice(base.length - 1) : url.pathname;
   if (p.startsWith("/data/") || p.startsWith("/api/") || p.startsWith("/tts/")) return;   // 数据与音频永不缓存（音频走浏览器直连 + IndexedDB）
+  if (p.startsWith("/assets/dict/")) return;            // 扩展词典：页面自行存入 IndexedDB（跨版本持久），SW 不缓存
   if (p.startsWith("/assets/words/")) {                  // 词图：独立持久缓存（cache-first，命中零请求）
     e.respondWith(caches.open(IMG_CACHE).then(c => c.match(e.request).then(hit => {
       if (hit) return hit;
