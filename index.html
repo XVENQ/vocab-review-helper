@@ -903,7 +903,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261224_1638</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261224_2228</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -5005,16 +5005,37 @@ applyTheme();
 (async function boot() {
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     // 非阻塞注册：sw.js 校新不挡首屏
+    const hadCtrl = !!navigator.serviceWorker.controller;   // 首次访问（此前无壳）不触发自动刷新
+    let swSwapping = false;
     navigator.serviceWorker.register("sw.js").then(reg => {
       reg.addEventListener("updatefound", () => {
         const nw = reg.installing;
         if (nw) nw.addEventListener("statechange", () => {
           if (nw.state === "installed" && navigator.serviceWorker.controller) {
-            try { toast("新版本已就绪，刷新页面生效"); } catch (e) {}
+            try { toast("正在切换到新版本…"); } catch (e) {}
           }
         });
       });
+      // PWA 从后台恢复不产生导航，浏览器不会主动查 sw.js：回前台时补查一次，新版本自动接管
+      const checkSw = () => {
+        if (document.visibilityState !== "visible") return;
+        reg.update().catch(() => {});
+      };
+      document.addEventListener("visibilitychange", checkSw);
+      window.addEventListener("focus", checkSw);
+      window.addEventListener("load", () => reg.update().catch(() => {}), { once: true });
     }).catch(() => {});                                 // 局域网 http 无 sw.js：静默跳过
+    // 新 Service Worker 接管后自动刷新一次：直接进入新版，不再需要手动刷新两遍
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadCtrl || swSwapping) return;
+      swSwapping = true;
+      try {
+        const last = Number(sessionStorage.getItem("sw_reload_ts") || 0);
+        if (Date.now() - last < 10000) return;          // 10 秒内不重复刷新，防循环
+        sessionStorage.setItem("sw_reload_ts", String(Date.now()));
+      } catch (e) {}
+      location.reload();
+    });
     navigator.serviceWorker.addEventListener("message", e => {   // 壳 SWR 后台校新发现内容变了
       if (e.data && e.data.type === "app-update") {
         try { toast("已下载新版本 " + (e.data.v || "").replace("beici-v", "v") + "，刷新页面生效"); } catch (err) {}
