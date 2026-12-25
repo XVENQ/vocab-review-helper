@@ -33,6 +33,9 @@ eq("收藏/历史 localStorage 键", html.includes('cihui_dict_fav_v1') && html.
 eq("移动端导航 6 标签收紧", html.includes("nav button{padding:8px 5px;font-size:13px;white-space:nowrap;flex:1 1 auto;text-align:center}"));
 eq("结果卡渲染词形变化区与样式", html.includes('class="dc-sec dc-forms-sec"') && html.includes("词形变化") && html.includes(".dc-form{") && html.includes(".dc-form.hit"));
 eq("点击词形 chip 查询该变形", html.includes('e.target.closest("[data-dform]")') && html.includes("dictRun(fw, true)"));
+eq("启动时从 IDB 预热扩展词库（不联网、不闪旧数字）", html.includes("function dictWarmFromIdb()") && html.includes("dictWarmFromIdb();") && html.includes("if (DICT_BIG.status !== \"idle\" || DICT_BIG_WARM) return;"));
+eq("加载中/待加载欢迎文案不显示旧词条数", !html.includes("正在加载扩展词库…当前可用") && html.includes("正在加载扩展词库…（首次约 4.5MB，请稍候）") && html.includes('else sub = "正在准备词典…"'));
+eq("统一切换面板前先渲染词典内容", html.indexOf('if (b.dataset.tab === "dict") dictOnShow();') < html.indexOf('$("#p-" + b.dataset.tab).classList.add("on");'));
 
 // ---------- 2. 抽取核心 + 数据 ----------
 const coreM = html.match(/\/\* ==== DICT-CORE-BEGIN[\s\S]*?\/\* ==== DICT-CORE-END ==== \*\//);

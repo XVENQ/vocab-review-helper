@@ -915,7 +915,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261225_0942</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261225_1000</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -4217,6 +4217,28 @@ const DICT_BIG_IDB = "dict_big_v1";
 const DICT_TAG_LABEL = { zk: "中考", gk: "高考", cet4: "CET4", cet6: "CET6", ky: "考研", toefl: "托福", ielts: "雅思", gre: "GRE" };
 let DICT_BIG = { status: "idle", entries: [], byWord: Object.create(null), error: "" };
 let DICT_BIG_P = null;
+function dictBigApplyText(txt) {
+  const obj = JSON.parse(txt);
+  const bi = dictBuildBigIndex(obj && obj.list);
+  if (!bi.entries.length) throw new Error("词典数据为空");
+  DICT_BIG.entries = bi.entries; DICT_BIG.byWord = bi.byWord; DICT_BIG.forms = bi.forms || Object.create(null);
+  DICT_BIG.status = "ready"; DICT_BIG.error = ""; DICT_CACHE = null;
+}
+let DICT_BIG_WARM = null;
+function dictWarmFromIdb() {
+  // 启动时仅从 IndexedDB 预热已下载过的扩展词库（不联网）：刷新后进入词典立刻是最终词条数，
+  // 不会先闪一下「加载中 / 旧词条数」再跳变
+  if (DICT_BIG.status !== "idle" || DICT_BIG_WARM) return;
+  DICT_BIG_WARM = (async () => {
+    try {
+      const c = await idbGet(DICT_BIG_IDB);
+      if (!(c && c.v === DICT_BIG_VER && c.text) || DICT_BIG.status !== "idle") return;
+      dictBigApplyText(c.text);
+      DICT_BIG_WARM = null;
+      dictOnBigLoaded();
+    } catch (e) { DICT_BIG_WARM = null; }
+  })();
+}
 function dictEnsureBig() {
   if (DICT_BIG.status === "ready") return;
   if (DICT_BIG_P) return DICT_BIG_P;
@@ -4224,20 +4246,21 @@ function dictEnsureBig() {
   DICT_BIG_P = (async () => {
     let ok = false, err = "";
     try {
-      let txt = "";
-      try { const c = await idbGet(DICT_BIG_IDB); if (c && c.v === DICT_BIG_VER && c.text) txt = c.text; } catch (e) {}
-      if (!txt) {
-        const r = await fetch(DICT_BIG_URL + "?v=" + DICT_BIG_VER, { cache: "no-cache" });
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        txt = await r.text();
-        try { await idbSet(DICT_BIG_IDB, { v: DICT_BIG_VER, text: txt }); } catch (e) {}
+      if (DICT_BIG_WARM) { try { await DICT_BIG_WARM; } catch (e) {} }
+      if (DICT_BIG.status === "ready") {
+        ok = true;
+      } else {
+        let txt = "";
+        try { const c = await idbGet(DICT_BIG_IDB); if (c && c.v === DICT_BIG_VER && c.text) txt = c.text; } catch (e) {}
+        if (!txt) {
+          const r = await fetch(DICT_BIG_URL + "?v=" + DICT_BIG_VER, { cache: "no-cache" });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          txt = await r.text();
+          try { await idbSet(DICT_BIG_IDB, { v: DICT_BIG_VER, text: txt }); } catch (e) {}
+        }
+        dictBigApplyText(txt);
+        ok = true;
       }
-      const obj = JSON.parse(txt);
-      const bi = dictBuildBigIndex(obj && obj.list);
-      if (!bi.entries.length) throw new Error("词典数据为空");
-      DICT_BIG.entries = bi.entries; DICT_BIG.byWord = bi.byWord; DICT_BIG.forms = bi.forms || Object.create(null);
-      DICT_BIG.status = "ready"; DICT_BIG.error = ""; DICT_CACHE = null;
-      ok = true;
     } catch (e) { err = String((e && e.message) || e || "加载失败"); }
     DICT_BIG_P = null;
     if (ok) dictOnBigLoaded();
@@ -4483,11 +4506,11 @@ function dictShowWelcome() {
     '<div class="dw-title">双向词典 · 英 ⇄ 中</div>' +
     (function () {
       let sub;
-      if (DICT_BIG.status === "ready") sub = "收录 <b>" + idx.entries.length + "</b> 个词条（个人词库 + 扩展词库）";
-      else if (DICT_BIG.status === "loading") sub = "正在加载扩展词库…当前可用 <b>" + idx.entries.length + "</b> 个词条";
-      else if (DICT_BIG.status === "error") sub = "扩展词库未加载，当前仅 <b>" + idx.entries.length + "</b> 个词条 · <span class=\"dh-retry\" data-dretry=\"1\">点此重试</span>";
-      else sub = "收录 <b>" + idx.entries.length + "</b> 个词条";
-      return '<p class="dw-sub">' + sub + "、" + idx.phrases.length + " 组搭配短语<br>输入英文查中文释义，输入中文找英文表达</p>";
+      if (DICT_BIG.status === "ready") sub = "收录 <b>" + idx.entries.length + "</b> 个词条（个人词库 + 扩展词库）、" + idx.phrases.length + " 组搭配短语";
+      else if (DICT_BIG.status === "loading") sub = "正在加载扩展词库…（首次约 4.5MB，请稍候）";
+      else if (DICT_BIG.status === "error") sub = "扩展词库未加载，当前仅 <b>" + idx.entries.length + "</b> 个词条、" + idx.phrases.length + " 组搭配短语 · <span class=\"dh-retry\" data-dretry=\"1\">点此重试</span>";
+      else sub = "正在准备词典…";
+      return '<p class="dw-sub">' + sub + "<br>输入英文查中文释义，输入中文找英文表达</p>";
     })() +
     '<div class="dict-try"><div class="dt-label">试试这些词</div><div class="dict-chips">' +
     exEn.concat(exZh).map(w => '<button type="button" class="ds-chip" data-dq="' + dictEsc(w) + '">' + dictEsc(w) + "</button>").join("") +
@@ -4721,12 +4744,12 @@ function renderAll() { renderStats(); renderFilter(); renderLib(); if (typeof di
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav button").forEach(x => x.classList.remove("on"));
   b.classList.add("on");
+  if (b.dataset.tab === "dict") dictOnShow();     // 先在隐藏态把欢迎页/状态同步好，再显示面板（不闪旧内容）
   document.querySelectorAll(".panel").forEach(p => p.classList.remove("on"));
   $("#p-" + b.dataset.tab).classList.add("on");
   if (b.dataset.tab === "lib") renderLib();
   if (b.dataset.tab === "vocab") renderVocab();
   if (b.dataset.tab === "lib") renderImgProgress();
-  if (b.dataset.tab === "dict") dictOnShow();
 });
 
 // 视口/地址栏/工具栏变化后重新量底栏与可视高度（防底栏压住卡片）
@@ -5088,6 +5111,7 @@ $("#imp-batch").value = todayStr().slice(5);
 
 applyTheme();
 (async function boot() {
+  dictWarmFromIdb();                       // 后台从 IndexedDB 预热已下载的扩展词库（不联网、不阻塞）
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     // 非阻塞注册：sw.js 校新不挡首屏
     const hadCtrl = !!navigator.serviceWorker.controller;   // 首次访问（此前无壳）不触发自动刷新
