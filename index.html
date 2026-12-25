@@ -733,6 +733,18 @@ html.dark .dc-fav.on{color:#f0bf5a}
 .dc-exams{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
 .dc-exams b{font-size:10.5px;font-weight:600;color:var(--ink3);background:var(--line2);border-radius:5px;padding:1px 6px;letter-spacing:.02em;line-height:1.5}
 html.dark .dc-exams b{background:rgba(255,255,255,.09)}
+.dc-forms-sec{margin-top:10px}
+.dc-forms{display:flex;flex-wrap:wrap;gap:6px}
+.dc-form{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--line2);border-radius:999px;
+  padding:3px 10px 3px 8px;font:inherit;font-size:12.5px;line-height:1.5;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.dc-form:hover{border-color:var(--teal)}
+.dc-form:active{transform:scale(.97)}
+.dc-form-lb{font-size:10.5px;font-weight:600;color:var(--ink3);letter-spacing:.02em}
+.dc-form b{font-weight:700;color:var(--ink)}
+.dc-form.hit,.dc-form.hit:hover{border-color:var(--teal);background:var(--tealbg)}
+.dc-form.hit b,.dc-form.hit .dc-form-lb{color:var(--teal)}
+.dc-form-note{margin:8px 0 2px;font-size:12.5px;line-height:1.55;color:var(--teal);background:var(--tealbg);border-radius:8px;padding:5px 9px}
+.dc-form-note b{font-weight:700}
 .dict-hint .dh-retry{color:var(--teal);font-weight:600;cursor:pointer;text-decoration:underline}
 .dict-hint .dh-note{color:var(--ink3)}
 .dl-box{display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 0;color:var(--ink3);font-size:13px}
@@ -903,7 +915,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261224_2228</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261225_0940</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -3929,6 +3941,31 @@ function dictStems(q) {
   }
   return out;
 }
+const DICT_FORM_ORDER = ["p", "d", "i", "3", "s", "r", "t"];
+const DICT_FORM_LABEL = { p: "过去式", d: "过去分词", i: "现在分词", "3": "第三人称单数", s: "复数", r: "比较级", t: "最高级" };
+function dictParseExchange(raw) {
+  // ECDICT exchange 精简串："p:went,d:gone,i:going,3:goes"（同键多形式用逗号分隔）；无有效项返回 null
+  const s = String(raw || "").trim(); if (!s) return null;
+  const out = {};
+  s.split(/[,/]/).forEach(seg => {
+    const i = seg.indexOf(":");
+    if (i <= 0) return;
+    const k = seg.slice(0, i).trim(), v = seg.slice(i + 1).trim().toLowerCase();
+    if (DICT_FORM_ORDER.indexOf(k) < 0 || !v) return;
+    out[k] = out[k] ? (("," + out[k] + ",").indexOf("," + v + ",") >= 0 ? out[k] : out[k] + "," + v) : v;
+  });
+  return Object.keys(out).length ? out : null;
+}
+function dictFormPairs(forms) {
+  // → [{key,label,value}] 供结果卡渲染可点击的词形（同键多形式拆开）
+  const out = [];
+  if (!forms) return out;
+  DICT_FORM_ORDER.forEach(k => {
+    const v = forms[k]; if (!v) return;
+    String(v).split(",").forEach(x => { if (x) out.push({ key: k, label: DICT_FORM_LABEL[k], value: x }); });
+  });
+  return out;
+}
 function dictMnPairs(mn) {
   const out = [];
   String(mn || "").split("→")[0].split(/[；;]/).forEach(part => {
@@ -3941,7 +3978,7 @@ function dictMnPairs(mn) {
   return out;
 }
 function dictBuildIndex(words, extra, colloc, highSet) {
-  const entries = [], byWord = Object.create(null), phrases = [], pseen = Object.create(null);
+  const entries = [], byWord = Object.create(null), phrases = [], pseen = Object.create(null), forms = Object.create(null);
   function addPhrase(en, zh, word, key) {
     const e = dictNorm(en), z = String(zh || "").trim();
     if (!e || !z) return;
@@ -3976,11 +4013,12 @@ function dictBuildIndex(words, extra, colloc, highSet) {
     if (e.colloc) e.colloc.forEach(p => { if (p && p.length >= 2) addPhrase(p[0], p[1], e.word, e.key); });
     if (e.mn) dictMnPairs(e.mn).forEach(p => addPhrase(p[0], p[1], e.word, e.key));
   });
-  return { entries: entries, byWord: byWord, phrases: phrases };
+  return { entries: entries, byWord: byWord, phrases: phrases, forms: forms };
 }
 function dictBuildBigIndex(list) {
-  // 扩展词库（ECDICT 精简）：list = [[word, phonetic, translation, tags], ...]；数组顺序即高频优先序（rank 越小越常用）
-  const entries = [], byWord = Object.create(null);
+  // 扩展词库（ECDICT 精简）：list = [[word, phonetic, translation, tags, exchange?], ...]；数组顺序即高频优先序（rank 越小越常用）
+  // exchange = "p:went,d:gone,i:going,3:goes"（过去式/过去分词/现在分词/三单/复数/比较级/最高级）
+  const entries = [], byWord = Object.create(null), forms = Object.create(null);
   (list || []).forEach((it, i) => {
     if (!Array.isArray(it)) return;
     const word = String(it[0] || "").trim(), k = dictNorm(word);
@@ -3988,17 +4026,36 @@ function dictBuildBigIndex(list) {
     const meaning = String(it[2] || "").trim().replace(/\n+/g, "；");
     const senses = dictParseSenses(meaning);
     if (!senses.length) return;
+    const ex = dictParseExchange(it.length > 4 ? it[4] : "");
     const e = { key: k, word: word, meaning: meaning, senses: senses, phonetic: String(it[1] || "").trim(),
       example: "", exampleZh: "", mn: "", colloc: null, high: false, extra: false, big: true,
-      tags: String(it[3] || "").trim(), rank: i };
+      tags: String(it[3] || "").trim(), rank: i, forms: ex };
     byWord[k] = e; entries.push(e);
+    if (ex) DICT_FORM_ORDER.forEach(fk => {
+      const v = ex[fk]; if (!v) return;
+      String(v).split(",").forEach(fv => {
+        const q = dictNorm(fv); if (!q || q === k) return;
+        if (!forms[q]) forms[q] = [];
+        if (forms[q].indexOf(k) < 0) forms[q].push(k);
+      });
+    });
   });
-  return { entries: entries, byWord: byWord };
+  return { entries: entries, byWord: byWord, forms: forms };
 }
 function dictMergeBig(index, big) {
-  // 并入主索引：个人词库 / 补充词条优先，扩展词库只补空缺（不改写已有词条）
+  // 并入主索引：个人词库 / 补充词条优先，扩展词库只补空缺（不改写已有词条，只补「词形变化」与反查表）
   if (!index || !big || !big.entries) return index;
-  big.entries.forEach(e => { if (!index.byWord[e.key]) { index.byWord[e.key] = e; index.entries.push(e); } });
+  const fmap = index.forms || (index.forms = Object.create(null));
+  if (big.forms) Object.keys(big.forms).forEach(f => {
+    const src = big.forms[f];
+    if (!fmap[f]) { fmap[f] = src.slice(); return; }
+    src.forEach(k => { if (fmap[f].indexOf(k) < 0) fmap[f].push(k); });
+  });
+  big.entries.forEach(e => {
+    const cur = index.byWord[e.key];
+    if (!cur) { index.byWord[e.key] = e; index.entries.push(e); return; }
+    if (e.forms && !cur.forms) cur.forms = e.forms;      // 个人词库词条也显示词形变化（仅补字段）
+  });
   return index;
 }
 function dictRankOf(entry) { return entry && typeof entry.rank === "number" ? entry.rank : -1; }
@@ -4057,7 +4114,12 @@ function dictScoreZh(entry, rawQ) {
 function dictSearchEn(index, rawQ) {
   const q = dictNorm(rawQ); if (!q) return { words: [], phrases: [] };
   const words = [], stems = q.length >= 3 ? dictStems(q) : null;
-  index.entries.forEach(e => { const s = dictScoreEnQ(e, q, stems); if (s > 0) words.push({ entry: e, score: s }); });
+  const formOf = index.forms && index.forms[q];
+  index.entries.forEach(e => {
+    let s = dictScoreEnQ(e, q, stems);
+    if (!s && formOf && formOf.indexOf(e.key) >= 0) s = 800;   // 查询词是某动词/名词的变形 → 反查原形（went → go、children → child）
+    if (s > 0) words.push({ entry: e, score: s });
+  });
   words.sort((a, b) => b.score - a.score || (dictRankOf(a.entry) - dictRankOf(b.entry)) || (a.entry.key < b.entry.key ? -1 : 1));
   const phrases = [];
   index.phrases.forEach(p => { const s = dictScorePhrase(p, q); if (s > 0) phrases.push({ phrase: p, score: s }); });
@@ -4173,7 +4235,7 @@ function dictEnsureBig() {
       const obj = JSON.parse(txt);
       const bi = dictBuildBigIndex(obj && obj.list);
       if (!bi.entries.length) throw new Error("词典数据为空");
-      DICT_BIG.entries = bi.entries; DICT_BIG.byWord = bi.byWord;
+      DICT_BIG.entries = bi.entries; DICT_BIG.byWord = bi.byWord; DICT_BIG.forms = bi.forms || Object.create(null);
       DICT_BIG.status = "ready"; DICT_BIG.error = ""; DICT_CACHE = null;
       ok = true;
     } catch (e) { err = String((e && e.message) || e || "加载失败"); }
@@ -4225,6 +4287,7 @@ function dictCardHtml(e, opts) {
   const phon = e.phonetic || (typeof lookupPhonetic === "function" ? lookupPhonetic(e.word) : "");
   const fav = dictIsFav(k);
   const high = (typeof freqBadgeHtml === "function") ? (freqBadgeHtml(e.word) || "") : "";
+  const curQ = (typeof dictLast !== "undefined" && dictLast && dictLast.q) ? dictNorm(dictLast.q) : "";
   let h = '<article class="dict-card" data-dword="' + dictEsc(k) + '">';
   h += '<div class="dc-top"><div class="dc-word-row"><h3 class="dc-word">' + dictEsc(e.word) + "</h3>" +
     (phon ? '<span class="dc-phon">/' + dictEsc(phon) + "/</span>" : "") +
@@ -4233,6 +4296,11 @@ function dictCardHtml(e, opts) {
     '</div><button type="button" class="dc-fav' + (fav ? " on" : "") + '" data-dfav="' + dictEsc(k) +
     '" aria-pressed="' + (fav ? "true" : "false") + '" aria-label="收藏" title="收藏 / 取消收藏">' + (fav ? "★" : "☆") + "</button></div>";
   h += '<div class="dc-spk-msg" id="dict-spk-msg" role="status"></div>';
+  if (curQ && curQ !== k && e.forms) {
+    const rel = [];
+    DICT_FORM_ORDER.forEach(fk => { const v = e.forms[fk]; if (v && String(v).split(",").indexOf(curQ) >= 0) rel.push(DICT_FORM_LABEL[fk]); });
+    if (rel.length) h += '<div class="dc-form-note">「' + dictEsc(curQ) + '」是 <b>' + dictEsc(e.word) + "</b> 的" + rel.join(" / ") + "（词形变化）</div>";
+  }
   h += '<div class="dc-senses">';
   e.senses.forEach(s => {
     h += '<div class="dc-sense">' + (s.pos ? '<span class="dc-pos">' + dictEsc(dictPosLabel(s.pos)) + "</span>" : "") +
@@ -4242,6 +4310,15 @@ function dictCardHtml(e, opts) {
   if (e.big && e.tags) {
     const tl = String(e.tags).split(/\s+/).map(t => DICT_TAG_LABEL[t]).filter(Boolean);
     if (tl.length) h += '<div class="dc-exams" aria-label="所属考纲">' + tl.map(t => "<b>" + dictEsc(t) + "</b>").join("") + "</div>";
+  }
+  const formPairs = dictFormPairs(e.forms);
+  if (formPairs.length) {
+    h += '<div class="dc-sec dc-forms-sec"><div class="dc-sec-title">词形变化</div><div class="dc-forms">';
+    formPairs.forEach(fp => {
+      const hit = curQ && curQ === fp.value ? " hit" : "";
+      h += '<button type="button" class="dc-form' + hit + '" data-dform="' + dictEsc(fp.value) + '" title="点击查询 ' + dictEsc(fp.value) + '"><span class="dc-form-lb">' + dictEsc(fp.label) + "</span><b>" + dictEsc(fp.value) + "</b></button>";
+    });
+    h += "</div></div>";
   }
   const collocPairs = (e.colloc && e.colloc.length) ? e.colloc.filter(p => p && p.length >= 2) : [];
   const pairs = collocPairs.length ? collocPairs : dictMnPairs(e.mn);
@@ -4450,7 +4527,8 @@ function dictRenderResult() {
   }
   let html = '<div class="dr-head"><span class="dr-count">' + (isZh ? "中 → 英" : "英 → 中") + " · 共 " + (words.length + phrases.length) + " 条结果</span></div>";
   if (!isZh) {
-    const exact = (words.length && words[0].score >= 1000) ? words[0].entry : null;
+    // 精确命中 或 查询词是某词的词形变化（如 went → go，800 分）都直接展开首条卡片
+    const exact = (words.length && (words[0].score >= 1000 || words[0].score === 800)) ? words[0].entry : null;
     if (exact) {
       html += dictCardHtml(exact);
       const rest = words.slice(1);
@@ -4615,6 +4693,13 @@ function dictOnDataChange() {
       }
       const back = e.target.closest("[data-dback]");
       if (back) { dictLast.detailKey = null; dictLast.fromList = false; dictRenderResult(); return; }
+      const dform = e.target.closest("[data-dform]");
+      if (dform) {
+        const fw = dform.getAttribute("data-dform");
+        const inp = document.getElementById("dict-q");
+        if (inp) inp.value = fw;
+        dictHideSug(); dictRun(fw, true); return;
+      }
       const open = e.target.closest("[data-dopen]");
       if (open) { dictOpenDetail(open.getAttribute("data-dopen"), true); return; }
       const dq = e.target.closest("[data-dq]");

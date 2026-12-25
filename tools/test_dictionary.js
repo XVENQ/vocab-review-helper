@@ -31,6 +31,8 @@ eq("方向键/回车/Esc 键位处理", html.includes('e.key === "ArrowDown"') &
 eq("空输入与无结果状态", html.includes("dictShowWelcome") && html.includes("dict-empty") && html.includes("没有找到"));
 eq("收藏/历史 localStorage 键", html.includes('cihui_dict_fav_v1') && html.includes('cihui_dict_history_v1') && html.includes('cihui_dict_dir_v1'));
 eq("移动端导航 6 标签收紧", html.includes("nav button{padding:8px 5px;font-size:13px;white-space:nowrap;flex:1 1 auto;text-align:center}"));
+eq("结果卡渲染词形变化区与样式", html.includes('class="dc-sec dc-forms-sec"') && html.includes("词形变化") && html.includes(".dc-form{") && html.includes(".dc-form.hit"));
+eq("点击词形 chip 查询该变形", html.includes('e.target.closest("[data-dform]")') && html.includes("dictRun(fw, true)"));
 
 // ---------- 2. 抽取核心 + 数据 ----------
 const coreM = html.match(/\/\* ==== DICT-CORE-BEGIN[\s\S]*?\/\* ==== DICT-CORE-END ==== \*\//);
@@ -66,6 +68,8 @@ eq("词形还原 studies→study", dictStems("studies").includes("study"));
 eq("词形还原 improved→improve", dictStems("improved").includes("improve"));
 eq("词形还原 running→run", dictStems("running").includes("run") && dictStems("running").includes("runn"));
 eq("编辑距离", dictEditDist("achive", "achieve") === 1 && dictEditDist("cat", "dog") > 2);
+eq("词形变化解析与展示标签", (() => { const f = dictParseExchange("p:went,d:gone,i:going,3:goes"); return f && f.p === "went" && f.d === "gone" && f["3"] === "goes" && dictFormPairs(f).length === 4 && dictFormPairs(f)[0].label === "过去式"; })());
+eq("无词形变化返回 null / 空数组", dictParseExchange("") === null && dictParseExchange("0:go/1:i") === null && dictFormPairs(null).length === 0);
 
 // ---------- 6. 英 → 中 查询与排序 ----------
 const r1 = dictSearchEn(idx, "Company");
