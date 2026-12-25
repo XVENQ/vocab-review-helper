@@ -915,7 +915,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261225_1000</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261225_1015</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1468,10 +1468,11 @@ function applyData(data, okMsg, forceDisk) {
   state = data;
   if (!state.dayPlan && __prevDayPlan) state.dayPlan = __prevDayPlan;   // 数据包不带清单时保留本机的
   state.settings = Object.assign({ maxReview: 40 }, state.settings || {});
-  state.words = dedupeWords((state.words || []).filter(w => w && w.word).map(w => (w.meaning = cleanMeaning(w.meaning, w.word), w)));
+  state.words = dedupeWords((state.words || []).filter(w => w && w.word).map(w => (w.meaning = cleanMeaning(w.meaning, w.word), w.phonetic = fixMojibake(w.phonetic), w)));
   let fixed = 0;
   state.words.forEach(w => {
     if ((w.needMean || !w.meaning) && lookupMeaning(w.word)) { w.meaning = lookupMeaning(w.word); w.needMean = false; fixed++; }
+    w.phonetic = fixMojibake(w.phonetic);
     if (!w.phonetic && lookupPhonetic(w.word)) w.phonetic = lookupPhonetic(w.word);
     // 例句按版本迁移：核心常用义例句会更新；用户手动改写的句子用 exUser 保留
     applyCuratedExamples(w);
@@ -1549,7 +1550,7 @@ try {
   const raw = localStorage.getItem(KEY);
   if (raw) state = JSON.parse(raw);
   state.settings = Object.assign({ maxReview: 40 }, state.settings || {});
-  state.words = dedupeWords((state.words || []).filter(w => w && w.word).map(w => (w.meaning = cleanMeaning(w.meaning, w.word), w)));
+  state.words = dedupeWords((state.words || []).filter(w => w && w.word).map(w => (w.meaning = cleanMeaning(w.meaning, w.word), w.phonetic = fixMojibake(w.phonetic), w)));
 } catch (e) {
   // 缓存损坏：原文留底并禁止本会话保存——否则下一次 save() 会用空数据把（可能只是解析失败的）好数据盖掉
   console.warn("本地缓存解析失败", e);
@@ -3649,8 +3650,24 @@ function normalizeMeaningLine(line) {
   }
   return out.join("；");
 }
+// 自愈：把「UTF-8 字节被按 Latin-1 解码」造成的乱码还原（如 judge 的 æ³•å®˜… → 法官）
+// 仅当整串字符都在 U+00FF 内且能按严格 UTF-8 还原时才替换，正常中英文原样返回（零影响）
+function fixMojibake(s) {
+  s = String(s == null ? "" : s);
+  if (!s || !/[\u00c0-\u00ff]/.test(s)) return s;
+  try {
+    const bytes = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      if (c > 0xff) return s;
+      bytes[i] = c;
+    }
+    const t = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    return t && t !== s ? t : s;
+  } catch (e) { return s; }
+}
 function cleanMeaning(s, word) {
-  const raw = String(s || "")
+  const raw = String(fixMojibake(s) || "")
     .replace(/【原[^】]*拼写[:：][^】]*】/g, "")
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<[^>]+>/g, "")
