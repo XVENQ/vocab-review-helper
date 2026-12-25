@@ -915,7 +915,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261225_0940</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261225_0942</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -4212,7 +4212,7 @@ let dictInited = false;
 
 /* —— 扩展词库（全量英汉词典）：按需懒加载，文本缓存在 IndexedDB（跨版本持久、离线可用） —— */
 const DICT_BIG_URL = "assets/dict/dict_zh.json";
-const DICT_BIG_VER = 1;
+const DICT_BIG_VER = 2;
 const DICT_BIG_IDB = "dict_big_v1";
 const DICT_TAG_LABEL = { zk: "中考", gk: "高考", cet4: "CET4", cet6: "CET6", ky: "考研", toefl: "托福", ielts: "雅思", gre: "GRE" };
 let DICT_BIG = { status: "idle", entries: [], byWord: Object.create(null), error: "" };

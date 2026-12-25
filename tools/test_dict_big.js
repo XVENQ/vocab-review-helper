@@ -14,7 +14,7 @@ function eq(name, cond, detail) {
 }
 
 // ---------- 1. 静态结构 ----------
-eq("页面接入扩展词库常量", html.includes('const DICT_BIG_URL = "assets/dict/dict_zh.json"') && html.includes("const DICT_BIG_VER = 1"));
+eq("页面接入扩展词库常量", html.includes('const DICT_BIG_URL = "assets/dict/dict_zh.json"') && html.includes("const DICT_BIG_VER = 2"));
 eq("懒加载函数与状态", html.includes("function dictEnsureBig()") && html.includes('DICT_BIG.status === "ready"'));
 eq("加载完成时保留变形反查表", html.includes("DICT_BIG.forms = bi.forms || Object.create(null)"));
 eq("查询变形词直接展开原形卡片", html.includes("words[0].score === 800"));
