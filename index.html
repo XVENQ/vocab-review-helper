@@ -676,7 +676,7 @@ body.is-review .prevword{flex:none;width:100%;max-width:640px;margin:5px auto 0;
   body.is-review .flashcard.dense .card-media.on{height:clamp(100px,20dvh,180px)}
 }
 /* —— 双向词典（英 ⇄ 中） —— */
-.dict-wrap{display:flex;flex-direction:column;gap:12px}
+.dict-wrap{display:flex;flex-direction:column;gap:12px;min-width:0}
 .dict-searchbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .dict-box-wrap{position:relative;flex:1 1 300px;min-width:0}
 .dict-box{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 8px 0 13px;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:border-color .15s,box-shadow .15s}
@@ -703,12 +703,13 @@ html.dark .dict-go{color:#0f2a22}
 .dict-sug-item .si-ph{font-size:12px;color:var(--ink3);white-space:nowrap}
 .dict-sug-item .si-m{font-size:12.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:auto;max-width:58%;min-width:0}
 .dict-body{display:grid;grid-template-columns:232px minmax(0,1fr);gap:16px;align-items:start}
-.dict-side{display:flex;flex-direction:column;gap:10px;position:sticky;top:10px}
-.ds-card{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:11px 12px 10px}
+.dict-body>*{min-width:0}
+.dict-side{display:flex;flex-direction:column;gap:10px;position:sticky;top:10px;min-width:0}
+.ds-card{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:11px 12px 10px;min-width:0}
 .ds-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:650;color:var(--ink2);letter-spacing:.02em;margin-bottom:7px}
 .ds-head button{border:none;background:none;color:var(--ink3);font:inherit;font-size:11.5px;font-weight:400;cursor:pointer;padding:0}
 .ds-head button:hover{color:var(--red)}
-.ds-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ds-chips{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
 .ds-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line2);background:var(--bg);color:var(--ink2);font:inherit;font-size:12.5px;padding:4px 9px;border-radius:999px;cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ds-chip:hover{border-color:var(--teal);color:var(--teal)}
 .ds-chip.fav{background:var(--amberbg);border-color:transparent;color:var(--amber)}
@@ -722,7 +723,7 @@ html.dark .dict-go{color:#0f2a22}
 .dc-top{display:flex;align-items:flex-start;gap:8px}
 .dc-word-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;flex:1;min-width:0}
 .dc-word{font-size:clamp(26px,5.4vw,34px);font-weight:750;letter-spacing:-.02em;line-height:1.15;margin:0;overflow-wrap:anywhere}
-.dc-phon{font-size:14px;color:var(--ink2);white-space:nowrap}
+.dc-phon{font-size:14px;color:var(--ink2);white-space:normal;overflow-wrap:anywhere}
 .dc-spk{border:1px solid var(--line2);background:var(--bg);color:var(--ink2);width:34px;height:34px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none;padding:0}
 .dc-spk:hover{border-color:var(--teal);color:var(--teal)}
 .dc-fav{border:none;background:transparent;color:var(--ink3);font-size:22px;line-height:1;cursor:pointer;padding:2px 4px;flex:none}
@@ -735,15 +736,15 @@ html.dark .dc-fav.on{color:#f0bf5a}
 html.dark .dc-exams b{background:rgba(255,255,255,.09)}
 .dc-forms-sec{margin-top:10px}
 .dc-forms{display:flex;flex-wrap:wrap;gap:6px}
-.dc-form{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--line2);border-radius:999px;
+.dc-form{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--line2);border-radius:999px;max-width:100%;
   padding:3px 10px 3px 8px;font:inherit;font-size:12.5px;line-height:1.5;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dc-form:hover{border-color:var(--teal)}
 .dc-form:active{transform:scale(.97)}
 .dc-form-lb{font-size:10.5px;font-weight:600;color:var(--ink3);letter-spacing:.02em}
-.dc-form b{font-weight:700;color:var(--ink)}
+.dc-form b{font-weight:700;color:var(--ink);overflow-wrap:anywhere}
 .dc-form.hit,.dc-form.hit:hover{border-color:var(--teal);background:var(--tealbg)}
 .dc-form.hit b,.dc-form.hit .dc-form-lb{color:var(--teal)}
-.dc-form-note{margin:8px 0 2px;font-size:12.5px;line-height:1.55;color:var(--teal);background:var(--tealbg);border-radius:8px;padding:5px 9px}
+.dc-form-note{margin:8px 0 2px;font-size:12.5px;line-height:1.55;color:var(--teal);background:var(--tealbg);border-radius:8px;padding:5px 9px;overflow-wrap:anywhere}
 .dc-form-note b{font-weight:700}
 .dict-hint .dh-retry{color:var(--teal);font-weight:600;cursor:pointer;text-decoration:underline}
 .dict-hint .dh-note{color:var(--ink3)}
@@ -755,16 +756,16 @@ html.dark .dc-exams b{background:rgba(255,255,255,.09)}
 .dc-senses{margin:12px 0 0;display:flex;flex-direction:column;gap:7px}
 .dc-sense{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.65;color:var(--ink)}
 .dc-pos{flex:none;font-size:11px;font-weight:700;color:var(--teal);background:var(--tealbg);border-radius:5px;padding:1px 6px;margin-top:3px;letter-spacing:.02em;white-space:nowrap}
-.dc-zh{min-width:0}
+.dc-zh{min-width:0;overflow-wrap:anywhere}
 .dc-sec{margin-top:13px;border-top:1px dashed var(--line2);padding-top:9px}
 .dc-sec-title{font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:.05em;margin-bottom:6px}
 .dc-colloc{display:flex;flex-direction:column;gap:5px}
-.dc-colloc-row{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13.5px;line-height:1.55}
+.dc-colloc-row{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
 .dc-colloc-en{font-weight:600;color:var(--ink)}
 .dc-colloc-zh{color:var(--ink2)}
-.dc-mn{font-size:13px;color:var(--ink);line-height:1.65;background:var(--amberbg);border-radius:10px;padding:8px 10px}
-.dc-ex{font-size:14px;line-height:1.75;color:var(--ink)}
-.dc-ex-zh{font-size:13px;color:var(--ink2);margin-top:2px;line-height:1.6}
+.dc-mn{font-size:13px;color:var(--ink);line-height:1.65;background:var(--amberbg);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
+.dc-ex{font-size:14px;line-height:1.75;color:var(--ink);overflow-wrap:anywhere}
+.dc-ex-zh{font-size:13px;color:var(--ink2);margin-top:2px;line-height:1.6;overflow-wrap:anywhere}
 .dr-row{display:flex;align-items:center;gap:8px;width:100%;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:9px 8px 9px 12px;cursor:pointer;color:var(--ink);transition:border-color .12s,transform .12s}
 .dr-row:hover{border-color:color-mix(in srgb,var(--teal) 45%,transparent);transform:translateY(-1px)}
 .dr-row:focus-visible,.ds-chip:focus-visible,.dict-sug-item:focus-visible,.dict-go:focus-visible,.dc-spk:focus-visible,.dc-fav:focus-visible,.dict-dir button:focus-visible,.dict-back:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
@@ -794,7 +795,7 @@ html.dark .dc-exams b{background:rgba(255,255,255,.09)}
 .dict-empty .dict-chips{margin-top:10px}
 mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0 1px;font-weight:600}
 @media (max-width:760px){
-  .dict-body{grid-template-columns:1fr;gap:10px}
+  .dict-body{grid-template-columns:minmax(0,1fr);gap:10px}
   .dict-result{order:-1}            /* 手机：先看结果，历史/收藏放到结果下方 */
   .dict-side{position:static;flex-direction:column;gap:8px}
   .dict-side .ds-card{padding:9px 11px 8px}
@@ -915,7 +916,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261225_1241</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261225_1303</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
