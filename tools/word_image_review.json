@@ -3135,9 +3135,9 @@
   "reason": "图片中的单词“Responsibility”与目标单词“responsible”"
  },
  "rest": {
-  "fit": 80,
+  "fit": 95,
   "ok": true,
-  "reason": "图片中的海豚形象可能与‘rest’的含义相关联，因为海豚通常与海洋和放松有关。"
+  "reason": "水彩插画：一个人裹着毯子蜷在沙发上安睡，旁边有热饮、书与打盹的猫，直观对应 rest（休息）"
  },
  "reward": {
   "fit": 0,
