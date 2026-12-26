@@ -813,6 +813,37 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
   .dict-welcome{padding:14px 8px 8px}
 }
 .ds-count{font-size:11.5px;color:var(--ink3);font-weight:400}
+
+/* —— 电脑端（≥1000px）：利用宽屏空间，手机/平板保持原样 —— */
+@media (min-width:1000px){
+  .app{max-width:1240px;padding:14px 28px 56px}
+  body.is-review:has(#p-review.on) .app,body.is-preview:has(#p-review.on) .app{max-width:900px}
+  nav{gap:6px}
+  nav button{padding:10px 20px;font-size:14.5px}
+  .lib-head{font-size:16px}
+  /* 词库：数据状态栏舒展为一行，统计/工具栏留白加大，批次双列（展开时跨整行） */
+  #databar{flex-wrap:wrap;gap:10px 16px;padding:11px 16px;margin:12px 0 14px}
+  #databar .imgprog{flex:0 0 280px;width:280px;margin:0}
+  #databar #data-status{flex:1 1 240px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #databar #save-time{margin-left:0!important;flex:none}
+  #databar > button{flex:none}
+  .stats{gap:14px;margin:10px 0 14px}
+  .stat{padding:14px 16px}
+  .stat .val{font-size:26px}
+  .stat.time .val{font-size:21px}
+  .toolbar{gap:10px;margin-bottom:14px}
+  #batch-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;align-items:start}
+  #batch-list .batch{margin-bottom:0}
+  #batch-list .batch.open{grid-column:1/-1}
+  /* 词表：两列卡片 */
+  .vocab-head{max-width:none}
+  #vocab-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+  #vocab-list .vrow{margin-bottom:0}
+  /* 词典：侧栏略宽 + 结果卡更舒展 */
+  .dict-body{grid-template-columns:260px minmax(0,1fr);gap:20px}
+  .dict-card{padding:20px 22px 18px}
+  .dict-welcome{padding:26px 16px 16px}
+}
 </style>
 </head>
 <body>
@@ -916,7 +947,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261226_0903</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261226_1211</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1234,6 +1265,16 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 
 <script>
 "use strict";
+
+/* 本地直开 / 同步服务器未注入构建号时（v20261226_1211）用页面文件日期兜底显示 */
+(function () {
+  try {
+    var el = document.getElementById("app-ver");
+    if (!el || el.textContent.indexOf("__BU" + "ILD__") < 0) return;
+    var d = new Date(document.lastModified), z = function (n) { return (n < 10 ? "0" : "") + n; };
+    el.textContent = (d && !isNaN(d.getTime())) ? ("v" + d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate())) : "本地版";
+  } catch (e) {}
+})();
 const KEY = "cihui_review_v1";
 const INTERVALS = [1, 2, 4, 7, 15, 30, 60, 120]; // 天，成熟阶梯
 
