@@ -947,7 +947,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261226_1217</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261226_1613</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1266,7 +1266,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20261226_1217）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20261226_1613）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -2573,6 +2573,18 @@ function pickTodayTime(a, b) {
   const va = a && a.date === t ? (a.ms || 0) : -1, vb = b && b.date === t ? (b.ms || 0) : -1;
   return va >= vb ? a : (b || a);
 }
+// 今日清单是全设备共享的唯一一份：远端（服务器/云端）已有的今日清单优先，
+// 远端没有或已过期时用本机的（本机今天新建的会被推上去）。
+// ⚠ 不能写成 `local.dayPlan || remote.dayPlan`：本机残留的旧日清单会压过对端今日清单，
+//   触发 ensureDayPlan 各建各的 30 个词，两台设备的 x/30 永远对不上（2026-12-26 实测）。
+function pickDayPlan(localPlan, remotePlan) {
+  const t = todayStr();
+  const lp = localPlan && localPlan.date === t ? localPlan : null;
+  const rp = remotePlan && remotePlan.date === t ? remotePlan : null;
+  if (rp) return rp;
+  if (lp) return lp;
+  return localPlan || remotePlan || null;
+}
 async function syncPull() {
   const r = await fetch(SYNC_BASE + "/api/data", { cache: "no-store" });
   if (!r.ok) return false;
@@ -2586,7 +2598,7 @@ async function syncPull() {
     merged = { words: m.words, deleted: m.deleted,
       settings: su >= lu ? (j.data.settings || local.settings) : (local.settings || j.data.settings),
       todayTime: pickTodayTime(local.todayTime, j.data.todayTime),
-      dayPlan: local.dayPlan || j.data.dayPlan || null,   // ⚠ 必须带上！丢了会触发 ensureDayPlan 重建，
+      dayPlan: pickDayPlan(local.dayPlan, j.data.dayPlan),   // ⚠ 必须带上！丢了会触发 ensureDayPlan 重建，
       updatedAt: Math.max(su, lu) };                      //   配额切片会把评过「重来」的词切没（11-12 事故）
   } else { merged = j.data; }
   applyData(merged, "同步：已连接 · 共 " + merged.words.length + " 词 · 版本 " + syncRev +
@@ -2626,11 +2638,11 @@ function absorbServerWords(data) {
       Object.assign(lw, sw);
       changed = true;
       if (String(lw.nextDate || "9999") > t) {           // 对端已把它背到未来 → 本机队列摘掉
+        // 注意：绝不能把已完成词从 dayPlan.ids 里删——清单总张数会缩水，
+        // 本机显示的完成数（tot - planLeft）凭空倒退，与对端不一致（2026-12-26 修）。
         if (session.queue) session.queue = session.queue.filter(x => x !== lw);
         if (session.retry) session.retry = session.retry.filter(x => x !== lw);
         if (session.retest) { session.retest = session.retest.filter(x => x.w !== lw); retestSave(); }
-        if (state.dayPlan && Array.isArray(state.dayPlan.ids))
-          state.dayPlan.ids = state.dayPlan.ids.filter(id => String(id) !== String(lw.id));
       }
     }
   });
@@ -2659,10 +2671,23 @@ function absorbServerWords(data) {
       return true;      // filter 保留原对象引用，队列里的幸存词引用不失效
     });
   }
+  // 对端带来了今日清单（跨零点/刚同步到）：收编为共享清单，换天时本机旧清单作废
+  let planSwitched = false;
+  const rp = data.dayPlan;
+  if (rp && rp.date === t && Array.isArray(rp.ids) &&
+      (!state.dayPlan || state.dayPlan.date !== t ||
+       JSON.stringify(state.dayPlan.ids || []) !== JSON.stringify(rp.ids))) {
+    state.dayPlan = { date: rp.date, ids: rp.ids.slice() };
+    changed = true; planSwitched = true;
+  }
   if (changed) {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
     rebuildSyncSnapshot(state);
     renderStats();
+    if (planSwitched && (cur || (session.queue && session.queue.length))) {
+      // 正背着：旧队列里的词已不属于新的今日清单，重建队列免得白背
+      try { startReview(); } catch (e) {}
+    }
   }
 }
 /* ==== 云数据中转（GitHub raw 拉 / contents API 推；token 存 localStorage） ==== */
@@ -2691,7 +2716,7 @@ async function cloudPull() {
       const merged = { words: m.words, deleted: m.deleted,
         settings: su >= lu ? (data.settings || local.settings) : (local.settings || data.settings),
         todayTime: pickTodayTime(local.todayTime, data.todayTime),
-        dayPlan: local.dayPlan || data.dayPlan || null,
+        dayPlan: pickDayPlan(local.dayPlan, data.dayPlan),
         updatedAt: Math.max(su, lu) };
       // 正在背：不重建 state（会打断本轮），就地把云端更新吸收进来
       if (cur || (session.queue && session.queue.length) || (session.retest && session.retest.length)) {
@@ -2753,7 +2778,7 @@ async function cloudPush() {
     const m = mergeWords(state.words, cloudData.words || [], state.deleted || [], cloudData.deleted || []);
     const merged = { words: m.words, deleted: m.deleted, settings: state.settings,
       todayTime: pickTodayTime(state.todayTime, cloudData.todayTime),
-      dayPlan: state.dayPlan || cloudData.dayPlan || null,
+      dayPlan: pickDayPlan(state.dayPlan, cloudData.dayPlan),
       rev: state.rev || 0, updatedAt: Date.now() };
     const sig = JSON.stringify(m.words.map(x => [x.id, x.mt || 0, x.step || 0]));   // ⚠ 曾误写成箭头函数，函数!==字符串导致判重永远失效、每次评分都白推一次
     const cloudSig = JSON.stringify((cloudData.words || []).map(x => [x.id, x.mt || 0, x.step || 0]));

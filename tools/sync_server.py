@@ -138,7 +138,6 @@ class Store:
           直接采用就是 2026-11-09 那次覆盖事故的根源。"""
         with self.lock:
             self.check_external()
-            self.rotate_backup()
             m = merge_words(data.get("words") or [], self.data.get("words") or [],
                             data.get("deleted") or [], self.data.get("deleted") or [])
             data = dict(data)
@@ -151,14 +150,33 @@ class Store:
                     and cur_tt.get("date") == inc_tt.get("date"):
                 data["todayTime"] = {"date": inc_tt.get("date"),
                                      "ms": max(int(cur_tt.get("ms") or 0), int(inc_tt.get("ms") or 0))}
-            data["updatedAt"] = int(time.time() * 1000)
-            self.rev += 1
-            data["rev"] = self.rev
+            # dayPlan（今日清单）：当天只认服务器已存的那一份，客户端再推也不能换掉。
+            # 2026-12-26：两台设备各建各的 30 词清单，进度条 x/30 永远对不上。
+            today = time.strftime("%Y-%m-%d")
+            srv_plan = self.data.get("dayPlan") or {}
+            if isinstance(srv_plan, dict) and srv_plan.get("date") == today:
+                data["dayPlan"] = srv_plan
             # 时钟钳制：手机时钟不准时把过未来的 mt 压回
             now_ms = int(time.time() * 1000)
             for w in data.get("words", []):
                 if isinstance(w.get("mt"), (int, float)) and w["mt"] > now_ms + 5 * 60 * 1000:
                     w["mt"] = now_ms
+
+            def _sig(d):
+                return json.dumps({
+                    "words": sorted(d.get("words") or [], key=lambda w: str(w.get("id"))),
+                    "deleted": d.get("deleted") or [],
+                    "settings": d.get("settings") or {},
+                    "todayTime": d.get("todayTime") or {},
+                    "dayPlan": d.get("dayPlan") or None,
+                }, sort_keys=True, ensure_ascii=False)
+
+            if _sig(data) == _sig(self.data):
+                return self.rev                      # 内容没变：不写盘、不涨 rev（云桥每轮空转不再刷备份）
+            self.rotate_backup()
+            data["updatedAt"] = now_ms
+            self.rev += 1
+            data["rev"] = self.rev
             self._write(data)
             self.data, self.mtime = data, os.path.getmtime(self.path)
             return self.rev
@@ -347,9 +365,9 @@ def cloud_sync_once(token):
 
 
 def poll_cloud(token, stop):
-    """10 分钟轮询：云端 etag 变化或磁盘被外部改动 → 双向同步一次。"""
+    """2 分钟轮询：云端变化或磁盘被外部改动 → 双向同步一次（原 10 分钟太慢，手机改完电脑端久看不到）。"""
     last_mtime = os.path.getmtime(STORE.path)
-    while not stop.wait(600):
+    while not stop.wait(120):
         try:
             mt = os.path.getmtime(STORE.path)
             disk_changed = abs(mt - last_mtime) > 1
