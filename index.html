@@ -947,7 +947,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261227_1232</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261227_1252</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1266,7 +1266,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20261227_1232）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20261227_1252）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -1987,7 +1987,12 @@ function auFetch(word, accent, retries) {
       .catch(() => tryFetch("tts/" + accent + "/" + encodeURIComponent(word) + ".mp3" + bust))   // 相对页面路径解析（Pages 在 /vocab-review-helper/ 子路径下，斜杠开头会跑到域名根 404）
       .then(b => { auIdbSet(key, b); return b; })
       .catch(e => {
-        // 404 说明该词没有静态 mp3（扩展词库 5.6 万词不可能全量打包）→ 不再白等重试，交给在线流兜底
+        // 404 说明该词没有独立静态 mp3：再查高频考纲词音频包（Range 只取该词的字节）
+        if (e && e.status === 404) return ttsPackFetch(word, accent).then(b => { if (!b) throw e; return b; });
+        throw e;
+      })
+      .catch(e => {
+        // 包外词（扩展词库其余约 4.8 万词）不再白等重试，交给在线流兜底
         if (n > 0 && !(e && e.status === 404)) return new Promise(r => setTimeout(r, 1200)).then(() => go(n - 1));
         throw e;
       });
@@ -1996,6 +2001,35 @@ function auFetch(word, accent, retries) {
     AU_CACHE.set(key, p);                                  // 并发去重：同词同时点只发一次请求
   }
   return p.then(b => (b instanceof Blob ? URL.createObjectURL(b) : b));
+}
+// 高频考纲词音频包：tts_pack/idx.json 记录 word -> [分片号, 偏移, 长度]，音频按 20MB 分片存放
+// （GitHub Pages 支持 Range 206，单次只取一个词的 ~10KB；取到后同样写 IndexedDB，之后离线可播）
+let TTS_PACK_IDX = null, TTS_PACK_LOADING = null;
+function ttsPackLoad() {
+  if (TTS_PACK_IDX) return Promise.resolve(TTS_PACK_IDX);
+  if (!TTS_PACK_LOADING) {
+    TTS_PACK_LOADING = fetch("tts_pack/idx.json", { cache: "no-store" })
+      .then(r => { if (!r.ok) { const er = new Error("HTTP " + r.status); er.status = r.status; throw er; } return r.json(); })
+      .then(j => { if (!j || !j.w || !Array.isArray(j.shards)) throw new Error("bad idx"); TTS_PACK_IDX = j; return j; })
+      .catch(e => { TTS_PACK_LOADING = null; throw e; });
+  }
+  return TTS_PACK_LOADING;
+}
+function ttsPackFetch(word, accent) {
+  if (accent !== "us") return Promise.resolve(null);      // 包内只有美式
+  const w = String(word || "").trim().toLowerCase();
+  return ttsPackLoad().then(idx => {
+    const m = idx.w[w];
+    if (!m) return null;
+    if (m[2] <= 0 || m[2] > 2000000) return null;          // 单条音频不应超过 2MB，防脏索引
+    const url = new URL(idx.shards[m[0]], location.href).href;
+    return fetch(url, { headers: { Range: "bytes=" + m[1] + "-" + (m[1] + m[2] - 1) }, cache: "no-store" })
+      .then(r => { if (r.status !== 206) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
+      .then(buf => {
+        if (!buf || buf.byteLength !== m[2]) throw new Error("音频长度不符");
+        return new Blob([buf], { type: "audio/mpeg" });
+      });
+  }).catch(() => null);
 }
 function prefetchAudio(word, acc) {        // 出卡即后台预取，用户点喇叭时通常已就绪
   const w = String(word || "").trim().toLowerCase();

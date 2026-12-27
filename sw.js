@@ -1,5 +1,5 @@
 /* 背词助手 Service Worker —— deploy_pages.py 自动生成，勿手改 */
-const CACHE = "beici-v20261227_1232";
+const CACHE = "beici-v20261227_1252";
 const IMG_CACHE = "beici-imgs-v1";     // 词图独立持久缓存：不随版本更新清除（下次打开直接复用）
 const SHELL = ["./", "index.html", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => {
@@ -18,6 +18,7 @@ self.addEventListener("fetch", e => {
   const p = url.pathname.startsWith(base) ? url.pathname.slice(base.length - 1) : url.pathname;
   if (p.startsWith("/data/") || p.startsWith("/api/") || p.startsWith("/tts/")) return;   // 数据与音频永不缓存（音频走浏览器直连 + IndexedDB）
   if (p.startsWith("/assets/dict/")) return;            // 扩展词典：页面自行存入 IndexedDB（跨版本持久），SW 不缓存
+  if (p.startsWith("/tts_pack/")) return;               // 高频考纲词音频包：按 Range 取字节，绝不能被 SW 缓存拦截/存 206 片
   if (p.startsWith("/assets/words/")) {                  // 词图：独立持久缓存（cache-first，命中零请求）
     e.respondWith(caches.open(IMG_CACHE).then(c => c.match(e.request).then(hit => {
       if (hit) return hit;
