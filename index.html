@@ -947,7 +947,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261226_1613</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261227_1232</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1266,7 +1266,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20261226_1613）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20261227_1232）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -1976,7 +1976,10 @@ function auFetch(word, accent, retries) {
     // 三级查找：内存缓存 → IndexedDB 持久缓存（离线也能响）→ 本机服务器 /tts 中转。
     // fetch 直连有道会被 CORS 拦（有道不返回 ACAO 头），必须走服务器中转；
     // 网络偶发抖动用 retries 重试兜住，不让一次失败直接掉到本地语音。
-    const tryFetch = url => fetch(url, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); });
+    const tryFetch = url => fetch(url, { cache: "no-store" }).then(r => {
+      if (!r.ok) { const er = new Error("HTTP " + r.status); er.status = r.status; throw er; }
+      return r.blob();
+    });
     const bust = /(^|\.)github\.io$/i.test(location.hostname) ? ("?v=" + Date.now()) : "";   // Pages：时间戳绕开 HTTP 缓存污染
     const go = n => (SYNC_BASE
       ? tryFetch(SYNC_BASE + "/tts?word=" + encodeURIComponent(word) + "&acc=" + accent)
@@ -1984,7 +1987,8 @@ function auFetch(word, accent, retries) {
       .catch(() => tryFetch("tts/" + accent + "/" + encodeURIComponent(word) + ".mp3" + bust))   // 相对页面路径解析（Pages 在 /vocab-review-helper/ 子路径下，斜杠开头会跑到域名根 404）
       .then(b => { auIdbSet(key, b); return b; })
       .catch(e => {
-        if (n > 0) return new Promise(r => setTimeout(r, 1200)).then(() => go(n - 1));
+        // 404 说明该词没有静态 mp3（扩展词库 5.6 万词不可能全量打包）→ 不再白等重试，交给在线流兜底
+        if (n > 0 && !(e && e.status === 404)) return new Promise(r => setTimeout(r, 1200)).then(() => go(n - 1));
         throw e;
       });
     p = auIdbGet(key).then(cached => cached || go(retries || 0))
@@ -2039,7 +2043,16 @@ function speak(word, acc, msgEl) {
     auEl.src = url;                                    // 缓存命中时是本地 Blob，立即出声
     const p = auEl.play();
     if (p && p.catch) p.catch(() => fail("浏览器拒绝播放"));
-  }).catch(e => fail("网络请求失败" + (e && e.message ? " · " + String(e.message).slice(0, 48) : "")));
+  }).catch(e => {
+    if (seq !== auSeq || done) return;
+    // 扩展词库的词没有静态 mp3（404）：改用 <audio> 直连有道在线音频流播一次
+    //（<audio> 播放跨源媒体不受 CORS 限制，不需要 blob 缓存；在线可用，离线仍落本地语音）
+    clearTimeout(auTimer);
+    auTimer = setTimeout(() => { if (seq === auSeq && !done && auEl.readyState < 2) fail("超时"); }, 10000);
+    auEl.src = TTS_URL + encodeURIComponent(w) + "&type=" + (a === "uk" ? "1" : "2");
+    const p = auEl.play();
+    if (p && p.catch) p.catch(() => fail("网络请求失败" + (e && e.message ? " · " + String(e.message).slice(0, 48) : "")));
+  });
 }
 
 // 降级：浏览器自带语音合成（离线可用，音色取决于系统）
