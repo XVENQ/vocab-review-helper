@@ -947,7 +947,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261227_1252</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261227_1303</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1266,7 +1266,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20261227_1252）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20261227_1303）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -1985,12 +1985,12 @@ function auFetch(word, accent, retries) {
       ? tryFetch(SYNC_BASE + "/tts?word=" + encodeURIComponent(word) + "&acc=" + accent)
       : Promise.reject(new Error("no relay")))                                              // 没有中转服务器：跳过注定失败的这一跳
       .catch(() => tryFetch("tts/" + accent + "/" + encodeURIComponent(word) + ".mp3" + bust))   // 相对页面路径解析（Pages 在 /vocab-review-helper/ 子路径下，斜杠开头会跑到域名根 404）
-      .then(b => { auIdbSet(key, b); return b; })
       .catch(e => {
         // 404 说明该词没有独立静态 mp3：再查高频考纲词音频包（Range 只取该词的字节）
         if (e && e.status === 404) return ttsPackFetch(word, accent).then(b => { if (!b) throw e; return b; });
         throw e;
       })
+      .then(b => { auIdbSet(key, b); return b; })          // 静态/中转/音频包任一成功都写 IndexedDB，离线可播
       .catch(e => {
         // 包外词（扩展词库其余约 4.8 万词）不再白等重试，交给在线流兜底
         if (n > 0 && !(e && e.status === 404)) return new Promise(r => setTimeout(r, 1200)).then(() => go(n - 1));
