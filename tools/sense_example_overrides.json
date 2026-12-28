@@ -1,0 +1,553 @@
+{
+  "found": [
+    {"pos": "v.", "text": "发现, 找到（find 的过去式）", "en": "She found her keys under the sofa.", "zh": "她在沙发下面找到了钥匙。"},
+    {"pos": "v.", "text": "创立, 建立", "en": "The school was founded by a village teacher in 1952.", "zh": "这所学校由一位乡村教师于1952年创办。"}
+  ],
+  "cups": [
+    {"en": "In traditional Chinese medicine, therapists often use cups to treat muscle pain.", "zh": "在中医里，治疗师常用火罐来治疗肌肉疼痛。"}
+  ],
+  "ken": [
+    {"en": "Such details are beyond my ken.", "zh": "这些细节超出了我的知识范围。"}
+  ],
+  "sports": [
+    {"en": "The school sports will be held next Friday.", "zh": "学校运动会将于下周五举行。"}
+  ],
+  "simulated": [
+    {"en": "The pilot trained on a simulated flight before the real one.", "zh": "飞行员在真实飞行前接受了模拟飞行训练。"}
+  ],
+  "percent": [
+    {"en": "Nearly sixty percent of the students agreed with the plan.", "zh": "近百分之六十的学生同意这个计划。"}
+  ],
+  "related": [
+    {"en": "This story is related in the opening chapter of the book.", "zh": "这个故事在书的开篇第一章中讲述。"}
+  ],
+  "attached": [
+    {"en": "Please read the attached document carefully.", "zh": "请仔细阅读随附文件。"}
+  ],
+  "expected": [
+    {"en": "The match ended with the expected result.", "zh": "比赛以预期的结果结束。"}
+  ],
+  "drinking": [
+    {"en": "He gave up drinking after his doctor's warning.", "zh": "医生警告后，他戒酒了。"}
+  ],
+  "giving": [
+    {"en": "The giving of gifts is a Christmas tradition.", "zh": "赠送礼物是圣诞节的传统。"}
+  ],
+  "places": [
+    {"en": "They visited many beautiful places during the trip.", "zh": "旅行期间他们游览了许多美丽的地方。"}
+  ],
+  "meals": [
+    {"en": "The hotel offers three meals a day.", "zh": "这家酒店每天提供三餐。"}
+  ],
+  "weakness": [
+    {"en": "One weakness of the plan is its high cost.", "zh": "这个计划的一个弱点是成本太高。"}
+  ],
+  "intensively": [
+    {"en": "She trained intensively for the swimming competition.", "zh": "她为游泳比赛进行了高强度训练。"}
+  ],
+  "accomplished": [
+    {"en": "The task was accomplished after three days of hard work.", "zh": "经过三天的努力，任务完成了。"}
+  ],
+  "trouble": [
+    {"pos": "vt.", "text": "困扰, 麻烦", "en": "The problem troubled him for several days.", "zh": "这个问题困扰了他好几天。"},
+    {"pos": "vi.", "text": "烦恼, 费心", "en": "Don't trouble yourself over such a small matter.", "zh": "别为这种小事费心。"}
+  ],
+  "crash": [
+    {"pos": "n.", "text": "碰撞, 坠毁", "en": "His elder son was killed in a car crash a few years ago.", "zh": "他大儿子几年前死于一次车祸。"}
+  ],
+  "upset": [
+    {"pos": "adj.", "text": "心烦的", "en": "She was upset about losing her keys.", "zh": "她因为丢了钥匙而心烦。"}
+  ],
+  "sense": [
+    {"pos": "v.", "text": "感觉到", "en": "She sensed that something was wrong.", "zh": "她感觉到有些不对劲。"}
+  ],
+  "commonsense": [
+    {"pos": "n.", "text": "常识", "en": "For that you just need commonsense.", "zh": "这方面你只需要常识就够了。"},
+    {"pos": "adj.", "text": "有常识的", "en": "We need a commonsense solution to the traffic problem.", "zh": "我们需要一个切实可行的常识性办法来解决交通问题。"}
+  ],
+  "steady": [
+    {"pos": "v.", "text": "使稳定", "en": "The government took steps to steady the economy.", "zh": "政府采取措施稳定经济。"}
+  ],
+  "stable": [
+    {"pos": "n.", "text": "马厩", "en": "The horse was led back to its stable.", "zh": "那匹马被牵回了马厩。"}
+  ],
+  "capital": [
+    {"pos": "adj.", "text": "主要的", "en": "The government made a capital error in its policy.", "zh": "政府在政策上犯了一个重大错误。"}
+  ],
+  "escape": [
+    {"pos": "v.", "text": "逃跑, 逃避", "en": "The prisoner escaped from the jail last night.", "zh": "囚犯昨晚从监狱逃跑了。"},
+    {"pos": "n.", "text": "逃跑", "en": "The thief made a quick escape through the back door.", "zh": "小偷从后门迅速逃走。"}
+  ],
+  "labor": [
+    {"pos": "n.", "text": "劳动, 劳工", "en": "The fruit of labor is sweetest.", "zh": "劳动的果实最甜美。"},
+    {"pos": "v.", "text": "劳动, 努力", "en": "They labored from morning till night in the fields.", "zh": "他们在田里从早劳作到晚。"}
+  ],
+  "sweet": [
+    {"pos": "n.", "text": "糖果", "en": "The child took a sweet from the jar.", "zh": "孩子从罐子里拿了一颗糖。"}
+  ],
+  "salt": [
+    {"pos": "adj.", "text": "咸的", "en": "Salt water is not suitable for drinking.", "zh": "咸水不适合饮用。"},
+    {"pos": "v.", "text": "腌", "en": "They salted the meat to preserve it.", "zh": "他们把肉腌起来以便保存。"}
+  ],
+  "sugar": [
+    {"pos": "v.", "text": "加糖", "en": "She sugared her coffee before drinking it.", "zh": "她在咖啡里加了糖才喝。"}
+  ],
+  "champion": [
+    {"pos": "v.", "text": "支持", "en": "She has long championed the rights of women.", "zh": "她长期支持妇女权利。"}
+  ],
+  "shower": [
+    {"pos": "v.", "text": "淋浴", "en": "She showered quickly before breakfast.", "zh": "她早饭前快速洗了个淋浴。"}
+  ],
+  "outward": [
+    {"pos": "adj.", "text": "向外的, 外表的", "en": "The outward appearance of the house was old but charming.", "zh": "这所房子的外观古老却迷人。"}
+  ],
+  "lower": [
+    {"pos": "adj.", "text": "较低的", "en": "The lower shelf holds the heavy pots.", "zh": "较低的架子上放着沉甸甸的锅。"}
+  ],
+  "forecast": [
+    {"pos": "v.", "text": "预报, 预测", "en": "The weather service forecasts rain for tomorrow.", "zh": "气象部门预报明天有雨。"}
+  ],
+  "ahead": [
+    {"pos": "adj.", "text": "领先的", "en": "She is ahead of the other runners by ten metres.", "zh": "她领先其他选手十米。"}
+  ],
+  "adapt": [
+    {"pos": "vt.", "text": "使适应, 改编", "en": "Teachers should adapt their lessons to the needs of students.", "zh": "教师应根据学生的需要调整课程。"}
+  ],
+  "just": [
+    {"pos": "adj.", "text": "公正的", "en": "A just ruler treats everyone fairly.", "zh": "公正的统治者公平对待每个人。"}
+  ],
+  "merit": [
+    {"pos": "v.", "text": "值得", "en": "The suggestion merits serious consideration.", "zh": "这个建议值得认真考虑。"}
+  ],
+  "enemy": [
+    {"pos": "adj.", "text": "敌人的", "en": "Enemy forces were seen near the border.", "zh": "在边境附近发现了敌军。"}
+  ],
+  "grant": [
+    {"pos": "n.", "text": "拨款, 授予", "en": "The university received a grant for its research project.", "zh": "这所大学获得了科研项目拨款。"}
+  ],
+  "junior": [
+    {"pos": "adj.", "text": "初级的, 年少的", "en": "He is a junior clerk in the bank.", "zh": "他是银行的一名初级职员。"},
+    {"pos": "n.", "text": "晚辈", "en": "As a junior, he should show respect to his seniors.", "zh": "作为晚辈，他应该尊重长辈。"}
+  ],
+  "senior": [
+    {"pos": "n.", "text": "长辈", "en": "We should respect our seniors.", "zh": "我们应该尊敬长辈。"}
+  ],
+  "bother": [
+    {"pos": "vt.", "text": "烦扰, 迷惑", "en": "The noise from the street bothered her all night.", "zh": "街上的噪音烦扰了她一整夜。"}
+  ],
+  "burden": [
+    {"pos": "vt.", "text": "装货于, 烦扰", "en": "Heavy taxes burdened the small business.", "zh": "沉重的税款使小企业不堪重负。"}
+  ],
+  "castle": [
+    {"pos": "n.", "text": "城堡, 象棋中的车", "en": "The old castle stands on top of the hill.", "zh": "古老的城堡矗立在山顶上。"}
+  ],
+  "clap": [
+    {"pos": "n.", "text": "拍手声", "en": "Give the performers a big clap!", "zh": "给演员们热烈鼓掌！"}
+  ],
+  "split": [
+    {"pos": "n.", "text": "劈开, 裂片", "en": "There is a long split in the wooden door.", "zh": "木门上有一道长长的裂缝。"},
+    {"pos": "vt.", "text": "劈开, 切开", "en": "She split the cake into equal pieces.", "zh": "她把蛋糕切成相等的块。"},
+    {"pos": "vi.", "text": "分离, 分开", "en": "The group split into two teams for the game.", "zh": "小组分成两队进行比赛。"}
+  ],
+  "throw": [
+    {"pos": "vt.", "text": "投, 掷", "en": "He threw the ball to his sister.", "zh": "他把球扔给妹妹。"},
+    {"pos": "vi.", "text": "丢, 掷", "en": "He threw at the basket but missed.", "zh": "他向篮筐投球但没投中。"}
+  ],
+  "tap": [
+    {"pos": "vt.", "text": "轻打, 轻敲", "en": "She tapped the table with her pen.", "zh": "她用笔轻敲桌子。"},
+    {"pos": "vi.", "text": "轻叩, 轻拍", "en": "Someone tapped on the door.", "zh": "有人轻轻敲了敲门。"}
+  ],
+  "please": [
+    {"pos": "vi.", "text": "使人满意, 讨好", "en": "He is always trying to please.", "zh": "他总是设法讨好别人。"}
+  ],
+  "drive": [
+    {"pos": "vi.", "text": "开车, 猛击", "en": "He drives carefully in heavy rain.", "zh": "他在大雨中开车很小心。"}
+  ],
+  "move": [
+    {"pos": "n.", "text": "移动, 迁居", "en": "The move to a new city was difficult for the family.", "zh": "搬到新城市对这家人来说很不容易。"},
+    {"pos": "vt.", "text": "移动, 开动", "en": "She moved the chair closer to the window.", "zh": "她把椅子移到窗边。"}
+  ],
+  "clean": [
+    {"pos": "n.", "text": "打扫", "en": "Give the room a good clean before the guests arrive.", "zh": "客人到来前把房间好好打扫一下。"}
+  ],
+  "mark": [
+    {"pos": "vt.", "text": "做标记于, 留意", "en": "The teacher marked the important pages in red.", "zh": "老师用红笔标出了重要页面。"},
+    {"pos": "vi.", "text": "作记号, 记得分", "en": "This pen marks clearly on the map.", "zh": "这支笔在地图上做记号很清晰。"}
+  ],
+  "number": [
+    {"pos": "n.", "text": "数, 数字", "en": "The number of students in the class is thirty.", "zh": "班里学生的人数是三十。"},
+    {"pos": "vt.", "text": "数, 计算", "en": "He numbered the books from one to twenty.", "zh": "他把书从一编到二十。"},
+    {"pos": "vi.", "text": "计算, 报数", "en": "The soldiers numbered off from the left.", "zh": "士兵们从左开始报数。"}
+  ],
+  "open": [
+    {"pos": "n.", "text": "公开, 户外", "en": "The children played in the open until sunset.", "zh": "孩子们在户外玩耍直到日落。"}
+  ],
+  "part": [
+    {"pos": "vi.", "text": "分开, 断裂", "en": "The crowd parted to let the ambulance pass.", "zh": "人群分开让救护车通过。"}
+  ],
+  "camp": [
+    {"pos": "n.", "text": "营地, 露营", "en": "We set up camp near the river.", "zh": "我们在河边扎营。"}
+  ],
+  "rise": [
+    {"pos": "n.", "text": "上升, 增加", "en": "There has been a sharp rise in food prices.", "zh": "食品价格大幅上涨。"}
+  ],
+  "stand": [
+    {"pos": "v.", "text": "站, 忍受", "en": "She stood by the window and looked outside.", "zh": "她站在窗边向外看。"}
+  ],
+  "research": [
+    {"pos": "n.", "text": "研究", "en": "The research shows a clear link between diet and health.", "zh": "这项研究显示饮食与健康之间存在明显联系。"}
+  ],
+  "strong": [
+    {"pos": "adv.", "text": "强劲地, 有力地", "en": "The wind blew strong from the sea.", "zh": "海风强劲地吹来。"}
+  ],
+  "hand": [
+    {"pos": "n.", "text": "手, 爪", "en": "She raised her hand to ask a question.", "zh": "她举手提问。"},
+    {"pos": "vt.", "text": "交给, 支持", "en": "Please hand me the book on the table.", "zh": "请把桌上的书递给我。"}
+  ],
+  "green": [
+    {"pos": "n.", "text": "绿色, 绿色颜料", "en": "She painted the door a pale green.", "zh": "她把门漆成了淡绿色。"}
+  ],
+  "imaging": [
+    {"index": 1, "en": "Medical imaging helps doctors find problems inside the body.", "zh": "医学影像帮助医生发现身体内部的问题。"}
+  ],
+  "spoil": [
+    {"pos": "vi.", "text": "腐坏, 掠夺", "en": "Milk will spoil quickly in hot weather.", "zh": "牛奶在热天会很快变质。"}
+  ],
+  "stream": [
+    {"pos": "n.", "text": "水流, 小河", "en": "A small stream runs through the village.", "zh": "一条小溪流过村庄。"},
+    {"pos": "vt.", "text": "流出, 流动", "en": "The broken pipe streamed water into the yard.", "zh": "破裂的水管把水喷流到院子里。"}
+  ],
+  "scream": [
+    {"pos": "vt.", "text": "尖叫着说, 大叫大嚷着要求", "en": "She screamed a warning to the children.", "zh": "她尖叫着向孩子们发出警告。"}
+  ],
+  "sweep": [
+    {"pos": "n.", "text": "扫除, 打扫", "en": "The room needs a good sweep.", "zh": "房间需要好好打扫一下。"},
+    {"pos": "vt.", "text": "扫除, 掸去", "en": "She swept the leaves off the porch.", "zh": "她把门廊上的落叶扫掉了。"}
+  ],
+  "shell": [
+    {"pos": "vt.", "text": "去壳, 脱落", "en": "She shelled the peas before cooking them.", "zh": "她在煮豌豆前把它们剥了壳。"},
+    {"pos": "vi.", "text": "剥落, 脱壳", "en": "The old paint was shelling off the wall.", "zh": "旧油漆正从墙上剥落。"}
+  ],
+  "scare": [
+    {"pos": "vi.", "text": "受惊", "en": "He scares easily.", "zh": "他容易受惊。"}
+  ],
+  "care": [
+    {"pos": "n.", "text": "照料, 小心", "en": "She takes good care of her elderly parents.", "zh": "她悉心照料年迈的父母。"}
+  ],
+  "frighten": [
+    {"pos": "vt.", "text": "使惊吓", "en": "The loud noise frightened the baby.", "zh": "巨大的声响吓到了婴儿。"},
+    {"pos": "vi.", "text": "惊恐", "en": "The little girl frightens easily in the dark.", "zh": "小女孩在黑暗里很容易受惊。"}
+  ],
+  "beat": [
+    {"pos": "adj.", "text": "疲乏的", "en": "I've been working all day and I'm beat.", "zh": "我工作了一整天，累坏了。"}
+  ],
+  "bat": [
+    {"pos": "v.", "text": "用球棒打, 眨眼", "en": "He bats left-handed.", "zh": "他左手击球。"}
+  ],
+  "battle": [
+    {"pos": "v.", "text": "奋斗", "en": "The team battled hard to win the match.", "zh": "球队奋力拼搏赢得了比赛。"}
+  ],
+  "whip": [
+    {"pos": "n.", "text": "鞭子, 抽打", "en": "The driver held a whip in his right hand.", "zh": "骑手右手拿着一根鞭子。"}
+  ],
+  "brave": [
+    {"pos": "v.", "text": "勇敢面对", "en": "She braved the snowstorm to deliver the medicine.", "zh": "她冒着暴风雪去送药。"}
+  ],
+  "dam": [
+    {"pos": "v.", "text": "控制, 筑坝", "en": "They dammed the river to build a reservoir.", "zh": "他们筑坝拦住河水以修建水库。"}
+  ],
+  "damp": [
+    {"pos": "n.", "text": "湿气", "en": "The walls were cold and smelled of damp.", "zh": "墙壁冰冷，散发着潮气。"},
+    {"pos": "v.", "text": "弄湿", "en": "She damped the cloth and wiped the table.", "zh": "她把布弄湿，擦了擦桌子。"}
+  ],
+  "wet": [
+    {"pos": "vt.", "text": "使...湿", "en": "He wet the towel with cold water.", "zh": "他用冷水把毛巾弄湿。"}
+  ],
+  "silk": [
+    {"pos": "adj.", "text": "丝的, 丝织的", "en": "She wore a silk dress to the party.", "zh": "她穿了一条丝绸连衣裙去参加聚会。"}
+  ],
+  "screen": [
+    {"pos": "n.", "text": "屏幕, 银幕", "en": "The image on the screen was clear and bright.", "zh": "屏幕上的图像清晰明亮。"},
+    {"pos": "vt.", "text": "掩蔽, 放映", "en": "The film will be screened in cinemas next month.", "zh": "这部电影将于下月在影院放映。"}
+  ],
+  "trial": [
+    {"pos": "v.", "text": "试用", "en": "They decided to trial the new system for a month.", "zh": "他们决定试用新系统一个月。"},
+    {"pos": "adj.", "text": "审讯的, 试验性的", "en": "They conducted a trial run before the official launch.", "zh": "正式发布前他们进行了试运行。"}
+  ],
+  "equal": [
+    {"pos": "n.", "text": "对手, 匹敌", "en": "She has no equal in mathematics.", "zh": "她在数学方面无人能敌。"}
+  ],
+  "extreme": [
+    {"pos": "adj.", "text": "极端的, 异常的", "en": "Extreme weather has become more frequent in recent years.", "zh": "近年来极端天气变得更加频繁。"}
+  ],
+  "thunder": [
+    {"pos": "n.", "text": "雷声, 雷鸣般的响声", "en": "The thunder woke the children in the middle of the night.", "zh": "雷声在半夜吵醒了孩子们。"}
+  ],
+  "slight": [
+    {"pos": "vt.", "text": "轻视, 忽略", "en": "She felt slighted when no one invited her.", "zh": "没人邀请她，她觉得受到了轻视。"}
+  ],
+  "schedule": [
+    {"pos": "vt.", "text": "预定, 编制目录", "en": "The meeting is scheduled for next Monday.", "zh": "会议预定在下周一举行。"}
+  ],
+  "plough": [
+    {"pos": "vi.", "text": "用犁耕田, 开路", "en": "The farmer ploughs in the fields every spring.", "zh": "农民每年春天在田间犁地。"}
+  ],
+  "prize": [
+    {"pos": "v.", "text": "珍视, 撬开", "en": "I prize our friendship above all else.", "zh": "我珍视我们的友谊胜过一切。"}
+  ],
+  "vacation": [
+    {"pos": "n.", "text": "假期", "en": "We spent our summer vacation by the sea.", "zh": "我们在海边度过了暑假。"},
+    {"pos": "v.", "text": "度假", "en": "They vacationed in Hawaii last winter.", "zh": "他们去年冬天在夏威夷度假。"}
+  ],
+  "voyage": [
+    {"pos": "n.", "text": "航行", "en": "The voyage across the Atlantic took several weeks.", "zh": "横渡大西洋的航行花了好几周。"},
+    {"pos": "v.", "text": "航行", "en": "They voyaged around the world in a small boat.", "zh": "他们乘小船环游世界。"}
+  ],
+  "gift": [
+    {"pos": "v.", "text": "赠送", "en": "She gifted her friend a handmade scarf.", "zh": "她送给朋友一条手工围巾。"}
+  ],
+  "absent": [
+    {"pos": "v.", "text": "缺席", "en": "He absented himself from the meeting.", "zh": "他没有出席会议。"}
+  ],
+  "firm": [
+    {"pos": "adj.", "text": "坚硬的, 不变的", "en": "The mattress is firm but comfortable.", "zh": "床垫硬实但很舒适。"}
+  ],
+  "gain": [
+    {"pos": "n.", "text": "增益, 获得", "en": "The company reported a gain in profits this year.", "zh": "公司报告今年利润有所增长。"}
+  ],
+  "quarrel": [
+    {"pos": "v.", "text": "争吵", "en": "They quarreled about who should pay the bill.", "zh": "他们为谁该付账而争吵。"}
+  ],
+  "proof": [
+    {"pos": "n.", "text": "证据, 验证", "en": "The police found no proof of his guilt.", "zh": "警方没有找到他有罪的证据。"}
+  ],
+  "waterproof": [
+    {"pos": "n.", "text": "防水服", "en": "Take a waterproof in case it rains.", "zh": "带件雨衣以防下雨。"},
+    {"pos": "v.", "text": "使防水", "en": "They waterproofed the roof before the rainy season.", "zh": "他们在雨季前给屋顶做了防水处理。"}
+  ],
+  "local": [
+    {"pos": "n.", "text": "本地人, 本地酒吧", "en": "She asked a local for directions.", "zh": "她向一位当地人问路。"}
+  ],
+  "international": [
+    {"pos": "n.", "text": "国际比赛, 国家队", "en": "He won his first international at the age of eighteen.", "zh": "他十八岁时赢得了首场国际比赛。"}
+  ],
+  "human": [
+    {"pos": "adj.", "text": "人类的, 有人性的", "en": "The human body needs water to survive.", "zh": "人体需要水才能生存。"}
+  ],
+  "less": [
+    {"pos": "n.", "text": "较少, 较小", "en": "He is satisfied with less.", "zh": "他满足于更少的东西。"},
+    {"pos": "adj.", "text": "少的, 小的", "en": "This year we have less rain than last year.", "zh": "今年的雨水比去年少。"},
+    {"pos": "adv.", "text": "较少, 较小", "en": "She worries less now than before.", "zh": "她现在比以前担心得少了。"}
+  ],
+  "stores": [
+    {"pos": "n.", "text": "(英)百货商店", "en": "The stores are closed on Sundays.", "zh": "商店周日不营业。"}
+  ],
+  "still": [
+    {"pos": "adv.", "text": "仍然, 还, 依旧", "en": "She still lives with her parents.", "zh": "她仍然和父母住在一起。"},
+    {"pos": "", "text": "更, 还要", "en": "We must work still harder to finish on time.", "zh": "我们必须更加努力才能按时完成。"},
+    {"pos": "", "text": "静止地", "en": "She sat still and said nothing.", "zh": "她一动不动地坐着，什么也没说。"},
+    {"pos": "adj.", "text": "静止的, 不动的", "en": "Keep your body still while I take the photo.", "zh": "我拍照时请保持身体不动。"},
+    {"pos": "", "text": "平静的, 寂静的", "en": "The lake was calm and still at dawn.", "zh": "黎明时分，湖面平静如镜。"},
+    {"pos": "conj.", "text": "然而, 但是", "en": "The weather was cold; still, we decided to go out.", "zh": "天气很冷，然而我们还是决定出门。"},
+    {"pos": "n.", "text": "寂静, 剧照, 蒸馏室", "en": "The director showed us a still from the new film.", "zh": "导演给我们看了一张新片的剧照。"},
+    {"pos": "v.", "text": "(使)平静, (使)静止, 蒸馏", "en": "The wind stilled at sunset.", "zh": "日落时分，风停了。"}
+  ],
+  "reading": [
+    {"pos": "n.", "text": "阅读, 知识", "en": "Reading is an important skill for every student.", "zh": "阅读是每个学生的重要技能。"},
+    {"pos": "adj.", "text": "阅读的", "en": "The reading room is quiet in the morning.", "zh": "阅览室早上很安静。"}
+  ],
+  "feel": [
+    {"pos": "vi.", "text": "有知觉, 摸索", "en": "She felt in her bag for the keys.", "zh": "她在包里摸索钥匙。"}
+  ],
+  "box": [
+    {"pos": "vt.", "text": "装...入盒中, 装箱", "en": "She boxed the old books and put them in the attic.", "zh": "她把旧书装进箱子，放到阁楼上。"}
+  ],
+  "once": [
+    {"pos": "n.", "text": "一次", "en": "Once is enough.", "zh": "一次就够了。"},
+    {"pos": "adj.", "text": "从前的", "en": "The once quiet town is now full of tourists.", "zh": "曾经安静的小镇如今挤满了游客。"}
+  ],
+  "live": [
+    {"pos": "vt.", "text": "过着, 度过", "en": "They live a simple life in the countryside.", "zh": "他们在乡下过着简朴的生活。"}
+  ],
+  "home": [
+    {"pos": "adj.", "text": "家庭的, 国内的", "en": "The company's home market is China.", "zh": "这家公司的国内市场是中国。"}
+  ],
+  "least": [
+    {"pos": "det.", "text": "最小的量", "en": "He drank the least water of all the runners.", "zh": "他是所有跑者中喝水最少的。"}
+  ],
+  "reservoir": [
+    {"pos": "n.", "text": "贮水池, 贮藏处", "en": "The reservoir supplies drinking water to the city.", "zh": "这座水库向城市供应饮用水。"}
+  ],
+  "problem": [
+    {"pos": "adj.", "text": "有问题的", "en": "The problem child refused to follow the rules.", "zh": "这个有问题的孩子拒绝遵守规则。"}
+  ],
+  "meet": [
+    {"pos": "n.", "text": "会, 集会", "en": "The school sports meet was held last week.", "zh": "学校运动会于上周举行。"}
+  ],
+  "reason": [
+    {"pos": "v.", "text": "推理, 思考", "en": "Humans have the ability to reason.", "zh": "人类有推理的能力。"}
+  ],
+  "cost": [
+    {"pos": "v.", "text": "花费, 导致失去", "en": "The new car cost him a fortune.", "zh": "这辆新车花了他一大笔钱。"}
+  ],
+  "fair": [
+    {"pos": "adj.", "text": "公正的, 一视同仁的", "en": "The teacher is fair to all her students.", "zh": "这位老师对所有学生都很公平。"},
+    {"pos": "n.", "text": "展览会, 市集", "en": "We visited a science fair at the school.", "zh": "我们参观了学校举办的科技展。"}
+  ],
+  "boo": [
+    {"pos": "int.", "text": "嘘", "en": "The crowd shouted “Boo!” when the villain appeared.", "zh": "反派出现时，人群大喊“嘘！”"}
+  ],
+  "show": [
+    {"pos": "n.", "text": "显示, 表现", "en": "Miners gathered in the centre of Bucharest in a show of support for the government.", "zh": "矿工聚集在布加勒斯特市中心，表示对政府的支持。"}
+  ],
+  "supply": [
+    {"pos": "v.", "text": "提供", "en": "The company supplies fresh vegetables to local restaurants.", "zh": "这家公司向当地餐馆供应新鲜蔬菜。"}
+  ],
+  "due": [
+    {"pos": "n.", "text": "应得的东西, 应付款", "en": "He finally received the respect that was his due.", "zh": "他终于得到了他应得的尊重。"}
+  ],
+  "quality": [
+    {"pos": "adj.", "text": "优质的", "en": "The company offers quality products at reasonable prices.", "zh": "公司以公道的价格提供优质产品。"}
+  ],
+  "medical": [
+    {"pos": "n.", "text": "体检", "en": "The pilot must pass a strict medical every year.", "zh": "飞行员每年必须通过严格的体检。"}
+  ],
+  "sleep": [
+    {"pos": "vt.", "text": "睡", "en": "He slept a peaceful sleep.", "zh": "他睡了个安稳觉。"}
+  ],
+  "buying": [
+    {"pos": "n.", "text": "购买", "en": "Buying a house is a big decision.", "zh": "买房是个重大决定。"}
+  ],
+  "build": [
+    {"pos": "v.", "text": "建造, 创建", "en": "They plan to build a new library here.", "zh": "他们计划在这里建一座新图书馆。"},
+    {"pos": "n.", "text": "体型, 建造过程", "en": "The athlete has a strong build.", "zh": "这名运动员体格强壮。"}
+  ],
+  "focus": [
+    {"pos": "v.", "text": "专注, 使清晰", "en": "She focused her attention on the lecture.", "zh": "她把注意力集中在讲座上。"}
+  ],
+  "practice": [
+    {"pos": "v.", "text": "实践, 实行", "en": "He practiced his beliefs every day.", "zh": "他每天都践行自己的信念。"}
+  ],
+  "however": [
+    {"pos": "conj.", "text": "然而", "en": "The plan was good; however, it cost too much.", "zh": "这个计划很好，然而费用太高。"}
+  ],
+  "pressure": [
+    {"pos": "vt.", "text": "迫使, 使增压", "en": "They pressured him into signing the contract.", "zh": "他们迫使他签了合同。"}
+  ],
+  "reward": [
+    {"pos": "v.", "text": "奖励", "en": "The school rewarded her for her excellent work.", "zh": "学校因她出色的表现奖励了她。"}
+  ],
+  "seeing": [
+    {"pos": "conj.", "text": "鉴于", "en": "Seeing that it was raining, we stayed at home.", "zh": "鉴于正在下雨，我们待在家里。"}
+  ],
+  "though": [
+    {"pos": "conj.", "text": "虽然", "en": "Though it was raining, they decided to go for a walk.", "zh": "虽然下着雨，他们还是决定出去散步。"},
+    {"pos": "adv.", "text": "但是", "en": "It was hard work; I enjoyed it, though.", "zh": "工作很辛苦，不过我很享受。"}
+  ],
+  "family": [
+    {"pos": "n.", "text": "家庭, 家族", "en": "My family means everything to me.", "zh": "对我来说家庭意味着一切。"}
+  ],
+  "love": [
+    {"pos": "vi.", "text": "爱", "en": "She loves deeply and forgives easily.", "zh": "她爱得深沉，也容易原谅。"}
+  ],
+  "pet": [
+    {"pos": "adj.", "text": "心爱之", "en": "He treats his pet dog like a family member.", "zh": "他把宠物狗当成家人一样对待。"}
+  ],
+  "increasing": [
+    {"pos": "adj.", "text": "越来越多的", "en": "The increasing number of cars has caused traffic problems.", "zh": "越来越多的汽车造成了交通问题。"}
+  ],
+  "daily": [
+    {"pos": "adv.", "text": "每日", "en": "The museum is open daily from nine to five.", "zh": "博物馆每天九点到五点开放。"},
+    {"pos": "n.", "text": "日报", "en": "The local daily published the story on its front page.", "zh": "当地日报在头版刊登了这篇报道。"}
+  ],
+  "hit": [
+    {"pos": "n.", "text": "打击, 打", "en": "The hit knocked the ball out of the park.", "zh": "这一击把球打出了公园。"},
+    {"pos": "vi.", "text": "打, 打中", "en": "The arrow hit near the centre of the target.", "zh": "箭射中了靶心附近。"}
+  ],
+  "shift": [
+    {"pos": "vt.", "text": "替换, 转移", "en": "He shifted the heavy box to the other side of the room.", "zh": "他把重箱子移到房间另一边。"}
+  ],
+  "across": [
+    {"pos": "prep.", "text": "越过", "en": "They walked across the bridge to the other side.", "zh": "他们走过桥到了另一边。"}
+  ],
+  "social": [
+    {"pos": "n.", "text": "联欢会", "en": "The school held a social for new students.", "zh": "学校为新生举办了联欢会。"}
+  ],
+  "store": [
+    {"pos": "vt.", "text": "储存, 贮藏", "en": "Store the cookies in an airtight tin.", "zh": "把饼干存放在密封罐里。"}
+  ],
+  "driving": [
+    {"pos": "adj.", "text": "推进的, 强劲的", "en": "The driving force behind the company's success is innovation.", "zh": "公司成功背后的推动力是创新。"}
+  ],
+  "finish": [
+    {"pos": "n.", "text": "完成, 结束", "en": "The race had an exciting finish.", "zh": "比赛有一个激动人心的结尾。"}
+  ],
+  "chance": [
+    {"pos": "vt.", "text": "冒险尝试", "en": "Andy knew the risks. I cannot believe he would have chanced it.", "zh": "安迪知道那些风险，我不敢相信他会冒这个险。"}
+  ],
+  "eating": [
+    {"pos": "n.", "text": "吃, 食物", "en": "Eating too much sugar is bad for your health.", "zh": "吃太多糖对健康有害。"}
+  ],
+  "understanding": [
+    {"pos": "adj.", "text": "善解人意的", "en": "She is a kind and understanding teacher.", "zh": "她是一位善良又善解人意的老师。"}
+  ],
+  "skin": [
+    {"pos": "vt.", "text": "剥皮, 在...植皮", "en": "The hunter skinned the rabbit.", "zh": "猎人剥了兔子的皮。"}
+  ],
+  "heighten": [
+    {"pos": "vt.", "text": "增高, 提高", "en": "The news heightened everyone's fears.", "zh": "这个消息加剧了大家的恐惧。"},
+    {"pos": "vi.", "text": "升高, 变大", "en": "Tensions heightened as the deadline approached.", "zh": "随着截止日期临近，紧张情绪加剧了。"}
+  ],
+  "post": [
+    {"pos": "vt.", "text": "张帖, 邮递", "en": "Please post this letter to my home address.", "zh": "请把这封信寄到我的家庭住址。"}
+  ],
+  "trade": [
+    {"pos": "v.", "text": "从事贸", "en": "The two countries have traded with each other for centuries.", "zh": "两国互相贸易已有数百年。"}
+  ],
+  "walking": [
+    {"pos": "n.", "text": "步行, 步态", "en": "Walking is a great way to stay healthy.", "zh": "步行是保持健康的好方法。"},
+    {"pos": "adj.", "text": "步行的, 步行用的", "en": "They walked along the walking path by the river.", "zh": "他们沿着河边的步道散步。"}
+  ],
+  "soap": [
+    {"pos": "v.", "text": "用肥皂洗", "en": "She soaped the clothes before washing them.", "zh": "她在洗衣服前先用肥皂搓洗。"}
+  ],
+  "young": [
+    {"pos": "n.", "text": "青年们, 幼小动物", "en": "The young of many birds cannot fly at first.", "zh": "许多鸟的幼鸟起初不会飞。"}
+  ],
+  "around": [
+    {"pos": "prep.", "text": "包围", "en": "She put her arms around the child.", "zh": "她用双臂抱住孩子。"},
+    {"pos": "adv.", "text": "兜着圈子, 在附近", "en": "They wandered around for hours.", "zh": "他们四处闲逛了几个小时。"}
+  ],
+  "english": [
+    {"pos": "n.", "text": "英语", "en": "She teaches English at a local school.", "zh": "她在当地一所学校教英语。"}
+  ],
+  "better": [
+    {"pos": "adj.", "text": "较好的", "en": "This year's results are better than last year's.", "zh": "今年的结果比去年好。"},
+    {"pos": "adv.", "text": "比较好", "en": "She sings better than her sister.", "zh": "她唱得比她姐姐好。"}
+  ],
+  "help": [
+    {"pos": "n.", "text": "帮忙, 帮助者", "en": "Thank you for your help.", "zh": "谢谢你的帮助。"},
+    {"pos": "vi.", "text": "有用, 救命", "en": "This medicine may help with your cough.", "zh": "这种药可能对缓解你的咳嗽有帮助。"}
+  ],
+  "living": [
+    {"pos": "n.", "text": "生活费", "en": "She earns a living by teaching English.", "zh": "她靠教英语谋生。"}
+  ],
+  "buy": [
+    {"pos": "vi.", "text": "买", "en": "It is a good time to buy.", "zh": "现在是购买的好时机。"}
+  ],
+  "see": [
+    {"pos": "vi.", "text": "看, 观看", "en": "I can see clearly without glasses.", "zh": "我不戴眼镜也能看清楚。"}
+  ],
+  "threaten": [
+    {"pos": "vi.", "text": "威胁, 恫吓", "en": "Danger threatened on every side.", "zh": "危险四伏。"}
+  ],
+  "plunge": [
+    {"pos": "n.", "text": "猛冲", "en": "He made a sudden plunge into the pool.", "zh": "他突然一头扎进泳池。"}
+  ],
+  "smash": [
+    {"pos": "n.", "text": "破碎(声)", "en": "We heard the smash of breaking glass.", "zh": "我们听到玻璃破碎的声音。"}
+  ],
+  "spit": [
+    {"pos": "n.", "text": "唾液, 唾吐", "en": "There was a spot of spit on his shirt.", "zh": "他的衬衫上有一点唾液。"}
+  ]
+}
