@@ -947,7 +947,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261228_1224</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261228_2129</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1266,7 +1266,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20261228_1224）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20261228_2129）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -4177,7 +4177,9 @@ function dictBuildBigIndex(list) {
     if (!Array.isArray(it)) return;
     const word = String(it[0] || "").trim(), k = dictNorm(word);
     if (!k || byWord[k]) return;
-    const meaning = String(it[2] || "").trim().replace(/\n+/g, "；");
+    let meaning = String(it[2] || "").trim().replace(/\n+/g, "；");
+    // 旧版扩展词库缓存里的 still 也按常用义优先处理：改词典释义不必让所有用户重新下载 4.7MB
+    if (k === "still" && STILL_BAD_MEANINGS.indexOf(meaning.trim().replace(/\s+/g, " ")) >= 0) meaning = STILL_CURATED_MEANING;
     const senses = dictParseSenses(meaning);
     if (!senses.length) return;
     const ex = dictParseExchange(it.length > 4 ? it[4] : "");
@@ -4366,7 +4368,7 @@ let dictInited = false;
 
 /* —— 扩展词库（全量英汉词典）：按需懒加载，文本缓存在 IndexedDB（跨版本持久、离线可用） —— */
 const DICT_BIG_URL = "assets/dict/dict_zh.json";
-const DICT_BIG_VER = 3;
+const DICT_BIG_VER = 2;
 const DICT_BIG_IDB = "dict_big_v1";
 const DICT_TAG_LABEL = { zk: "中考", gk: "高考", cet4: "CET4", cet6: "CET6", ky: "考研", toefl: "托福", ielts: "雅思", gre: "GRE" };
 let DICT_BIG = { status: "idle", entries: [], byWord: Object.create(null), error: "" };
@@ -4386,7 +4388,7 @@ function dictWarmFromIdb() {
   DICT_BIG_WARM = (async () => {
     try {
       const c = await idbGet(DICT_BIG_IDB);
-      if (!(c && c.v === DICT_BIG_VER && c.text) || DICT_BIG.status !== "idle") return;
+      if (!(c && (c.v === 2 || c.v === 3) && c.text) || DICT_BIG.status !== "idle") return;
       dictBigApplyText(c.text);
       DICT_BIG_WARM = null;
       dictOnBigLoaded();
@@ -4405,7 +4407,7 @@ function dictEnsureBig() {
         ok = true;
       } else {
         let txt = "";
-        try { const c = await idbGet(DICT_BIG_IDB); if (c && c.v === DICT_BIG_VER && c.text) txt = c.text; } catch (e) {}
+        try { const c = await idbGet(DICT_BIG_IDB); if (c && (c.v === 2 || c.v === 3) && c.text) txt = c.text; } catch (e) {}
         if (!txt) {
           const r = await fetch(DICT_BIG_URL + "?v=" + DICT_BIG_VER, { cache: "no-cache" });
           if (!r.ok) throw new Error("HTTP " + r.status);
