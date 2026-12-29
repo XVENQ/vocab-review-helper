@@ -90,6 +90,9 @@ const fBig = dictBuildBigIndex([["blow", "bləu", "v. 吹, 风吹", "zk gk", "p:
 dictMergeBig(fIdx, fBig);
 const fr = dictSearchEn(fIdx, "blew");
 eq("变形词 blew 优先反查原形 blow 并给 800 分", fr.words[0] && fr.words[0].entry.key === "blow" && fr.words[0].score === 800, "first=" + (fr.words[0] && fr.words[0].entry.key) + " score=" + (fr.words[0] && fr.words[0].score));
+const roots = dictFormRoots(fIdx, "blew");
+eq("变形反查原形给出原词与变化类型", roots.length === 1 && roots[0].word === "blow" && roots[0].labels.includes("过去式"), JSON.stringify(roots));
+eq("结果卡提供可点击的原形入口", html.includes("function dictFormRoots(") && html.includes("dc-root-note") && html.includes("原形："));
 const r5 = dictSearchEn(idx, "thank you");
 eq("英文短语精确命中补充条目", r5.words[0] && r5.words[0].entry.key === "thank you" && r5.words[0].score >= 1000);
 const r6 = dictSearchEn(idx, "work for");

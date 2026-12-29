@@ -746,6 +746,8 @@ html.dark .dc-exams b{background:rgba(255,255,255,.09)}
 .dc-form.hit b,.dc-form.hit .dc-form-lb{color:var(--teal)}
 .dc-form-note{margin:8px 0 2px;font-size:12.5px;line-height:1.55;color:var(--teal);background:var(--tealbg);border-radius:8px;padding:5px 9px;overflow-wrap:anywhere}
 .dc-form-note b{font-weight:700}
+.dc-root-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dc-root-note .dc-form{background:var(--card);padding:2px 9px}
 .dict-hint .dh-retry{color:var(--teal);font-weight:600;cursor:pointer;text-decoration:underline}
 .dict-hint .dh-note{color:var(--ink3)}
 .dl-box{display:flex;flex-direction:column;align-items:center;gap:10px;padding:30px 0;color:var(--ink3);font-size:13px}
@@ -952,7 +954,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261229_1218</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261229_1220</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1271,7 +1273,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20261229_1218）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20261229_1220）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -4103,6 +4105,21 @@ function dictStems(q) {
 }
 const DICT_FORM_ORDER = ["p", "d", "i", "3", "s", "r", "t"];
 const DICT_FORM_LABEL = { p: "过去式", d: "过去分词", i: "现在分词", "3": "第三人称单数", s: "复数", r: "比较级", t: "最高级" };
+function dictFormRoots(index, rawQ) {
+  // 由变形反查原形：返回 [{key, word, labels}]（如 children → child 复数、blew → blow 过去式）
+  const q = dictNorm(rawQ), out = [];
+  if (!q || !index || !index.forms) return out;
+  (index.forms[q] || []).forEach(rk => {
+    const e = index.byWord && index.byWord[rk]; if (!e) return;
+    const labels = [];
+    if (e.forms) DICT_FORM_ORDER.forEach(fk => {
+      const v = String(e.forms[fk] || ""); if (!v) return;
+      if (v.split(",").indexOf(q) >= 0) { const lb = DICT_FORM_LABEL[fk]; if (labels.indexOf(lb) < 0) labels.push(lb); }
+    });
+    out.push({ key: rk, word: e.word || rk, labels: labels });
+  });
+  return out;
+}
 function dictParseExchange(raw) {
   // ECDICT exchange 精简串："p:went,d:gone,i:going,3:goes"（同键多形式用逗号分隔）；无有效项返回 null
   const s = String(raw || "").trim(); if (!s) return null;
@@ -4496,6 +4513,14 @@ function dictCardHtml(e, opts) {
     const rel = [];
     DICT_FORM_ORDER.forEach(fk => { const v = e.forms[fk]; if (v && String(v).split(",").indexOf(curQ) >= 0) rel.push(DICT_FORM_LABEL[fk]); });
     if (rel.length) h += '<div class="dc-form-note">「' + dictEsc(curQ) + '」是 <b>' + dictEsc(e.word) + "</b> 的" + rel.join(" / ") + "（词形变化）</div>";
+  }
+  if (curQ && curQ === k && typeof dictIndex === "function") {
+    const roots = dictFormRoots(dictIndex(), curQ);
+    if (roots.length) {
+      h += '<div class="dc-form-note dc-root-note"><span>原形：</span>' + roots.map(r =>
+        '<button type="button" class="dc-form" data-dform="' + dictEsc(r.word) + '" title="点击查看原形 ' + dictEsc(r.word) + '"><b>' + dictEsc(r.word) + '</b>' +
+        (r.labels.length ? '<span class="dc-form-lb">' + dictEsc(r.labels.join(" / ")) + '</span>' : '') + '</button>').join("") + '</div>';
+    }
   }
   h += '<div class="dc-senses">';
   e.senses.forEach(s => {
