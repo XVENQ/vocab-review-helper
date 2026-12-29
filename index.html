@@ -783,6 +783,9 @@ html.dark .dc-exams b{background:rgba(255,255,255,.09)}
 .dr-row-zh{font-size:13px;color:var(--ink2);line-height:1.5;overflow-wrap:anywhere}
 .dr-others{color:var(--ink3)}
 .dr-tag{font-size:10.5px;font-weight:600;color:var(--blue);background:var(--bluebg);border-radius:4px;padding:1px 5px}
+/* 同义词标签（复用 dr-tag 样式，稍作区分） */
+.dr-tag.syn{color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent)}
+
 .dr-src{color:var(--teal);font-weight:600}
 .dr-row-go{color:var(--ink3);font-size:17px;flex:none;line-height:1;padding-right:2px}
 .dr-row .dc-fav{font-size:19px;padding:2px 3px}
@@ -954,7 +957,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261229_1220</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261229_2355</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1273,7 +1276,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20261229_1220）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20261229_2355）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -4245,6 +4248,7 @@ function dictMergeBig(index, big) {
     const cur = index.byWord[e.key];
     if (!cur) { index.byWord[e.key] = e; index.entries.push(e); return; }
     if (e.forms && !cur.forms) cur.forms = e.forms;      // 个人词库词条也显示词形变化（仅补字段）
+    if (typeof cur.rank !== "number" && typeof e.rank === "number") cur.rank = e.rank;   // 个人词条补上扩展词库频率序，供其他相关词/同义词排序
   });
   return index;
 }
@@ -4404,9 +4408,44 @@ let dictInited = false;
 const DICT_BIG_URL = "assets/dict/dict_zh.json";
 const DICT_BIG_VER = 2;
 const DICT_BIG_IDB = "dict_big_v1";
+const DICT_SYN_URL = "assets/dict/synonyms.json";   // 同义词数据（懒加载 + IndexedDB 缓存）
+const DICT_SYN_VER = 1;
+const DICT_SYN_IDB = "dict_syn_v1";
+let DICT_SYN = null;
+let DICT_SYN_P = null;
 const DICT_TAG_LABEL = { zk: "中考", gk: "高考", cet4: "CET4", cet6: "CET6", ky: "考研", toefl: "托福", ielts: "雅思", gre: "GRE" };
 let DICT_BIG = { status: "idle", entries: [], byWord: Object.create(null), error: "" };
 let DICT_BIG_P = null;
+
+function dictSynApplyText(txt) {
+  const obj = JSON.parse(txt);
+  if (!obj || !obj.words || typeof obj.words !== "object") throw new Error("同义词数据为空");
+  DICT_SYN = obj.words;
+}
+function dictEnsureSyn() {
+  if (DICT_SYN) return Promise.resolve(DICT_SYN);
+  if (DICT_SYN_P) return DICT_SYN_P;
+  DICT_SYN_P = (async () => {
+    let txt = "";
+    try { const c = await idbGet(DICT_SYN_IDB); if (c && c.v === DICT_SYN_VER && c.text) txt = c.text; } catch (e) {}
+    if (!txt) {
+      const r = await fetch(DICT_SYN_URL + "?v=" + DICT_SYN_VER, { cache: "no-cache" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      txt = await r.text();
+      try { await idbSet(DICT_SYN_IDB, { v: DICT_SYN_VER, text: txt }); } catch (e) {}
+    }
+    dictSynApplyText(txt);
+    if (dictLast && dictLast.q && !dictLast.detailKey) dictRenderResult();
+  })().catch(() => {}).finally(() => { DICT_SYN_P = null; });
+  return DICT_SYN_P;
+}
+function dictSynEntries(idx, key) {
+  const m = DICT_SYN && DICT_SYN[key];
+  if (!Array.isArray(m)) return [];
+  const out = [];
+  m.forEach(k => { const e = idx && idx.byWord && idx.byWord[k]; if (e && e.key !== key) out.push(e); });
+  return out;
+}
 function dictBigApplyText(txt) {
   const obj = JSON.parse(txt);
   const bi = dictBuildBigIndex(obj && obj.list);
@@ -4459,6 +4498,7 @@ function dictEnsureBig() {
   return DICT_BIG_P;
 }
 function dictOnBigLoaded() {
+  dictEnsureSyn();
   renderDictSide();
   dictUpdateHint();
   const p = document.getElementById("p-dict");
@@ -4568,13 +4608,14 @@ function dictCardHtml(e, opts) {
   h += "</article>";
   return h;
 }
-function dictEnRowHtml(e) {
+function dictEnRowHtml(e, opts) {
   const fav = dictIsFav(e.key);
   const phon = e.phonetic || "";
   const high = (typeof freqBadgeHtml === "function") ? (freqBadgeHtml(e.word) || "") : "";
+  const tag = (opts && opts.tag) ? '<span class="dr-tag syn">' + dictEsc(opts.tag) + "</span>" : "";
   return '<div class="dr-row" data-dopen="' + dictEsc(e.key) + '" role="button" tabindex="0">' +
     '<div class="dr-row-main"><div class="dr-row-top"><span class="dr-row-word">' + dictEsc(e.word) + "</span>" +
-    (phon ? '<span class="dr-row-ph">/' + dictEsc(phon) + "/</span>" : "") + high + "</div>" +
+    (phon ? '<span class="dr-row-ph">/' + dictEsc(phon) + "/</span>" : "") + high + tag + "</div>" +
     '<div class="dr-row-zh">' + dictEsc(e.senses.map(s => s.text).join("；")) + "</div></div>" +
     '<button type="button" class="dc-fav row-fav' + (fav ? " on" : "") + '" data-dfav="' + dictEsc(e.key) +
     '" aria-pressed="' + (fav ? "true" : "false") + '" aria-label="收藏">' + (fav ? "★" : "☆") + "</button>" +
@@ -4759,9 +4800,21 @@ function dictRenderResult() {
     if (exact) {
       html += dictCardHtml(exact);
       const rest = words.slice(1);
-      if (rest.length) {
-        html += '<div class="dr-sec-title">其他相关词（' + rest.length + "）</div>";
-        html += '<div class="dr-list">' + rest.slice(0, 20).map(it => dictEnRowHtml(it.entry)).join("") + "</div>";
+      const seen = Object.create(null);
+      const related = [];
+      const synList = dictSynEntries(idx, exact.key).filter(e => e && e.key !== exact.key).slice(0, 8);
+      const restLimit = Math.max(12, 20 - synList.length);
+      rest.slice(0, restLimit).forEach(it => { if (it && it.entry && !seen[it.entry.key]) { seen[it.entry.key] = 1; related.push({ e: it.entry, syn: false }); } });
+      synList.forEach(e => { if (!seen[e.key]) { seen[e.key] = 1; related.push({ e: e, syn: true }); } });
+      // 其他相关词统一按使用频率从高到低（rank 越小越常用）；无 rank 的排在后
+      related.sort((a, b) => {
+        const ra = dictRankOf(a.e), rb = dictRankOf(b.e);
+        const va = ra < 0 ? 1e9 : ra, vb = rb < 0 ? 1e9 : rb;
+        return va - vb || (a.e.key < b.e.key ? -1 : 1);
+      });
+      if (related.length) {
+        html += '<div class="dr-sec-title">其他相关词（' + related.length + "）</div>";
+        html += '<div class="dr-list">' + related.slice(0, 20).map(r => dictEnRowHtml(r.e, r.syn ? { tag: "同义词" } : null)).join("") + "</div>";
       }
     } else {
       html += '<div class="dr-list">' + words.slice(0, 20).map(it => dictEnRowHtml(it.entry)).join("") + "</div>";
@@ -4784,6 +4837,7 @@ function dictRun(q, record) {
   q = String(q == null ? (input ? input.value : "") : q).trim();
   if (!q) { dictShowWelcome(); return; }
   if (DICT_BIG.status === "idle" || DICT_BIG.status === "error") dictEnsureBig();
+  dictEnsureSyn();
   if (input && input.value !== q) input.value = q;
   const dir = dictResolveDir(q, dictMode);
   const idx = dictIndex();
@@ -4817,6 +4871,7 @@ function dictToggleFav(key) {
 function dictOnShow() {
   dictInited = true;
   dictEnsureBig();                     // 先把状态置为 loading，再渲染（避免先闪一下旧词条数）
+  dictEnsureSyn();                     // 同义词数据懒加载，加载完成后自动重绘当前结果
   renderDictSide();
   dictUpdateHint();
   const input = document.getElementById("dict-q");

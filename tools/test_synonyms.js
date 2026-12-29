@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+/* 同义词数据与词典页面同义词展示逻辑的回归检查。用法：node tools/test_synonyms.js */
+const fs = require("fs");
+const path = require("path");
+const ROOT = path.resolve(__dirname, "..");
+const SRC = "C:/Users/xuenc/Desktop/wokBuddy/outputs/单词复习/背词助手.html";
+const INDEX = path.join(ROOT, "index.html");
+const SW = path.join(ROOT, "sw.js");
+const DICT = path.join(ROOT, "assets", "dict", "dict_zh.json");
+const SYN = path.join(ROOT, "assets", "dict", "synonyms.json");
+
+let pass = 0;
+function ok(cond, msg) {
+  if (!cond) throw new Error("FAIL: " + msg);
+  pass++;
+}
+
+const d = JSON.parse(fs.readFileSync(DICT, "utf8"));
+const rank = Object.create(null);
+d.list.forEach((it, i) => {
+  if (!it || !it[0]) return;
+  const k = String(it[0]).trim().toLowerCase();
+  if (k && !(k in rank)) rank[k] = i;
+});
+const syn = JSON.parse(fs.readFileSync(SYN, "utf8"));
+ok(syn && syn.v === 1 && syn.words && typeof syn.words === "object", "synonyms.json 结构");
+const keys = Object.keys(syn.words);
+ok(keys.length > 30000, "同义词覆盖词数 > 30000，实际 " + keys.length);
+let total = 0;
+for (const w of keys) {
+  ok(w in rank, "词条键在扩展词库中：" + w);
+  const arr = syn.words[w];
+  ok(Array.isArray(arr) && arr.length > 0 && arr.length <= 8, "同义词数量 1~8：" + w);
+  let last = -1;
+  const seen = new Set();
+  for (const x of arr) {
+    total++;
+    ok(x !== w, "不含自身：" + w);
+    ok(x in rank, "同义词在词库中：" + w + " -> " + x);
+    ok(!seen.has(x), "不重复：" + w + " -> " + x);
+    seen.add(x);
+    ok(rank[x] >= last, "按使用频率从高到低（rank 递增）：" + w + " -> " + x);
+    last = rank[x];
+  }
+}
+ok(total > 100000, "同义词总条数 > 100000，实际 " + total);
+
+const samples = {
+  good: ["well", "great", "fine", "nice"],
+  beautiful: ["pretty", "fair", "lovely"],
+  big: ["great", "large", "huge"],
+  show: ["display", "exhibit", "present", "demonstrate"],
+  happy: ["glad", "pleased", "delighted"],
+  eat: ["feed", "consume", "bite"],
+  important: ["significant", "major", "key"],
+  surprised: ["amazed", "astonished", "stunned"],
+  forth: ["forward", "onward"],
+  still: ["yet", "quiet", "calm"],
+};
+for (const [w, expected] of Object.entries(samples)) {
+  ok(syn.words[w], "有同义词：" + w);
+  for (const x of expected) ok(syn.words[w].includes(x), w + " 同义词包含 " + x);
+}
+ok(!syn.words.good.includes("bad"), "good 的反义词 bad 被排除");
+ok(!("the" in syn.words) && !("of" in syn.words), "纯虚词不生成同义词");
+
+for (const file of [SRC, INDEX]) {
+  const h = fs.readFileSync(file, "utf8");
+  ok(h.includes('const DICT_SYN_URL = "assets/dict/synonyms.json"'), "页面含同义词数据 URL：" + file);
+  ok(h.includes("function dictEnsureSyn()"), "页面含 dictEnsureSyn：" + file);
+  ok(h.includes("function dictSynEntries("), "页面含 dictSynEntries：" + file);
+  ok(h.includes('class="dr-tag syn"'), "页面含同义词标签样式类：" + file);
+  ok(h.includes('tag: "同义词"'), "页面渲染同义词标签：" + file);
+  ok(h.includes("dictSynEntries(idx, exact.key)"), "精确卡片接入同义词：" + file);
+  ok(h.includes("va - vb ||"), "其他相关词按 rank 排序：" + file);
+  // 语法检查：把主脚本抽出来交给 Node 编译，不执行
+  const m = h.match(/<script>([\s\S]*?)<\/script>/);
+  ok(!!m, "找到主脚本：" + file);
+  try { new Function(m[1]); } catch (e) { throw new Error("主脚本语法错误：" + file + " -> " + e.message); }
+  ok(pass > 0, "compiled");
+}
+const idx = fs.readFileSync(INDEX, "utf8");
+ok(idx.includes("v20261229_2355"), "构建页版本号已更新");
+ok(fs.readFileSync(SW, "utf8").includes("beici-v20261229_2355"), "sw.js 缓存版本已更新");
+
+console.log("通过：" + pass + " 项同义词断言（" + keys.length + " 词 / " + total + " 条同义词）");
