@@ -957,7 +957,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261230_1750</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261230_2155</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1276,7 +1276,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20261230_1750）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20261230_2155）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -2515,8 +2515,9 @@ function mergeDeleted(a, b) {
   return out.slice(-2000);
 }
 /* 词条静态释义纠错：只修复历史遗留的错误/残缺值，不覆盖用户之后手动改写的释义。 */
-const STILL_CURATED_MEANING = "adv. 仍然, 还, 依旧；更, 还要；静止地；adj. 静止的, 不动的；平静的, 寂静的；conj. 然而, 但是；n. 寂静, 剧照, 蒸馏室；v. (使)平静, (使)静止, 蒸馏";
+const STILL_CURATED_MEANING = "adv. 仍然, 还, 依旧";
 const STILL_BAD_MEANINGS = [
+  "adv. 仍然, 还, 依旧；更, 还要；静止地；adj. 静止的, 不动的；平静的, 寂静的；conj. 然而, 但是；n. 寂静, 剧照, 蒸馏室；v. (使)平静, (使)静止, 蒸馏",
   "n. 蒸馏室, 寂静；v. 蒸馏, (使)平静",
   "n. 蒸馏室, 寂静, 剧照；v. 蒸馏, (使)平静, (使)静止",
   "n. 蒸馏室, 寂静, 剧照；v. 蒸馏, (使)平静, (使)静止；a. 静止的, 不动的, 静寂的, 不起泡的, 静物摄影的；adv. 仍然, 更, 静止地；conj. 然而, 但是"
