@@ -462,7 +462,7 @@
   .set-check input{width:18px;height:18px;margin:0;accent-color:var(--teal)}
   .spk-line{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
   .spk-line input{flex:1;min-width:70px}
-  .set-row-cloud #cloud-token{flex:1;min-width:0}
+  .set-row-cloud #cloud-token{flex:1;min-width:0;-webkit-text-security:disc;text-security:disc}
   .cloud-state{flex:1 0 100%;font-size:12px;line-height:1.5;color:var(--ink3);background:var(--bg);border-radius:8px;padding:6px 9px}
   .cloud-state.on{color:var(--teal)}
   .set-tip{flex:1 0 100%;font-size:12px;line-height:1.65;color:var(--ink2);background:var(--bg);
@@ -957,7 +957,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261229_2355</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261230_1750</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1015,7 +1015,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
         <div class="dict-box-wrap">
           <div class="dict-box">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-            <input id="dict-q" type="search" placeholder="输入英文或中文，如 company / 公司" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+            <input id="dict-q" type="search" placeholder="输入英文或中文，如 company / 公司" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" inputmode="search" role="searchbox" aria-autocomplete="none" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
             <button type="button" class="dict-clear" id="dict-clear" aria-label="清空输入">×</button>
           </div>
           <div class="dict-sug" id="dict-sug" hidden></div>
@@ -1209,7 +1209,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
           </div>
           <div class="set-ctrl">
             <div class="spk-line">
-              <input id="spk-test" type="text" placeholder="输入英文单词" autocomplete="off">
+              <input id="spk-test" type="text" placeholder="输入英文单词" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
               <button class="btn" id="spk-uk" type="button">英式</button>
               <button class="btn" id="spk-us" type="button">美式</button>
             </div>
@@ -1227,7 +1227,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
             <button class="set-info" type="button" aria-label="云端同步说明" aria-expanded="false">!</button>
           </div>
           <div class="set-ctrl">
-            <input id="cloud-token" type="password" placeholder="粘贴 GitHub token" autocomplete="off">
+            <input id="cloud-token" type="text" placeholder="粘贴 GitHub token" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other">
             <button class="btn" id="cloud-token-save" type="button">保存</button>
           </div>
           <div class="cloud-state" id="cloud-state">配置后可在任何网络下同步进度</div>
@@ -1276,7 +1276,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20261229_2355）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20261230_1750）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -4699,6 +4699,20 @@ function dictAddHist(q) {
   dictWriteList(DICT_HIST_KEY, dictHist);
   renderDictSide();
 }
+function looksLikeGitHubSecret(v) {
+  v = String(v || "").trim();
+  if (!v) return false;
+  const tok = cloudToken();
+  if (tok && v === tok) return true;
+  return /^(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})$/.test(v);
+}
+function dictGuardSecretAutofill() {
+  const input = document.getElementById("dict-q");
+  if (!input || !looksLikeGitHubSecret(input.value)) return false;
+  input.value = "";
+  dictHideSug();
+  return true;
+}
 function dictHideSug() {
   const box = document.getElementById("dict-sug");
   if (box) { box.hidden = true; box.innerHTML = ""; }
@@ -4835,6 +4849,12 @@ function dictRenderResult() {
 function dictRun(q, record) {
   const input = document.getElementById("dict-q");
   q = String(q == null ? (input ? input.value : "") : q).trim();
+  if (looksLikeGitHubSecret(q)) {
+    if (input) input.value = "";
+    dictHideSug();
+    toast("检测到浏览器自动填入的 GitHub 密钥，已清除，请重新输入单词");
+    return;
+  }
   if (!q) { dictShowWelcome(); return; }
   if (DICT_BIG.status === "idle" || DICT_BIG.status === "error") dictEnsureBig();
   dictEnsureSyn();
@@ -4899,7 +4919,10 @@ function dictOnDataChange() {
   renderDictSide();
   dictShowWelcome();
 
-  q.addEventListener("input", renderDictSuggest);
+  q.addEventListener("input", () => {
+    dictGuardSecretAutofill();
+    renderDictSuggest();
+  });
   q.addEventListener("keydown", e => {
     if (e.key === "ArrowDown") {
       if (dictSugList.length) { e.preventDefault(); dictSugIdx = (dictSugIdx + 1) % dictSugList.length; dictSyncSugAct(); }
@@ -4914,7 +4937,12 @@ function dictOnDataChange() {
     }
   });
   q.addEventListener("blur", () => setTimeout(dictHideSug, 130));
-  q.addEventListener("focus", () => { if (q.value.trim()) renderDictSuggest(); });
+  let dictAutofillTimer = 0;
+  q.addEventListener("focus", () => {
+    clearTimeout(dictAutofillTimer);
+    dictAutofillTimer = setTimeout(() => { if (dictGuardSecretAutofill()) renderDictSuggest(); }, 300);
+    if (q.value.trim()) renderDictSuggest();
+  });
 
   const sug = document.getElementById("dict-sug");
   if (sug) sug.addEventListener("mousedown", e => {

@@ -73,6 +73,10 @@ for (const file of [SRC, INDEX]) {
   ok(h.includes('tag: "同义词"'), "页面渲染同义词标签：" + file);
   ok(h.includes("dictSynEntries(idx, exact.key)"), "精确卡片接入同义词：" + file);
   ok(h.includes("va - vb ||"), "其他相关词按 rank 排序：" + file);
+  ok(h.includes('id="cloud-token" type="text"'), "云端 token 不再使用 password 类型：" + file);
+  ok(h.includes('role="searchbox"') && h.includes('data-lpignore="true"'), "词典搜索框具备防密码管理器自动填充标记：" + file);
+  ok(h.includes("function looksLikeGitHubSecret(") && h.includes("function dictGuardSecretAutofill("), "页面含密钥自动填充拦截逻辑：" + file);
+  ok(h.includes('检测到浏览器自动填入的 GitHub 密钥'), "查询前兜底清除密钥并提示：" + file);
   // 语法检查：把主脚本抽出来交给 Node 编译，不执行
   const m = h.match(/<script>([\s\S]*?)<\/script>/);
   ok(!!m, "找到主脚本：" + file);
@@ -80,7 +84,7 @@ for (const file of [SRC, INDEX]) {
   ok(pass > 0, "compiled");
 }
 const idx = fs.readFileSync(INDEX, "utf8");
-ok(idx.includes("v20261229_2355"), "构建页版本号已更新");
-ok(fs.readFileSync(SW, "utf8").includes("beici-v20261229_2355"), "sw.js 缓存版本已更新");
+ok(idx.includes("v20261230_1750"), "构建页版本号已更新");
+ok(fs.readFileSync(SW, "utf8").includes("beici-v20261230_1750"), "sw.js 缓存版本已更新");
 
 console.log("通过：" + pass + " 项同义词断言（" + keys.length + " 词 / " + total + " 条同义词）");
