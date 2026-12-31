@@ -957,7 +957,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261231_2035</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261231_2145</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1276,7 +1276,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20261231_2035）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20261231_2145）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -2049,42 +2049,72 @@ function prefetchAudio(word, acc) {        // 出卡即后台预取，用户点�
 }
 
 // 播放一次发音；传了 msgEl 就把结果写在那儿，否则用 toast
+let DICT_SPK_STATE = null;   // 词典卡当前发音提示：卡片重绘后仍保留
 function speak(word, acc, msgEl) {
   const w = String(word || "").trim().toLowerCase();
+  const isDictMsg = !!(msgEl && msgEl.id === "dict-spk-msg");
+  const dictQ = (typeof dictLast !== "undefined" && dictLast) ? dictLast.q : "";
   const say = (m, err) => {
-    if (msgEl) { msgEl.textContent = m; msgEl.className = "msg" + (err ? " err" : " ok"); }
-    else if (err) toast(m);          // 卡片上只在失败时打扰你
+    const cls = (isDictMsg ? "dc-spk-msg " : "") + "msg" + (err ? " err" : (m ? " ok" : ""));
+    let el = msgEl;
+    if (isDictMsg && el && !el.isConnected) {
+      el = (typeof dictLast !== "undefined" && dictLast && dictLast.q === dictQ) ? document.getElementById("dict-spk-msg") : null;
+    }
+    if (el) { el.textContent = m; el.className = cls; }
+    if (isDictMsg) DICT_SPK_STATE = { q: dictQ, text: m, cls: cls };
+    if (!msgEl && err) toast(m);          // 卡片上只在失败时打扰你
   };
-  if (msgEl) { msgEl.textContent = ""; msgEl.className = "msg"; }
+  if (msgEl) say("", false);
   if (!w) { say("请输入要发音的单词", true); return; }
   if (!isWord(w)) { say("只能发音单个英文单词（不含空格、数字）", true); return; }
   const a = (acc === "us" || acc === "uk") ? acc : curAccent();
-  if (!BUILTIN[w] && msgEl) { msgEl.textContent = "词库未收录该词，音频仍尝试在线获取…"; msgEl.className = "msg"; }
+  if (!BUILTIN[w] && msgEl) say("词库未收录该词，音频仍尝试在线获取…", false);
   if (!auEl) { auEl = new Audio(); auEl.preload = "auto"; }
   const seq = ++auSeq;
-  let done = false;
+  let done = false, directTimer = 0, directStarted = false;
+  const clearTimers = () => { clearTimeout(auTimer); clearTimeout(directTimer); };
   const fail = why => {
     if (done || seq !== auSeq) return;
-    done = true; clearTimeout(auTimer); auBusy = false;
+    done = true; clearTimers(); auBusy = false;
     if (ttsSpeak(w, a)) {
-      if (msgEl) say("在线音频不可用（" + why + "），已改用本地语音 · " + accentName(a));
+      if (msgEl) say("在线音频不可用（" + why + "），已改用本地语音 · " + accentName(a), false);
       else toast("在线音频不可用（" + why + "），已改用本地语音");
     } else {
       const p = lookupPhonetic(w);
       say((p ? "发音获取失败，先看音标 /" + p + "/" : "发音获取失败") + "，请检查网络后重试", true);
     }
   };
+  // 没缓存/静态 mp3 的词要走音频包：先拉 idx.json 再 Range 取片段，手机网络可能要十几秒。
+  // 等 1.8 秒还没就绪就改为 <audio> 直连有道在线流（跨源媒体不需要 CORS）；
+  // 音频包请求仍继续在后台跑，成功后照常写入 AU_CACHE / IndexedDB，下次离线可播。
+  const playDirect = () => {
+    if (done || seq !== auSeq || directStarted) return;
+    directStarted = true;
+    clearTimeout(auTimer);
+    auEl.onerror = () => fail("加载失败");
+    auEl.onplaying = () => {
+      if (done || seq !== auSeq) return;
+      done = true; clearTimers(); auBusy = false;
+      if (msgEl) say("已播放 · " + accentName(a) + "（来源：有道）", false);
+    };
+    auTimer = setTimeout(() => { if (seq === auSeq && !done && auEl.readyState < 2) fail("超时"); }, 10000);
+    auEl.src = TTS_URL + encodeURIComponent(w) + "&type=" + (a === "uk" ? "1" : "2");
+    const p = auEl.play();
+    if (p && p.catch) p.catch(() => fail("浏览器拒绝播放"));
+  };
   clearTimeout(auTimer);
   auEl.onerror = () => fail("加载失败");
   auEl.onplaying = () => {
     if (done || seq !== auSeq) return;
-    done = true; clearTimeout(auTimer); auBusy = false;
-    if (msgEl) say("已播放 · " + accentName(a) + "（来源：有道）");
+    done = true; clearTimers(); auBusy = false;
+    if (msgEl) say("已播放 · " + accentName(a) + "（来源：有道）", false);
   };
   auTimer = setTimeout(() => { if (seq === auSeq && !done && auEl.readyState < 2) fail("超时"); }, 15000);
   auBusy = true;
+  directTimer = setTimeout(playDirect, 1800);
   auFetch(w, a, 1).then(url => {
-    if (seq !== auSeq || done) { auBusy = false; return; }
+    if (seq !== auSeq || done || directStarted) { auBusy = false; return; }
+    clearTimers();
     auEl.src = url;                                    // 缓存命中时是本地 Blob，立即出声
     const p = auEl.play();
     if (p && p.catch) p.catch(() => fail("浏览器拒绝播放"));
@@ -2092,11 +2122,8 @@ function speak(word, acc, msgEl) {
     if (seq !== auSeq || done) return;
     // 扩展词库的词没有静态 mp3（404）：改用 <audio> 直连有道在线音频流播一次
     //（<audio> 播放跨源媒体不受 CORS 限制，不需要 blob 缓存；在线可用，离线仍落本地语音）
-    clearTimeout(auTimer);
-    auTimer = setTimeout(() => { if (seq === auSeq && !done && auEl.readyState < 2) fail("超时"); }, 10000);
-    auEl.src = TTS_URL + encodeURIComponent(w) + "&type=" + (a === "uk" ? "1" : "2");
-    const p = auEl.play();
-    if (p && p.catch) p.catch(() => fail("网络请求失败" + (e && e.message ? " · " + String(e.message).slice(0, 48) : "")));
+    clearTimeout(directTimer);
+    if (!directStarted) playDirect();
   });
 }
 
@@ -4799,6 +4826,13 @@ function dictShowWelcome() {
     exEn.concat(exZh).map(w => '<button type="button" class="ds-chip" data-dq="' + dictEsc(w) + '">' + dictEsc(w) + "</button>").join("") +
     "</div></div></div>";
 }
+function dictRestoreSpkMsg() {
+  // 词典扩展数据/同义词异步就绪时会重绘结果区；把正在显示或刚播完的发音提示补回去
+  const st = (typeof DICT_SPK_STATE !== "undefined") ? DICT_SPK_STATE : null;
+  if (!st || !st.text || !dictLast || st.q !== dictLast.q) return;
+  const el = document.querySelector("#dict-result #dict-spk-msg");
+  if (el) { el.textContent = st.text; el.className = st.cls; }
+}
 function dictRenderResult() {
   const box = document.getElementById("dict-result"); if (!box) return;
   const st = dictLast;
@@ -4811,6 +4845,7 @@ function dictRenderResult() {
     if (e) {
       box.innerHTML = (st.fromList ? '<button type="button" class="dict-back" data-dback="1">← 返回「' + dictEsc(st.q) + "」的搜索结果</button>" : "") + dictCardHtml(e);
       dictSyncFavButtons();
+      dictRestoreSpkMsg();
       return;
     }
   }
@@ -4869,6 +4904,7 @@ function dictRenderResult() {
   }
   box.innerHTML = html;
   dictSyncFavButtons();
+  dictRestoreSpkMsg();
 }
 function dictRun(q, record) {
   const input = document.getElementById("dict-q");
