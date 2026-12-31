@@ -79,6 +79,9 @@ for (const file of [SRC, INDEX]) {
   ok(h.includes('检测到浏览器自动填入的 GitHub 密钥'), "查询前兜底清除密钥并提示：" + file);
   ok(h.includes('const STILL_CURATED_MEANING = "adv. 仍然, 还, 依旧";'), "still 只保留最常用释义：" + file);
   ok(h.includes('const STILL_BAD_MEANINGS = [\n  "adv. 仍然, 还, 依旧；更, 还要；静止地；'), "旧版 still 释义纳入迁移清单：" + file);
+  const pm = h.match(/const PHONETIC = (\{.*?\});/);
+  const ph = pm ? JSON.parse(pm[1]) : {};
+  ok(ph.october === "ɒkˈtəʊbə" && ph.september === "sepˈtembə", "october/september 已补齐音标：" + file);
   // 语法检查：把主脚本抽出来交给 Node 编译，不执行
   const m = h.match(/<script>([\s\S]*?)<\/script>/);
   ok(!!m, "找到主脚本：" + file);
@@ -86,7 +89,7 @@ for (const file of [SRC, INDEX]) {
   ok(pass > 0, "compiled");
 }
 const idx = fs.readFileSync(INDEX, "utf8");
-ok(idx.includes("v20261230_2155"), "构建页版本号已更新");
-ok(fs.readFileSync(SW, "utf8").includes("beici-v20261230_2155"), "sw.js 缓存版本已更新");
+ok(idx.includes("v20261231_1135"), "构建页版本号已更新");
+ok(fs.readFileSync(SW, "utf8").includes("beici-v20261231_1135"), "sw.js 缓存版本已更新");
 
 console.log("通过：" + pass + " 项同义词断言（" + keys.length + " 词 / " + total + " 条同义词）");
