@@ -957,7 +957,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261231_1135</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261231_2035</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1276,7 +1276,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20261231_1135）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20261231_2035）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -2770,12 +2770,15 @@ function absorbServerWords(data) {
       try { startReview(); } catch (e) {}
     }
   }
+  return changed;
 }
 /* ==== 云数据中转（GitHub raw 拉 / contents API 推；token 存 localStorage） ==== */
 const CLOUD_RAW = (() => {
-  try {  // github.io 站点：同源直拉（raw.githubusercontent.com 国内手机网络常被阻断，github.io 可直连）
+  try {  // 优先走 github.io 同源/静态地址（raw.githubusercontent.com 国内手机/桌面常被阻断）
     if (location.protocol === "https:" && /(^|\.)github\.io$/i.test(location.hostname))
       return new URL("data/vocab.json", location.href).href;
+    if (location.protocol === "http:" || location.protocol === "https:")
+      return "https://xvenq.github.io/vocab-review-helper/data/vocab.json";
   } catch (e) {}
   return "https://raw.githubusercontent.com/XVENQ/vocab-review-helper/main/data/vocab.json";
 })();
@@ -2801,7 +2804,14 @@ async function cloudPull() {
         updatedAt: Math.max(su, lu) };
       // 正在背：不重建 state（会打断本轮），就地把云端更新吸收进来
       if (cur || (session.queue && session.queue.length) || (session.retest && session.retest.length)) {
-        absorbServerWords(merged);
+        const _absorbed = absorbServerWords(merged);
+        const _tt = pickTodayTime(state.todayTime, merged.todayTime);
+        if (_tt && JSON.stringify(_tt) !== JSON.stringify(state.todayTime)) {
+          state.todayTime = _tt;
+          try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+          renderStats();
+        }
+        if (_absorbed) rebuildSyncSnapshot(state);
         setFileStatus("云同步：已在后台合并（本轮不受影响）", true);
       } else {
         applyData(merged, "云同步：已合并 · 共 " + merged.words.length + " 词", true);
@@ -2814,6 +2824,7 @@ async function cloudPull() {
     }
     rebuildSyncSnapshot(state);
     lastCloudPullAt = Date.now();
+    if (SERVER_MODE) { syncMarkPending(true); scheduleSync(0, true); }
     return true;
   } catch (e) { return false; }
 }
@@ -2825,7 +2836,7 @@ document.addEventListener("visibilitychange", () => {
     if (SERVER_MODE && syncHasPending() && !syncBlocked) {
       syncRetryAt = 0; syncFails = 0; scheduleSync(300, true);
     }
-    if (location.protocol !== "https:") return;
+    if (location.protocol === "file:") return;
     if (cloudToken() && cloudHasPending() && !cloudBlocked) {
       cloudRetryAt = 0; cloudFails = 0; scheduleCloud(300, true);
       return;                                          // 先把待推改动送上去，避免同时拉取造成竞态
@@ -2861,6 +2872,18 @@ async function cloudPush() {
       todayTime: pickTodayTime(state.todayTime, cloudData.todayTime),
       dayPlan: pickDayPlan(state.dayPlan, cloudData.dayPlan),
       rev: state.rev || 0, updatedAt: Date.now() };
+    // 云端可能已有手机刚背完的进度：先吸收进本机 state，否则会误报「云端已是最新」而界面不动
+    let _cloudChanged = absorbServerWords(merged);
+    const _tt = pickTodayTime(state.todayTime, merged.todayTime);
+    if (_tt && JSON.stringify(_tt) !== JSON.stringify(state.todayTime)) {
+      state.todayTime = _tt; _cloudChanged = true;
+    }
+    if (_cloudChanged) {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      rebuildSyncSnapshot(state);
+      renderAll();
+      if (SERVER_MODE) { syncMarkPending(true); scheduleSync(0, true); }
+    }
     const sig = JSON.stringify(m.words.map(x => [x.id, x.mt || 0, x.step || 0]));   // ⚠ 曾误写成箭头函数，函数!==字符串导致判重永远失效、每次评分都白推一次
     const cloudSig = JSON.stringify((cloudData.words || []).map(x => [x.id, x.mt || 0, x.step || 0]));
     if (sig === cloudSig && JSON.stringify(m.deleted) === JSON.stringify(cloudData.deleted || [])) {
@@ -5451,6 +5474,14 @@ applyTheme();
       } catch (e) {}
       const pulled = await syncPull().catch(() => false);
       if (!pulled && syncHasPending()) scheduleSync(500, true);
+      // 局域网服务器只有电脑本地文件；手机在 GitHub 云端的进度还要再合并一次，
+      // 并把合并结果回推局域网服务器，避免电脑端一直停在旧进度。
+      cloudPull().then(ok => {
+        if (ok) {
+          if (SERVER_MODE) { syncMarkPending(true); scheduleSync(0, true); }
+          if (cloudToken()) scheduleCloud();
+        }
+      }).catch(() => {});
       prefetchAllAudio();                        // 连网即全库增量预取发音
       return;
     }

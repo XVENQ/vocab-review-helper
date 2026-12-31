@@ -143,19 +143,29 @@ class Store:
             data = dict(data)
             data["words"] = m["words"]
             data["deleted"] = m["deleted"]
-            # todayTime（今日用时）：同一天取较大者，避免两台设备来回打架
+            # todayTime（今日用时）：今天取较大者，避免两台设备来回打架
+            today = time.strftime("%Y-%m-%d")
             cur_tt = self.data.get("todayTime") or {}
             inc_tt = data.get("todayTime") or {}
-            if isinstance(cur_tt, dict) and isinstance(inc_tt, dict) \
-                    and cur_tt.get("date") == inc_tt.get("date"):
-                data["todayTime"] = {"date": inc_tt.get("date"),
-                                     "ms": max(int(cur_tt.get("ms") or 0), int(inc_tt.get("ms") or 0))}
-            # dayPlan（今日清单）：当天只认服务器已存的那一份，客户端再推也不能换掉。
-            # 2026-12-26：两台设备各建各的 30 词清单，进度条 x/30 永远对不上。
-            today = time.strftime("%Y-%m-%d")
+            if isinstance(cur_tt, dict) and isinstance(inc_tt, dict):
+                va = int(cur_tt.get("ms") or 0) if cur_tt.get("date") == today else -1
+                vb = int(inc_tt.get("ms") or 0) if inc_tt.get("date") == today else -1
+                if va > vb:
+                    data["todayTime"] = cur_tt
+            # dayPlan（今日清单）：以带更新进度的传入方为准（云端桥接 / 已合并云端的客户端），
+            # 仅当传入没有今日清单，或传入版本明显更旧时才保留服务器旧清单。
             srv_plan = self.data.get("dayPlan") or {}
+            inc_plan = data.get("dayPlan") or {}
             if isinstance(srv_plan, dict) and srv_plan.get("date") == today:
-                data["dayPlan"] = srv_plan
+                try:
+                    inc_u = int(data.get("updatedAt") or 0)
+                    srv_u = int(self.data.get("updatedAt") or 0)
+                except Exception:
+                    inc_u = srv_u = 0
+                if inc_plan.get("date") != today:
+                    data["dayPlan"] = srv_plan
+                elif inc_plan.get("ids") != srv_plan.get("ids") and inc_u < srv_u:
+                    data["dayPlan"] = srv_plan
             # 时钟钳制：手机时钟不准时把过未来的 mt 压回
             now_ms = int(time.time() * 1000)
             for w in data.get("words", []):
@@ -301,7 +311,11 @@ def merge_words(local_words, server_words, local_tomb, server_tomb):
 STORE = None
 
 # ---------------- GitHub 云桥接（可选：拿到 token 才启用） ----------------
-CLOUD_RAW = "https://raw.githubusercontent.com/XVENQ/vocab-review-helper/main/data/vocab.json"
+CLOUD_RAW_URLS = [
+    "https://xvenq.github.io/vocab-review-helper/data/vocab.json",
+    "https://raw.githubusercontent.com/XVENQ/vocab-review-helper/main/data/vocab.json",
+]
+CLOUD_RAW = CLOUD_RAW_URLS[0]
 CLOUD_API = "https://api.github.com/repos/XVENQ/vocab-review-helper/contents/data/vocab.json"
 
 
@@ -332,13 +346,18 @@ def _api(method, path, token, payload=None):
 
 def cloud_sync_once(token):
     """拉云 → accept 收编（内部 merge+备份+写盘）→ 磁盘有新内容则推回云。"""
-    try:
-        cloud = json.loads(_http_get(CLOUD_RAW + "?t=%d" % int(time.time())).decode("utf-8"))
-    except Exception as e:
-        print("[cloud] 拉取失败:", e)
-        return
-    if not isinstance(cloud, dict) or not isinstance(cloud.get("words"), list):
-        print("[cloud] 云端数据格式异常，跳过")
+    cloud = None
+    for u in CLOUD_RAW_URLS:
+        try:
+            sep = "&" if "?" in u else "?"
+            cloud = json.loads(_http_get(u + sep + "t=%d" % int(time.time())).decode("utf-8"))
+            if isinstance(cloud, dict) and isinstance(cloud.get("words"), list):
+                break
+            cloud = None
+            print("[cloud] 云端数据格式异常，尝试备用地址")
+        except Exception as e:
+            print("[cloud] 拉取失败(%s):" % u.split("/")[2], e)
+    if cloud is None:
         return
     before = json.dumps(STORE.data, sort_keys=True, ensure_ascii=False)
     STORE.accept(cloud)
@@ -365,9 +384,9 @@ def cloud_sync_once(token):
 
 
 def poll_cloud(token, stop):
-    """2 分钟轮询：云端变化或磁盘被外部改动 → 双向同步一次（原 10 分钟太慢，手机改完电脑端久看不到）。"""
+    """1 分钟轮询：云端变化或磁盘被外部改动 → 双向同步一次（手机改完电脑端尽快看到）。"""
     last_mtime = os.path.getmtime(STORE.path)
-    while not stop.wait(120):
+    while not stop.wait(60):
         try:
             mt = os.path.getmtime(STORE.path)
             disk_changed = abs(mt - last_mtime) > 1
