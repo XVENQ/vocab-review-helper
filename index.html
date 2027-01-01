@@ -826,10 +826,13 @@ html.dark .wnet{background:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,
 .wnet-reset[disabled]{opacity:.38;pointer-events:none}
 .wnet-body{flex:1;min-height:0;width:100%;max-width:1120px;margin:0 auto;display:flex;flex-direction:column;padding:0 8px env(safe-area-inset-bottom,0px)}
 .wnet-stage{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:2px}
-.wnet-viewport{flex:1;min-height:0;position:relative}
-.wnet-svg{display:block;width:100%;height:100%;user-select:none;-webkit-user-select:none;touch-action:manipulation;
-  transition:opacity .16s ease,transform .24s cubic-bezier(.4,0,.2,1);transform-origin:50% 50%}
-.wnet-svg.switching{opacity:0;transform:scale(.93) rotate(-1.2deg);pointer-events:none}
+.wnet-viewport{flex:1;min-height:0;position:relative;overflow:hidden}
+.wnet-dust{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.wnet-dust i{position:absolute;display:block;border-radius:50%;opacity:.16;pointer-events:none;
+  animation:wnDust var(--dd,9s) ease-in-out var(--dly,0s) infinite alternate;will-change:transform}
+.wnet-edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.wnet-nodes{position:absolute;inset:0;z-index:2}
+.wnet-nodes.panning{pointer-events:none}
 .wnet-legend{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;padding:0 8px 4px;font-size:11.5px;color:var(--ink2);line-height:1.55}
 .wnet-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .wnet-legend i{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
@@ -839,43 +842,46 @@ html.dark .wnet{background:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,
 .wnet-legend .lg-family i{background:var(--net-family)}
 .wnet-legend .lg-near i{background:var(--net-near)}
 
-/* 关系网 SVG：节点卡片（英文 + 简短中文义）与动效 */
-.wn-ring{fill:none;stroke:var(--line2);stroke-width:1.1;stroke-dasharray:2 8;animation:wnRing 28s linear infinite}
-.wn-dust{fill:var(--teal);opacity:.14;pointer-events:none;transform-box:fill-box;transform-origin:center;
-  animation:wnDust var(--dd,9s) ease-in-out var(--dly,0s) infinite alternate}
-.wn-edge{stroke-linecap:round;stroke-width:1.7;opacity:0;animation:wnEdgeIn .5s ease forwards;animation-delay:calc(var(--i,0) * 26ms + 90ms)}
-.wn-edge.k-syn{stroke:var(--net-syn);--eo:.58}
-.wn-edge.k-form{stroke:var(--net-form);--eo:.58}
-.wn-edge.k-family{stroke:var(--net-family);stroke-width:1.5;--eo:.55}
-.wn-edge.k-near{stroke:var(--net-near);stroke-width:1.2;stroke-dasharray:3 5;--eo:.48}
-.wn-edge.wn-link{stroke:var(--net-syn);stroke-width:1;stroke-dasharray:2 4;--eo:.24}
-.wn-aura{fill:none;stroke:var(--teal);stroke-width:1.4;opacity:0;pointer-events:none;transform-box:fill-box;transform-origin:center;
-  animation:wnAura 4.2s ease-out infinite;animation-delay:var(--ad,0s)}
-.wn-node{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;transform-box:fill-box;transform-origin:center;
-  animation:wnPop .56s cubic-bezier(.2,1.28,.38,1) both;animation-delay:calc(var(--i,0) * 34ms + 80ms)}
-.wn-node.wn-center{cursor:default;animation:wnCenterPop .64s cubic-bezier(.2,1.4,.35,1) both;animation-delay:.04s}
-.wn-float{animation:wnFloat var(--fd,4.6s) ease-in-out var(--fdel,0s) infinite alternate}
-.wn-node.wn-center .wn-float{--fd:3.6s;--fdel:.1s}
-.wn-node rect{fill:var(--card);stroke-width:1.5;transition:stroke-width .15s ease,filter .15s ease}
-.wn-node text{font-family:inherit;pointer-events:none;user-select:none;-webkit-user-select:none}
-.wn-word{font-weight:700;fill:var(--ink)}
-.wn-gloss{font-weight:500;fill:var(--ink2)}
-.wn-node.k-syn rect{fill:color-mix(in srgb,var(--net-syn) 12%,var(--card));stroke:color-mix(in srgb,var(--net-syn) 78%,var(--line2))}
-.wn-node.k-form rect{fill:color-mix(in srgb,var(--net-form) 12%,var(--card));stroke:color-mix(in srgb,var(--net-form) 78%,var(--line2))}
-.wn-node.k-family rect{fill:color-mix(in srgb,var(--net-family) 12%,var(--card));stroke:color-mix(in srgb,var(--net-family) 78%,var(--line2))}
-.wn-node.k-near rect{fill:color-mix(in srgb,var(--net-near) 10%,var(--card));stroke:color-mix(in srgb,var(--net-near) 72%,var(--line2))}
-.wn-node.k-syn .wn-gloss{fill:color-mix(in srgb,var(--net-syn) 62%,var(--ink2))}
-.wn-node.k-form .wn-gloss{fill:color-mix(in srgb,var(--net-form) 62%,var(--ink2))}
-.wn-node.k-family .wn-gloss{fill:color-mix(in srgb,var(--net-family) 62%,var(--ink2))}
-.wn-node.k-near .wn-gloss{fill:color-mix(in srgb,var(--net-near) 62%,var(--ink2))}
-.wn-node:not(.wn-center):hover rect,.wn-node:not(.wn-center):focus-visible rect{stroke-width:2.4;filter:drop-shadow(0 5px 10px color-mix(in srgb,var(--teal) 20%,transparent))}
-.wn-node.selected rect{stroke-width:2.8;filter:drop-shadow(0 6px 12px color-mix(in srgb,var(--teal) 24%,transparent))}
-.wn-node.wn-center rect.wn-center-card{fill:var(--teal);stroke:var(--teal);filter:drop-shadow(0 7px 16px color-mix(in srgb,var(--teal) 38%,transparent))}
-.wn-node.wn-center .wn-word{fill:#fff;font-weight:750}
-html.dark .wn-node.wn-center .wn-word{fill:#0f2a22}
+/* 关系网 · 伪 3D 词卡片（JS 逐帧做透视投影与景深排序） */
+.wn-edge{fill:none;stroke-linecap:round}
+.wn-edge.k-syn{stroke:var(--net-syn)}
+.wn-edge.k-form{stroke:var(--net-form)}
+.wn-edge.k-family{stroke:var(--net-family)}
+.wn-edge.k-near{stroke:var(--net-near);stroke-dasharray:3 5}
+.wn-edge.wn-link{stroke:var(--net-syn);stroke-dasharray:2 4}
+.wn-card{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  margin:0;padding:0 5px;border:1.5px solid var(--line2);border-radius:15px;background:var(--card);color:var(--ink);font:inherit;
+  text-align:center;cursor:pointer;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.06);transform-origin:50% 50%;
+  will-change:transform,opacity;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none;
+  transition:background .26s ease,color .26s ease,border-color .26s ease,box-shadow .2s ease}
+.wn-card-word{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:var(--wfs,13px);font-weight:700;line-height:1.12}
+.wn-card-gloss{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:var(--gfs,10px);font-weight:500;line-height:1.16;color:var(--ink2)}
+.wn-card.k-syn{border-color:color-mix(in srgb,var(--net-syn) 74%,var(--line2));background:color-mix(in srgb,var(--net-syn) 12%,var(--card))}
+.wn-card.k-form{border-color:color-mix(in srgb,var(--net-form) 74%,var(--line2));background:color-mix(in srgb,var(--net-form) 12%,var(--card))}
+.wn-card.k-family{border-color:color-mix(in srgb,var(--net-family) 74%,var(--line2));background:color-mix(in srgb,var(--net-family) 12%,var(--card))}
+.wn-card.k-near{border-color:color-mix(in srgb,var(--net-near) 68%,var(--line2));background:color-mix(in srgb,var(--net-near) 10%,var(--card))}
+.wn-card.k-syn .wn-card-gloss{color:color-mix(in srgb,var(--net-syn) 66%,var(--ink2))}
+.wn-card.k-form .wn-card-gloss{color:color-mix(in srgb,var(--net-form) 66%,var(--ink2))}
+.wn-card.k-family .wn-card-gloss{color:color-mix(in srgb,var(--net-family) 66%,var(--ink2))}
+.wn-card.k-near .wn-card-gloss{color:color-mix(in srgb,var(--net-near) 66%,var(--ink2))}
+.wn-card.wn-center{cursor:default;overflow:visible;z-index:500 !important;border-radius:18px;border-color:var(--teal);background:var(--teal);color:#fff;
+  box-shadow:0 12px 32px color-mix(in srgb,var(--teal) 42%,transparent)}
+html.dark .wn-card.wn-center{color:#0f2a22}
+.wn-card.wn-center .wn-card-word{font-weight:750;letter-spacing:-.01em}
+.wn-card.wn-center::before,.wn-card.wn-center::after{content:"";position:absolute;inset:-5px;border:1.5px solid var(--teal);border-radius:23px;
+  pointer-events:none;opacity:0;animation:wnAura 4.2s ease-out infinite}
+.wn-card.wn-center::after{animation-delay:-2.1s}
+.wn-card:not(.wn-center):hover,.wn-card:not(.wn-center):focus-visible{border-width:2.3px;box-shadow:0 8px 18px color-mix(in srgb,var(--teal) 22%,transparent);filter:brightness(1.02);z-index:700 !important}
+.wn-card.selected{border-width:2.8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 26%,transparent),0 10px 22px rgba(0,0,0,.12);z-index:800 !important}
+.wn-card.wn-target{background:var(--teal) !important;border-color:var(--teal) !important;color:#fff !important;
+  box-shadow:0 12px 30px color-mix(in srgb,var(--teal) 42%,transparent) !important}
+html.dark .wn-card.wn-target{color:#0f2a22 !important}
+.wn-card.wn-target .wn-card-gloss{color:inherit !important;opacity:.86}
 
 /* 选中词释义面板 */
-.wnet-info{flex:none;display:flex;flex-direction:column;gap:4px;margin:4px 2px 10px;padding:12px 16px 10px;min-height:126px;
+.wnet-info{flex:none;display:flex;flex-direction:column;gap:4px;margin:4px 2px 10px;padding:12px 16px 10px;height:142px;
   background:var(--card);border:1px solid var(--line2);border-radius:20px;box-shadow:0 8px 26px rgba(0,0,0,.09);
   transition:opacity .16s ease,transform .22s var(--wn-ease)}
 html.dark .wnet-info{box-shadow:0 8px 26px rgba(0,0,0,.38)}
@@ -895,24 +901,19 @@ html.dark .wnet-info{box-shadow:0 8px 26px rgba(0,0,0,.38)}
 .wni-dict:hover{filter:brightness(.9)}
 
 @keyframes wnFadeIn{from{opacity:0}to{opacity:1}}
-@keyframes wnPop{0%{opacity:0;transform:scale(.48)}70%{opacity:1;transform:scale(1.055)}100%{opacity:1;transform:scale(1)}}
-@keyframes wnCenterPop{0%{opacity:0;transform:scale(.55)}65%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
-@keyframes wnFloat{from{transform:translateY(-2.2px)}to{transform:translateY(2.4px)}}
-@keyframes wnEdgeIn{from{opacity:0}to{opacity:var(--eo,.55)}}
 @keyframes wnAura{0%{transform:scale(.97);opacity:.34}65%{opacity:.1}100%{transform:scale(1.24);opacity:0}}
-@keyframes wnDust{from{transform:translate(0,0) scale(.8);opacity:.08}to{transform:translate(var(--dx,6px),var(--dy,-8px)) scale(1.3);opacity:.3}}
-@keyframes wnRing{to{stroke-dashoffset:-120}}
+@keyframes wnDust{from{transform:translate(0,0) scale(.8);opacity:.07}to{transform:translate(var(--dx,6px),var(--dy,-8px)) scale(1.25);opacity:.28}}
 
 @media (min-width:900px){
   .wnet-body{flex-direction:row;align-items:stretch;gap:18px;padding:6px 24px 18px}
   .wnet-stage{flex:1;padding-top:4px}
-  .wnet-info{width:330px;flex:none;align-self:center;margin:0;min-height:168px;padding:16px 18px 13px}
+  .wnet-info{width:330px;flex:none;align-self:center;margin:0;height:170px;padding:16px 18px 13px}
 }
 @media (max-width:480px){
   .wnet-bar{gap:4px;padding-left:10px;padding-right:10px}
   .wnet-back{font-size:13.5px;padding:7px 6px}
   .wnet-title{font-size:13.5px}
-  .wnet-info{margin:2px 4px calc(8px + env(safe-area-inset-bottom,0px));padding:11px 14px 9px;border-radius:18px;min-height:118px}
+  .wnet-info{margin:2px 4px calc(8px + env(safe-area-inset-bottom,0px));padding:11px 14px 9px;border-radius:18px;height:142px}
   .wni-word{font-size:19px}
   .wni-senses{font-size:13px;max-height:82px}
   .dc-net-entry{padding:9px 10px;gap:8px}
@@ -920,9 +921,8 @@ html.dark .wnet-info{box-shadow:0 8px 26px rgba(0,0,0,.38)}
   .dc-ne-main b{font-size:13.5px}
 }
 @media (prefers-reduced-motion:reduce){
-  .wn-node,.wn-node.wn-center,.wn-float,.wn-aura,.wn-dust,.wn-ring,.wn-edge,.wnet.open{animation:none!important}
-  .wn-edge{opacity:var(--eo,.55)}
-  .wnet-svg,.wnet-info{transition:none}
+  .wn-card.wn-center::before,.wn-card.wn-center::after,.wnet-dust i,.wnet.open{animation:none!important}
+  .wnet-info,.wn-card{transition:none}
 }
 
 .dr-src{color:var(--teal);font-weight:600}
@@ -1096,7 +1096,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270101_2230</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270101_2320</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1241,8 +1241,10 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
     </div>
     <div class="wnet-body">
       <div class="wnet-stage">
-        <div class="wnet-viewport">
-          <svg class="wnet-svg" id="wnet-svg" viewBox="0 0 420 500" role="img" aria-label="词汇关系网"></svg>
+        <div class="wnet-viewport" id="wnet-viewport">
+          <div class="wnet-dust" id="wnet-dust" aria-hidden="true"></div>
+          <svg class="wnet-edges" id="wnet-edges" aria-hidden="true"></svg>
+          <div class="wnet-nodes" id="wnet-nodes"></div>
         </div>
         <div class="wnet-legend" id="wnet-legend"></div>
       </div>
@@ -1448,7 +1450,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20270101_2230）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20270101_2320）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -4868,123 +4870,137 @@ function dictNetGlossWidth(g) {
   const s = String(g || "");
   for (let i = 0; i < s.length; i++) {
     const c = s.charCodeAt(i);
-    w += (c >= 0x2e80 && c <= 0x9fff) || (c >= 0xff00 && c <= 0xffef) ? 10.8 : 5.9;
+    w += (c >= 0x2e80 && c <= 0x9fff) || (c >= 0xff00 && c <= 0xffef) ? 11.6 : 6.2;
   }
   return w;
 }
+const WNET_FOCAL = 640;
+const WNET_VW = 420, WNET_VH = 540, WNET_CX = 210, WNET_CY = 270;
+const WNET_KIND_C = { syn: 1.0, form: 0.92, family: 0.86, near: 0.62 };
+const WNET_KIND_Z = { syn: 56, form: 36, family: 18, near: -66 };
+function vwTextWidth(s, fs) {
+  let w = 0;
+  for (const ch of String(s || "")) w += /[\u2e80-\u9fff\uff00-\uffef]/.test(ch) ? fs : fs * 0.56;
+  return w;
+}
 function dictNetLayout(data) {
-  // 两层环形初始分布 + 力导向碰撞松弛：节点卡片含中英两行，保证不重叠、不出界
-  const W = 420, H = 500, cx = 210, cy = 250;
-  const n = Math.max(1, data.nodes.length);
+  // 伪 3D 布局：先按“关系亲密度”确定每张卡片的基础缩放与 z 深度（越亲密越靠前越大），
+  // 再在虚拟屏 420×540 内做碰撞松弛，最后反算成世界坐标（供镜头平移/透视投影使用）
+  const W = WNET_VW, H = WNET_VH, cx = WNET_CX, cy = WNET_CY;
+  const centerWord = String(data.word || "");
+  const cfs = centerWord.length > 12 ? 16 : (centerWord.length > 9 ? 17.5 : 19);
+  const cw = Math.max(76, Math.min(166, Math.ceil(vwTextWidth(centerWord, cfs)) + 34));
+  const ch = 56, centerScale = 1.16;
+  const counts = { syn: 0, form: 0, family: 0, near: 0 };
   const items = data.nodes.map((nd, i) => {
-    const L = nd.word.length;
-    const fs = L > 11 ? 12 : (L > 8 ? 13 : 14.5);
-    const ww = L * fs * 0.58 + 2;
-    const gw = dictNetGlossWidth(nd.gloss || "");
-    const w = Math.min(134, Math.max(62, Math.ceil(Math.max(ww, gw)) + 20));
-    return { nd: nd, i: i, w: w, h: 48, fs: fs, gfs: 10.5, x: cx, y: cy, ix: cx, iy: cy };
+    const ik = counts[nd.kind]++;
+    const c = Math.max(0.4, WNET_KIND_C[nd.kind] - ik * (nd.kind === "near" ? 0.018 : 0.032));
+    const z = WNET_KIND_Z[nd.kind] + (((i * 17 + nd.kind.length * 5) % 19) - 9);
+    const persp = WNET_FOCAL / (WNET_FOCAL - z);
+    const scaleBase = 0.46 + c * 0.6;
+    const fs = nd.word.length > 12 ? 12.2 : (nd.word.length > 9 ? 13.2 : 14.5);
+    const gfs = 11.2;
+    const baseW = Math.min(154, Math.max(64, Math.ceil(Math.max(vwTextWidth(nd.word, fs), dictNetGlossWidth(nd.gloss || ""))) + 22));
+    const baseH = 48;
+    const effW = baseW * scaleBase * persp, effH = baseH * scaleBase * persp;
+    const rx = 106 + (1 - c) * 126, ry = 116 + (1 - c) * 200;
+    return { nd: nd, i: i, ik: ik, c: c, z: z, persp: persp, scaleBase: scaleBase, fs: fs, gfs: gfs,
+      baseW: baseW, baseH: baseH, effW: effW, effH: effH, rx: rx, ry: ry, ox: 0, oy: 0, ix: 0, iy: 0 };
   });
-  const placeRing = (arr, total, rx, ry, phase) => {
-    arr.forEach((it, j) => {
-      const a = -Math.PI / 2 + phase + (j * 2 * Math.PI) / Math.max(1, total);
-      it.ix = it.x = cx + Math.cos(a) * rx;
-      it.iy = it.y = cy + Math.sin(a) * ry;
-    });
-  };
-  if (n <= 6) placeRing(items, n, 132, 126, 0);
-  else {
-    const innerN = Math.floor(n / 2);
-    placeRing(items.slice(0, innerN), innerN, 104, 96, 0);
-    const outer = items.slice(innerN);
-    placeRing(outer, outer.length, 148, 148, Math.PI / Math.max(1, outer.length));
-  }
-  const L = data.word.length;
-  const cfs = L > 12 ? 13.5 : (L > 9 ? 15 : 16.5);
-  const cw = Math.min(134, Math.max(64, Math.round(L * cfs * 0.6 + 24))), ch = 42;
+  const n = items.length;
+  items.forEach((it, i) => {
+    // 黄金角散布，避免同类词扎堆成僵硬圆环
+    const ang = -Math.PI / 2 + i * 2.399963;
+    it.ix = it.ox = Math.cos(ang) * it.rx;
+    it.iy = it.oy = Math.sin(ang) * it.ry;
+  });
+  // 中心卡片的等效尺寸（已乘中心缩放）
+  const cEffW = cw * centerScale, cEffH = ch * centerScale;
   const clamp = it => {
-    it.x = Math.max(6 + it.w / 2, Math.min(W - 6 - it.w / 2, it.x));
-    it.y = Math.max(6 + it.h / 2, Math.min(H - 6 - it.h / 2, it.y));
+    const mx = W / 2 - 6 - it.effW / 2, my = H / 2 - 6 - it.effH / 2;
+    it.ox = Math.max(-mx, Math.min(mx, it.ox));
+    it.oy = Math.max(-my, Math.min(my, it.oy));
   };
   items.forEach(clamp);
-  for (let iter = 0; iter < 170; iter++) {
-    items.forEach(it => { it.x += (it.ix - it.x) * 0.016; it.y += (it.iy - it.y) * 0.016; });
-    for (let i = 0; i < items.length; i++) {
-      for (let j = i + 1; j < items.length; j++) {
+  for (let iter = 0; iter < 280; iter++) {
+    items.forEach(it => { it.ox += (it.ix - it.ox) * 0.015; it.oy += (it.iy - it.oy) * 0.015; });
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
         const a = items[i], b = items[j];
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const ox = (a.w + b.w) / 2 + 5 - Math.abs(dx);
-        const oy = (a.h + b.h) / 2 + 4 - Math.abs(dy);
-        if (ox > 0 && oy > 0) {
-          if (ox < oy) { const p = (ox / 2 + 0.3) * (dx >= 0 ? 1 : -1); a.x -= p; b.x += p; }
-          else { const p = (oy / 2 + 0.3) * (dy >= 0 ? 1 : -1); a.y -= p; b.y += p; }
+        const dx = b.ox - a.ox, dy = b.oy - a.oy;
+        const sx = (a.effW + b.effW) / 2 + 11 - Math.abs(dx);
+        const sy = (a.effH + b.effH) / 2 + 9 - Math.abs(dy);
+        if (sx > 0 && sy > 0) {
+          if (sx < sy) { const p = (sx / 2 + 0.3) * (dx >= 0 ? 1 : -1); a.ox -= p; b.ox += p; }
+          else { const p = (sy / 2 + 0.3) * (dy >= 0 ? 1 : -1); a.oy -= p; b.oy += p; }
         }
       }
     }
     items.forEach(it => {
-      const ox = (it.w + cw) / 2 + 7 - Math.abs(it.x - cx);
-      const oy = (it.h + ch) / 2 + 7 - Math.abs(it.y - cy);
-      if (ox > 0 && oy > 0) {
-        if (ox < oy) it.x += (it.x >= cx ? 1 : -1) * (ox / 2 + 0.5);
-        else it.y += (it.y >= cy ? 1 : -1) * (oy / 2 + 0.5);
+      const sx = (it.effW + cEffW) / 2 + 11 - Math.abs(it.ox);
+      const sy = (it.effH + cEffH) / 2 + 11 - Math.abs(it.oy);
+      if (sx > 0 && sy > 0) {
+        const mx = W / 2 - 6 - it.effW / 2, my = H / 2 - 6 - it.effH / 2;
+        const signX = it.ox >= 0 ? 1 : -1, signY = it.oy >= 0 ? 1 : -1;
+        const canX = Math.abs(it.ox + signX * (sx / 2 + 0.5)) <= mx + 0.01;
+        const canY = Math.abs(it.oy + signY * (sy / 2 + 0.5)) <= my + 0.01;
+        if (sx < sy) {
+          if (canX) it.ox += signX * (sx / 2 + 0.5);
+          else if (canY) it.oy += signY * (sy / 2 + 0.5);
+          else { it.ox = signX * mx; it.oy = signY * Math.min(my, Math.abs(it.oy) + sy / 2 + 0.5); }
+        } else {
+          if (canY) it.oy += signY * (sy / 2 + 0.5);
+          else if (canX) it.ox += signX * (sx / 2 + 0.5);
+          else { it.oy = signY * my; it.ox = signX * Math.min(mx, Math.abs(it.ox) + sx / 2 + 0.5); }
+        }
       }
       clamp(it);
     });
   }
-  items.forEach(it => { it.x = Math.round(it.x * 10) / 10; it.y = Math.round(it.y * 10) / 10; });
-  return { W: W, H: H, cx: cx, cy: cy, cw: cw, ch: ch, cfs: cfs, items: items };
+  items.forEach((it, i) => {
+    it.ox = Math.round(it.ox * 10) / 10; it.oy = Math.round(it.oy * 10) / 10;
+    // 世界坐标 = 静止屏偏移 / 透视缩放（镜头回中时投回原偏移）
+    it.worldX = it.ox / it.persp; it.worldY = it.oy / it.persp;
+    it.phase = i * 1.73 + 0.55;
+    it.ampZ = 6.0 + (i % 3) * 2.0;
+    it.ampX = 1.1 + (i % 4) * 0.4;
+    it.ampY = 1.1 + ((i + 2) % 4) * 0.4;
+  });
+  return { W: W, H: H, cx: cx, cy: cy, cw: cw, ch: ch, cfs: cfs, centerScale: centerScale, items: items };
 }
-function dictNetSvgHtml(data, entry, lay, opts) {
-  opts = opts || {};
-  const n = data.nodes.length;
-  const outerRx = n > 6 ? 148 : 132, outerRy = n > 6 ? 148 : 126;
-  let s = '<ellipse class="wn-ring" cx="' + lay.cx + '" cy="' + lay.cy + '" rx="' + outerRx + '" ry="' + outerRy + '"/>';
-  // 背景漂浮微粒，增加活跃感
-  const dust = [
-    [54, 78, 2.0, "var(--net-syn)", 9.4, -0.3, 7, -9], [364, 70, 1.6, "var(--net-family)", 11.2, -1.4, -8, 6],
-    [386, 208, 1.5, "var(--net-near)", 8.6, -2.2, 5, 8], [32, 306, 1.8, "var(--net-form)", 10.4, -0.9, 9, -5],
-    [350, 408, 2.1, "var(--net-syn)", 9.8, -1.8, -7, -7], [76, 430, 1.4, "var(--net-family)", 10.8, -0.5, 6, 6],
-    [206, 44, 1.5, "var(--net-near)", 8.2, -1.1, -5, 7], [250, 462, 1.7, "var(--net-form)", 9.1, -2.5, 7, -6]
+
+/* —— 词汇关系网独立视图：伪 3D 透视 + 镜头平移切换 —— */
+const WNET_REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+let WNET_SCENE = null, WNET_RAF = 0, WNET_INFO_TIMER = 0;
+let WNET_STATE = { open: false, origin: "", word: "", infoWord: "", data: null, entry: null, selectedKey: "", busy: false };
+const WNET_SVGNS = "http://www.w3.org/2000/svg";
+function wnEaseOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+function wnEaseInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function wnViewportMetrics() {
+  const vp = document.getElementById("wnet-viewport");
+  const vw = Math.max(240, (vp && vp.clientWidth) || 360);
+  const vh = Math.max(240, (vp && vp.clientHeight) || 420);
+  const unit = Math.min(vw / WNET_VW, vh / WNET_VH);
+  return { vw: vw, vh: vh, unit: unit };
+}
+function wnInitDust() {
+  const box = document.getElementById("wnet-dust");
+  if (!box || box.childElementCount) return;
+  const spec = [
+    [8, 12, 4, "var(--net-syn)", 9.4, -0.3, 7, -9], [88, 11, 3, "var(--net-family)", 11.2, -1.4, -8, 6],
+    [93, 44, 3, "var(--net-near)", 8.6, -2.2, 5, 8], [5, 63, 3, "var(--net-form)", 10.4, -0.9, 9, -5],
+    [84, 82, 4, "var(--net-syn)", 9.8, -1.8, -7, -7], [11, 86, 3, "var(--net-family)", 10.8, -0.5, 6, 6],
+    [46, 7, 3, "var(--net-near)", 8.2, -1.1, -5, 7], [55, 93, 3, "var(--net-form)", 9.1, -2.5, 7, -6]
   ];
-  dust.forEach(d => {
-    s += '<circle class="wn-dust" cx="' + d[0] + '" cy="' + d[1] + '" r="' + d[2] + '" style="fill:' + d[3] + ';--dd:' + d[4] + 's;--dly:' + d[5] + 's;--dx:' + d[6] + 'px;--dy:' + d[7] + 'px"/>';
+  spec.forEach(d => {
+    const i = document.createElement("i");
+    i.style.left = d[0] + "%"; i.style.top = d[1] + "%"; i.style.width = i.style.height = d[2] + "px";
+    i.style.background = d[3];
+    i.style.setProperty("--dd", d[4] + "s"); i.style.setProperty("--dly", d[5] + "s");
+    i.style.setProperty("--dx", d[6] + "px"); i.style.setProperty("--dy", d[7] + "px");
+    box.appendChild(i);
   });
-  // 中心呼吸光晕
-  const ax = lay.cx - lay.cw / 2 - 5, ay = lay.cy - lay.ch / 2 - 5;
-  s += '<rect class="wn-aura" x="' + ax.toFixed(1) + '" y="' + ay.toFixed(1) + '" width="' + (lay.cw + 10) + '" height="' + (lay.ch + 10) + '" rx="23" style="--ad:0s"/>';
-  s += '<rect class="wn-aura" x="' + ax.toFixed(1) + '" y="' + ay.toFixed(1) + '" width="' + (lay.cw + 10) + '" height="' + (lay.ch + 10) + '" rx="23" style="--ad:-2.1s"/>';
-  // 主连接线
-  lay.items.forEach((it, idx) => {
-    s += '<line class="wn-edge k-' + it.nd.kind + '" x1="' + lay.cx + '" y1="' + lay.cy + '" x2="' + it.x + '" y2="' + it.y + '" style="--i:' + idx + '"/>';
-  });
-  // 同义词之间的次级连线
-  (data.links || []).forEach((pr, idx) => {
-    const a = lay.items[pr[0]], b = lay.items[pr[1]]; if (!a || !b) return;
-    s += '<line class="wn-edge wn-link" x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" style="--i:' + (idx + 2) + '"/>';
-  });
-  // 中心词
-  s += '<g class="wn-node wn-center" aria-label="中心词 ' + dictEsc(data.word) + '"><g class="wn-float">' +
-    '<rect class="wn-center-card" x="' + (lay.cx - lay.cw / 2).toFixed(1) + '" y="' + (lay.cy - lay.ch / 2).toFixed(1) + '" width="' + lay.cw + '" height="' + lay.ch + '" rx="18"/>' +
-    '<text class="wn-word" x="' + lay.cx + '" y="' + lay.cy + '" font-size="' + lay.cfs + '" text-anchor="middle" dominant-baseline="central">' + dictEsc(data.word) + '</text></g></g>';
-  if (!n) {
-    s += '<text x="' + lay.cx + '" y="' + (lay.cy + 70) + '" font-size="12.5" text-anchor="middle" fill="var(--ink3)">暂无密切关联词</text>';
-  }
-  // 关联词卡片（英文 + 简短中文义）
-  lay.items.forEach((it, idx) => {
-    const nd = it.nd, x = it.x - it.w / 2, y = it.y - it.h / 2;
-    const sel = opts.selectedKey && opts.selectedKey === nd.key;
-    const fd = (3.9 + (idx % 4) * 0.55).toFixed(2);
-    const fdel = (-(idx % 5) * 0.47).toFixed(2);
-    s += '<g class="wn-node k-' + nd.kind + (sel ? ' selected' : '') + '" data-wnkey="' + dictEsc(nd.key) + '" data-wnword="' + dictEsc(nd.word) + '" role="button" tabindex="0" style="--i:' + idx + '" aria-label="' + dictEsc(nd.label) + '：' + dictEsc(nd.word) + '，' + dictEsc(nd.gloss || '') + '，点击切换">' +
-      '<g class="wn-float" style="--fd:' + fd + 's;--fdel:' + fdel + 's">' +
-      '<title>' + dictEsc(nd.label) + ' · ' + dictEsc(nd.word) + (nd.gloss ? '：' + dictEsc(nd.gloss) : '') + '</title>' +
-      '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + it.w + '" height="' + it.h + '" rx="15"/>' +
-      '<text class="wn-word" x="' + it.x + '" y="' + (it.y - 7) + '" font-size="' + it.fs + '" text-anchor="middle" dominant-baseline="central">' + dictEsc(nd.word) + '</text>' +
-      (nd.gloss ? '<text class="wn-gloss" x="' + it.x + '" y="' + (it.y + 9.5) + '" font-size="' + it.gfs + '" text-anchor="middle" dominant-baseline="central">' + dictEsc(nd.gloss) + '</text>' : '') +
-      '</g></g>';
-  });
-  return s;
 }
-let WNET_STATE = { open: false, origin: "", word: "", infoWord: "", data: null, entry: null, selectedKey: "", timer: 0 };
 function wnCounts(data) {
   const c = { syn: 0, form: 0, family: 0, near: 0 };
   if (data && data.nodes) data.nodes.forEach(nd => { c[nd.kind]++; });
@@ -5012,22 +5028,19 @@ function wnRenderInfo(entry, word, opts) {
   const hint = document.querySelector(".wni-hint");
   if (hint) hint.textContent = sel ? "这是 " + ((rootEntry && rootEntry.word) || "原形") + " 的词形，再点一次返回" : "点其他词卡片可切换关系网";
 }
-function wnRender(word, opts) {
-  opts = opts || {};
-  const idx = dictIndex();
-  const e = idx.byWord[dictNorm(word)];
-  if (!e) return;
-  const data = dictNetData(idx, e) || { key: e.key, word: e.word || e.key, nodes: [], links: [] };
-  const lay = dictNetLayout(data);
-  const svg = document.getElementById("wnet-svg");
-  if (svg) {
-    svg.setAttribute("viewBox", "0 0 " + lay.W + " " + lay.H);
-    svg.innerHTML = dictNetSvgHtml(data, e, lay, { selectedKey: opts.selectedKey || "" });
-  }
-  WNET_STATE.word = e.key;
-  WNET_STATE.entry = e;
-  WNET_STATE.data = data;
-  WNET_STATE.selectedKey = opts.selectedKey || "";
+function wnShowInfoAnimated(entry, word, opts) {
+  const info = document.getElementById("wnet-info");
+  clearTimeout(WNET_INFO_TIMER);
+  if (!info || WNET_REDUCE) { wnRenderInfo(entry, word, opts); return; }
+  info.classList.add("changing");
+  WNET_INFO_TIMER = setTimeout(() => {
+    WNET_INFO_TIMER = 0;
+    if (!WNET_STATE.open) { info.classList.remove("changing"); return; }
+    wnRenderInfo(entry, word, opts);
+    info.classList.remove("changing");
+  }, 140);
+}
+function wnUpdateChrome(e, data) {
   const counts = wnCounts(data);
   const lg = document.getElementById("wnet-legend");
   if (lg) {
@@ -5037,8 +5050,176 @@ function wnRender(word, opts) {
   const sub = document.getElementById("wnet-sub");
   if (sub) sub.textContent = (e.word || e.key) + (data.nodes.length ? " · " + data.nodes.length + " 个关联词" : " · 暂无关联词");
   const reset = document.getElementById("wnet-reset");
-  if (reset) reset.disabled = (WNET_STATE.word === WNET_STATE.origin);
-  wnRenderInfo(e, e.word || e.key, opts.formNode ? { formNode: opts.formNode } : {});
+  if (reset) reset.disabled = (e.key === WNET_STATE.origin);
+}
+function wnBuildScene(word, opts) {
+  opts = opts || {};
+  const idx = dictIndex();
+  const e = idx.byWord[dictNorm(word)];
+  if (!e) return null;
+  const data = dictNetData(idx, e) || { key: e.key, word: e.word || e.key, nodes: [], links: [] };
+  // 先更新顶部统计与底部释义面板（它们的高度会占掉视口空间），再量视口，保证中心词精确落在视角正中
+  wnUpdateChrome(e, data);
+  if (opts.info !== false) wnRenderInfo(e, e.word || e.key, opts.formNode ? { formNode: opts.formNode } : {});
+  const lay = dictNetLayout(data);
+  const m = wnViewportMetrics();
+  const ns = document.getElementById("wnet-nodes"), es = document.getElementById("wnet-edges");
+  if (!ns || !es) return null;
+  ns.classList.remove("panning");
+  ns.style.opacity = ""; ns.style.transform = ""; ns.style.transition = "";
+  es.style.opacity = ""; es.style.transition = "";
+  ns.innerHTML = ""; es.innerHTML = "";
+  es.setAttribute("viewBox", "0 0 " + m.vw + " " + m.vh);
+  es.setAttribute("width", m.vw); es.setAttribute("height", m.vh);
+  const sc = { word: e.key, entry: e, data: data, lay: lay, nodes: [], edges: [], vw: m.vw, vh: m.vh, unit: m.unit,
+    camX: 0, camY: 0, zoom: 1, pan: null, busy: false, startAt: opts.quiet ? -1e9 : performance.now(), noIntro: !!opts.quiet, selectedKey: opts.selectedKey || "" };
+  // 中心词
+  const centerNode = { nd: null, key: e.key, word: e.word || e.key, kind: "center", isCenter: true, gloss: "",
+    baseW: lay.cw, baseH: lay.ch, fs: lay.cfs, gfs: 0, scaleBase: lay.centerScale, z: 0, worldX: 0, worldY: 0, persp: 1, persp0: 1,
+    phase: 0, ampZ: 0, ampX: 0, ampY: 0, delay: 0, panBoost: 0, sx: m.vw / 2, sy: m.vh / 2, alpha: 1, visScale: lay.centerScale };
+  sc.nodes.push(centerNode);
+  lay.items.forEach((it, i) => {
+    const nd = it.nd;
+    sc.nodes.push({ nd: nd, key: nd.key, word: nd.word, kind: nd.kind, isCenter: false, formOnly: !!nd.formOnly, gloss: nd.gloss || "",
+      baseW: it.baseW, baseH: it.baseH, fs: it.fs, gfs: it.gfs, scaleBase: it.scaleBase, z: it.z, worldX: it.worldX, worldY: it.worldY,
+      persp: it.persp, persp0: it.persp, phase: it.phase, ampZ: it.ampZ, ampX: it.ampX, ampY: it.ampY, delay: 70 + i * 34, panBoost: 0,
+      sx: m.vw / 2, sy: m.vh / 2, alpha: 0, visScale: 0.2 });
+  });
+  // 创建 HTML 词卡片
+  sc.nodes.forEach(n => {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "wn-card k-" + n.kind + (n.isCenter ? " wn-center" : "");
+    el.setAttribute("data-wnkey", n.key);
+    if (!n.isCenter) el.setAttribute("data-wnword", n.word);
+    el.setAttribute("aria-label", n.isCenter ? ("中心词 " + n.word) : ((n.nd ? n.nd.label : "关联词") + "：" + n.word + "，" + (n.gloss || "") + "，点击切换"));
+    el.style.width = (n.baseW * m.unit).toFixed(1) + "px";
+    el.style.height = (n.baseH * m.unit).toFixed(1) + "px";
+    el.style.setProperty("--wfs", (n.fs * m.unit).toFixed(1) + "px");
+    if (!n.isCenter) el.style.setProperty("--gfs", (n.gfs * m.unit).toFixed(1) + "px");
+    if (n.isCenter) el.tabIndex = -1; else el.tabIndex = 0;
+    el.innerHTML = '<span class="wn-card-word">' + dictEsc(n.word) + '</span>' +
+      (!n.isCenter && n.gloss ? '<span class="wn-card-gloss">' + dictEsc(n.gloss) + '</span>' : '');
+    if (!n.isCenter && opts.selectedKey && opts.selectedKey === n.key) el.classList.add("selected");
+    ns.appendChild(el);
+    n.el = el;
+  });
+  // 创建关系连线（SVG）
+  sc.nodes.forEach(n => {
+    if (n.isCenter) return;
+    const line = document.createElementNS(WNET_SVGNS, "line");
+    line.setAttribute("class", "wn-edge k-" + n.kind);
+    es.appendChild(line);
+    sc.edges.push({ line: line, a: centerNode, b: n });
+  });
+  (data.links || []).forEach(pr => {
+    const a = sc.nodes[1 + pr[0]], b = sc.nodes[1 + pr[1]];
+    if (!a || !b) return;
+    const line = document.createElementNS(WNET_SVGNS, "line");
+    line.setAttribute("class", "wn-edge wn-link");
+    es.appendChild(line);
+    sc.edges.push({ line: line, a: a, b: b });
+  });
+  return sc;
+}
+function wnStopLoop() {
+  if (WNET_RAF) { cancelAnimationFrame(WNET_RAF); WNET_RAF = 0; }
+}
+function wnStartLoop() {
+  wnStopLoop();
+  if (!WNET_STATE.open) return;
+  if (WNET_REDUCE) { wnFrame(performance.now()); return; }
+  WNET_RAF = requestAnimationFrame(wnLoop);
+}
+function wnLoop(now) {
+  WNET_RAF = 0;
+  if (!WNET_STATE.open || !WNET_SCENE) return;
+  wnFrame(now);
+  if (WNET_STATE.open && WNET_SCENE && !WNET_REDUCE) WNET_RAF = requestAnimationFrame(wnLoop);
+}
+function wnSetScene(word, opts) {
+  opts = opts || {};
+  const sc = wnBuildScene(word, opts);
+  if (!sc) return;
+  WNET_SCENE = sc;
+  WNET_STATE.word = sc.word;
+  WNET_STATE.entry = sc.entry;
+  WNET_STATE.data = sc.data;
+  WNET_STATE.selectedKey = opts.selectedKey || "";
+  wnInitDust();
+  wnStartLoop();
+  wnFrame(performance.now());
+}
+function wnFrame(now) {
+  const sc = WNET_SCENE;
+  if (!sc) return;
+  // 镜头平移：镜头中心从当前点平滑飞到被点击单词的世界坐标，使其落到视角正中
+  if (sc.pan) {
+    const p = sc.pan;
+    let t = (now - p.t0) / p.dur;
+    if (t < 0) t = 0; if (t > 1) t = 1;
+    const e = wnEaseInOutCubic(t);
+    sc.camX = p.fromX + (p.toX - p.fromX) * e;
+    sc.camY = p.fromY + (p.toY - p.fromY) * e;
+    sc.zoom = 1 - 0.09 * Math.sin(Math.PI * e);
+    if (p.target) p.target.panBoost = 0.16 * e;
+    if (t >= 1 && !p.done) {
+      p.done = true;
+      const next = p.next;
+      setTimeout(() => { if (WNET_STATE.open && WNET_SCENE === sc) wnSetScene(next, {}); }, 0);
+    }
+  }
+  const vw = sc.vw, vh = sc.vh, cx = vw / 2, cy = vh / 2, unit = sc.unit;
+  const tsec = now / 1000;
+  sc.nodes.forEach(n => {
+    let z = n.z, wx = n.worldX, wy = n.worldY;
+    if (!WNET_REDUCE && !n.isCenter) {
+      z += Math.sin(tsec * (0.62 + (n.phase % 3) * 0.07) + n.phase) * n.ampZ;
+      wx += Math.sin(tsec * 0.48 + n.phase * 1.6) * n.ampX;
+      wy += Math.cos(tsec * 0.42 + n.phase * 1.25) * n.ampY;
+    }
+    const persp = n.isCenter ? 1 : WNET_FOCAL / (WNET_FOCAL - z);
+    let sx = cx + unit * (wx - sc.camX) * persp * sc.zoom;
+    let sy = cy + unit * (wy - sc.camY) * persp * sc.zoom;
+    let iScale = 1, iAlpha = 1;
+    if (!sc.noIntro && !WNET_REDUCE) {
+      const elapsed = now - sc.startAt - n.delay;
+      const ip = Math.max(0, Math.min(1, elapsed / (n.isCenter ? 500 : 560)));
+      const e = wnEaseOutCubic(ip);
+      iAlpha = Math.min(1, ip * (n.isCenter ? 2.4 : 1.7));
+      if (n.isCenter) {
+        iScale = 0.86 + 0.14 * e + 0.05 * Math.sin(Math.PI * ip);
+        sx = cx; sy = cy;
+      } else {
+        iScale = 0.25 + 0.75 * e + 0.05 * Math.sin(Math.PI * ip);
+        const k = 0.22 + 0.78 * e;
+        sx = cx + (sx - cx) * k; sy = cy + (sy - cy) * k;
+      }
+      if (ip <= 0) { iAlpha = 0; iScale = n.isCenter ? 0.86 : 0.25; }
+    }
+    n.sx = sx; n.sy = sy; n.alpha = iAlpha;
+    n.persp = persp;
+    n.visScale = n.scaleBase * persp * iScale * (1 + (n.panBoost || 0)) * (n.isCenter && !WNET_REDUCE ? (1 + 0.016 * Math.sin(tsec * 1.8)) : 1);
+    const el = n.el;
+    if (el) {
+      el.style.transform = "translate(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px) translate(-50%,-50%) scale(" + n.visScale.toFixed(3) + ")";
+      el.style.opacity = iAlpha.toFixed(3);
+      el.style.zIndex = n.panBoost ? "900" : (n.isCenter ? "500" : String(Math.max(10, Math.round(120 + n.z))));
+    }
+  });
+  sc.edges.forEach(ed => {
+    const a = ed.a, b = ed.b, line = ed.line;
+    if (!a || !b || !line) return;
+    const alpha = Math.min(a.alpha, b.alpha);
+    const pr = (a.persp + b.persp) / 2;
+    const isLink = line.classList.contains("wn-link");
+    const baseW = isLink ? 0.9 : (b.kind === "near" ? 1.05 : (b.kind === "family" ? 1.4 : 1.6));
+    const op = isLink ? 0.24 : (b.kind === "near" ? 0.46 : 0.58);
+    line.setAttribute("x1", a.sx.toFixed(1)); line.setAttribute("y1", a.sy.toFixed(1));
+    line.setAttribute("x2", b.sx.toFixed(1)); line.setAttribute("y2", b.sy.toFixed(1));
+    line.setAttribute("stroke-width", (baseW * unit * (0.72 + 0.28 * pr)).toFixed(2));
+    line.setAttribute("stroke-opacity", (alpha * op * (0.62 + 0.38 * pr)).toFixed(2));
+  });
 }
 function wnOpen(word) {
   const idx = dictIndex();
@@ -5047,23 +5228,27 @@ function wnOpen(word) {
   const ov = document.getElementById("wnet");
   if (!ov) return;
   if (!DICT_SYN && typeof dictEnsureSyn === "function") dictEnsureSyn();
-  clearTimeout(WNET_STATE.timer);
+  clearTimeout(WNET_INFO_TIMER); clearTimeout(WNET_STATE.timer);
   WNET_STATE.open = true;
   WNET_STATE.origin = e.key;
   WNET_STATE.word = e.key;
   WNET_STATE.selectedKey = "";
+  WNET_STATE.busy = false;
   ov.classList.add("open");
   ov.setAttribute("aria-hidden", "false");
   document.documentElement.classList.add("wnet-open");
-  wnRender(e.key, {});
+  wnSetScene(e.key, {});
   if (!DICT_SYN && typeof dictEnsureSyn === "function") {
-    dictEnsureSyn().then(() => { if (WNET_STATE.open && !WNET_STATE.selectedKey) wnRender(WNET_STATE.word, {}); }).catch(() => {});
+    dictEnsureSyn().then(() => {
+      if (WNET_STATE.open && WNET_SCENE && !WNET_SCENE.busy && !WNET_STATE.selectedKey) wnSetScene(WNET_STATE.word, { quiet: true });
+    }).catch(() => {});
   }
 }
 function wnClose() {
-  clearTimeout(WNET_STATE.timer);
-  WNET_STATE.timer = 0;
-  WNET_STATE.open = false;
+  clearTimeout(WNET_INFO_TIMER); clearTimeout(WNET_STATE.timer); WNET_INFO_TIMER = 0; WNET_STATE.timer = 0;
+  wnStopLoop();
+  WNET_STATE.open = false; WNET_STATE.busy = false;
+  WNET_SCENE = null;
   const ov = document.getElementById("wnet");
   if (ov) { ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true"); }
   document.documentElement.classList.remove("wnet-open");
@@ -5071,51 +5256,51 @@ function wnClose() {
 function wnClearSelection() {
   if (!WNET_STATE.selectedKey) return;
   WNET_STATE.selectedKey = "";
-  document.querySelectorAll("#wnet-svg .wn-node.selected").forEach(n => n.classList.remove("selected"));
-  const info = document.getElementById("wnet-info");
-  if (info) info.classList.add("changing");
-  clearTimeout(WNET_STATE.timer);
-  WNET_STATE.timer = setTimeout(() => {
-    WNET_STATE.timer = 0;
-    if (!WNET_STATE.open) return;
-    wnRenderInfo(WNET_STATE.entry, WNET_STATE.word, {});
-    if (info) info.classList.remove("changing");
-  }, 140);
+  if (WNET_SCENE) WNET_SCENE.selectedKey = "";
+  document.querySelectorAll("#wnet-nodes .wn-card.selected").forEach(n => n.classList.remove("selected"));
+  wnShowInfoAnimated(WNET_SCENE ? WNET_SCENE.entry : null, WNET_STATE.word, {});
 }
 function wnSelectForm(node) {
-  if (!WNET_STATE.open || !node) return;
+  if (!WNET_STATE.open || !WNET_SCENE || WNET_SCENE.busy || !node) return;
   if (WNET_STATE.selectedKey === node.key) { wnClearSelection(); return; }
   WNET_STATE.selectedKey = node.key;
-  document.querySelectorAll("#wnet-svg .wn-node.selected").forEach(n => n.classList.remove("selected"));
-  const nodes = document.querySelectorAll("#wnet-svg .wn-node[data-wnkey]");
-  for (let i = 0; i < nodes.length; i++) if (nodes[i].getAttribute("data-wnkey") === node.key) { nodes[i].classList.add("selected"); break; }
-  const info = document.getElementById("wnet-info");
-  if (info) info.classList.add("changing");
-  clearTimeout(WNET_STATE.timer);
-  WNET_STATE.timer = setTimeout(() => {
-    WNET_STATE.timer = 0;
-    if (!WNET_STATE.open || WNET_STATE.selectedKey !== node.key) return;
-    wnRenderInfo(WNET_STATE.entry, WNET_STATE.word, { formNode: node });
-    if (info) info.classList.remove("changing");
-  }, 140);
+  WNET_SCENE.selectedKey = node.key;
+  document.querySelectorAll("#wnet-nodes .wn-card.selected").forEach(n => n.classList.remove("selected"));
+  const cards = document.querySelectorAll("#wnet-nodes .wn-card[data-wnkey]");
+  for (let i = 0; i < cards.length; i++) if (cards[i].getAttribute("data-wnkey") === node.key) { cards[i].classList.add("selected"); break; }
+  wnShowInfoAnimated(WNET_SCENE.entry, WNET_STATE.word, { formNode: node });
 }
 function wnSwitchWord(word) {
-  if (!WNET_STATE.open) return;
+  if (!WNET_STATE.open || !WNET_SCENE || WNET_SCENE.busy) return;
   const idx = dictIndex();
   const e = idx.byWord[dictNorm(word)];
   if (!e) return;
-  if (e.key === WNET_STATE.word) { wnClearSelection(); return; }
-  clearTimeout(WNET_STATE.timer);
-  const svg = document.getElementById("wnet-svg"), info = document.getElementById("wnet-info");
-  if (svg) svg.classList.add("switching");
-  if (info) info.classList.add("changing");
-  WNET_STATE.timer = setTimeout(() => {
-    WNET_STATE.timer = 0;
-    if (!WNET_STATE.open) return;
-    wnRender(e.key, {});
-    if (svg) svg.classList.remove("switching");
-    if (info) info.classList.remove("changing");
-  }, 150);
+  const sc = WNET_SCENE;
+  if (e.key === sc.word) { wnClearSelection(); return; }
+  wnShowInfoAnimated(e, e.word || e.key, {});
+  const target = sc.nodes.find(n => !n.isCenter && n.key === e.key);
+  if (WNET_REDUCE) { wnSetScene(e.key, { quiet: true }); return; }
+  if (!target) {
+    // 目标不在当前关系网中（例如连跳几词后点重置回初始词）：先淡出，再在新位置生成新关系网
+    sc.busy = true; WNET_STATE.busy = true;
+    const ns = document.getElementById("wnet-nodes"), es = document.getElementById("wnet-edges");
+    if (ns) { ns.style.transition = "opacity .2s ease, transform .2s ease"; ns.style.opacity = "0"; ns.style.transform = "scale(.92)"; }
+    if (es) { es.style.transition = "opacity .2s ease"; es.style.opacity = "0"; }
+    setTimeout(() => {
+      if (!WNET_STATE.open || WNET_SCENE !== sc) return;
+      WNET_STATE.busy = false;
+      wnSetScene(e.key, {});
+    }, 210);
+    return;
+  }
+  // 核心动效：保持旧图在屏幕上，镜头中心从当前视角平滑移到被点击单词的世界坐标
+  sc.busy = true; WNET_STATE.busy = true; WNET_STATE.selectedKey = ""; sc.selectedKey = "";
+  document.querySelectorAll("#wnet-nodes .wn-card.selected").forEach(n => n.classList.remove("selected"));
+  const ns = document.getElementById("wnet-nodes");
+  if (ns) ns.classList.add("panning");
+  if (target.el) target.el.classList.add("wn-target");
+  target.panBoost = 0;
+  sc.pan = { t0: performance.now(), dur: 520, fromX: sc.camX, fromY: sc.camY, toX: target.worldX, toY: target.worldY, target: target, next: e.key };
 }
 (function initWnetUi() {
   const ov = document.getElementById("wnet");
@@ -5139,20 +5324,29 @@ function wnSwitchWord(word) {
     if (inp) inp.value = w;
     dictRun(w, true);
   });
-  const svg = document.getElementById("wnet-svg");
-  if (svg) {
+  const nodes = document.getElementById("wnet-nodes");
+  if (nodes) {
     const activate = target => {
-      const g = target.closest && target.closest(".wn-node[data-wnkey]");
-      if (!g) return;
-      const key = g.getAttribute("data-wnkey");
+      const card = target.closest && target.closest(".wn-card");
+      if (!card) return;
+      if (card.classList.contains("wn-center")) { wnClearSelection(); return; }
+      const key = card.getAttribute("data-wnkey");
       const nd = (WNET_STATE.data && WNET_STATE.data.nodes || []).find(x => x.key === key);
       if (nd && nd.formOnly) wnSelectForm(nd);
-      else wnSwitchWord(g.getAttribute("data-wnword") || key);
+      else wnSwitchWord(card.getAttribute("data-wnword") || key);
     };
-    svg.addEventListener("click", e => activate(e.target));
-    svg.addEventListener("keydown", e => {
+    nodes.addEventListener("click", e => activate(e.target));
+    nodes.addEventListener("keydown", e => {
       if (e.key !== "Enter" && e.key !== " ") return;
-      if (e.target.closest && e.target.closest(".wn-node[data-wnkey]")) { e.preventDefault(); activate(e.target); }
+      if (e.target.closest && e.target.closest(".wn-card:not(.wn-center)")) { e.preventDefault(); activate(e.target); }
+    });
+    let wnResizeTimer = 0;
+    window.addEventListener("resize", () => {
+      if (!WNET_STATE.open) return;
+      clearTimeout(wnResizeTimer);
+      wnResizeTimer = setTimeout(() => {
+        if (WNET_STATE.open && WNET_SCENE && !WNET_SCENE.busy) wnSetScene(WNET_STATE.word, { quiet: true });
+      }, 160);
     });
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape" && WNET_STATE.open) wnClose(); });

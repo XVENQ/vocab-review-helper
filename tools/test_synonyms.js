@@ -87,14 +87,16 @@ for (const file of [SRC, INDEX]) {
   ok(h.includes("局域网服务器只有电脑本地文件") && h.includes("cloudPull().then(ok => {"), "局域网模式启动会补拉云端：" + file);
   ok(h.includes("let DICT_SPK_STATE = null;") && h.includes("function dictRestoreSpkMsg()"), "词典发音提示在卡片重绘后保留：" + file);
   ok(h.includes("directTimer = setTimeout(playDirect, 1800);") && h.includes("auEl.src = TTS_URL + encodeURIComponent(w)"), "音频包较慢时 1.8 秒切换有道在线发音：" + file);
-  ok(h.includes("function dictNetData(") && h.includes("function dictNetLayout(") && h.includes("function dictNetSvgHtml("), "页面含词汇关系网的数据/布局/渲染：" + file);
+  ok(h.includes("function dictNetData(") && h.includes("function dictNetLayout(") && h.includes("function wnBuildScene(") && h.includes("function wnFrame("), "页面含词汇关系网的数据/布局/渲染：" + file);
   ok(h.includes("function dictNetFamilyWords(") && h.includes("function dictNetNearWords("), "关系网含同根派生与形近词识别：" + file);
   ok(h.includes('class="dc-net-entry"') && h.includes('data-wnet="') && h.includes("dictNetEntryHtml(e, dictIndex())"), "词典词条卡只放关系网入口：" + file);
   ok(!h.includes('class="dc-sec dc-net-sec"') && !h.includes("function dictNetHtml("), "词典词条卡不再内嵌关系图：" + file);
-  ok(h.includes('class="wnet" id="wnet"') && h.includes('class="wnet-svg" id="wnet-svg"'), "独立全屏词汇关系网视图：" + file);
-  ok(h.includes("function wnOpen(") && h.includes("function wnSwitchWord(") && h.includes("function wnSelectForm("), "关系网支持打开/切换单词/选中词形：" + file);
-  ok(h.includes('class="wn-gloss"') && h.includes("dictNetGloss(c,") && h.includes('class="wni-senses" id="wni-senses"'), "关系网节点显示简短词义、面板显示选中词完整释义：" + file);
-  ok(h.includes("@keyframes wnFloat") && h.includes("@keyframes wnPop") && h.includes("@keyframes wnAura") && h.includes(".wnet-svg.switching"), "切换与漂浮/呼吸动效：" + file);
+  ok(h.includes('class="wnet" id="wnet"') && h.includes('class="wnet-viewport" id="wnet-viewport"') && h.includes('class="wnet-nodes"'), "独立全屏词汇关系网视图：" + file);
+  ok(h.includes("function wnOpen(") && h.includes("function wnSwitchWord(") && h.includes("function wnSelectForm(") && h.includes("function wnSetScene("), "关系网支持打开/切换单词/选中词形：" + file);
+  ok(h.includes('class="wn-card-gloss"') && h.includes("dictNetGloss(c,") && h.includes('class="wni-senses" id="wni-senses"'), "关系网节点显示简短词义、面板显示选中词完整释义：" + file);
+  ok(h.includes("const WNET_FOCAL =") && h.includes("const WNET_KIND_Z =") && h.includes("it.worldX = it.ox / it.persp"), "伪3D透视投影与景深布局：" + file);
+  ok(h.includes("sc.pan = { t0: performance.now()") && h.includes("sc.camX = p.fromX + (p.toX - p.fromX) * e") && h.includes('classList.add("wn-target")'), "切换时镜头平滑平移到目标单词：" + file);
+  ok(h.includes(".wn-card.wn-target") && h.includes("@keyframes wnAura") && h.includes("@keyframes wnDust") && h.includes("ampZ ="), "透视近大远小、目标高亮与漂浮/呼吸动效：" + file);
   // 语法检查：把主脚本抽出来交给 Node 编译，不执行
   const m = h.match(/<script>([\s\S]*?)<\/script>/);
   ok(!!m, "找到主脚本：" + file);
@@ -102,7 +104,7 @@ for (const file of [SRC, INDEX]) {
   ok(pass > 0, "compiled");
 }
 const idx = fs.readFileSync(INDEX, "utf8");
-ok(idx.includes("v20270101_2230"), "构建页版本号已更新");
-ok(fs.readFileSync(SW, "utf8").includes("beici-v20270101_2230"), "sw.js 缓存版本已更新");
+ok(idx.includes("v20270101_2320"), "构建页版本号已更新");
+ok(fs.readFileSync(SW, "utf8").includes("beici-v20270101_2320"), "sw.js 缓存版本已更新");
 
 console.log("通过：" + pass + " 项同义词断言（" + keys.length + " 词 / " + total + " 条同义词）");
