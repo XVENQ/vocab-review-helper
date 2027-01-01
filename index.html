@@ -875,10 +875,8 @@ html.dark .wn-card.wn-center{color:#0f2a22}
 .wn-card.wn-center::after{animation-delay:-2.1s}
 .wn-card:not(.wn-center):hover,.wn-card:not(.wn-center):focus-visible{border-width:2.3px;box-shadow:0 8px 18px color-mix(in srgb,var(--teal) 22%,transparent);filter:brightness(1.02);z-index:700 !important}
 .wn-card.selected{border-width:2.8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 26%,transparent),0 10px 22px rgba(0,0,0,.12);z-index:800 !important}
-.wn-card.wn-target{background:var(--teal) !important;border-color:var(--teal) !important;color:#fff !important;
-  box-shadow:0 12px 30px color-mix(in srgb,var(--teal) 42%,transparent) !important}
-html.dark .wn-card.wn-target{color:#0f2a22 !important}
-.wn-card.wn-target .wn-card-gloss{color:inherit !important;opacity:.86}
+.wn-card.wn-target{border-color:var(--teal) !important;border-width:2.6px !important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 24%,transparent),0 12px 28px color-mix(in srgb,var(--teal) 34%,transparent) !important;filter:brightness(1.04)}
 
 /* 选中词释义面板 */
 .wnet-info{flex:none;display:flex;flex-direction:column;gap:4px;margin:4px 2px 10px;padding:12px 16px 10px;height:142px;
@@ -1096,7 +1094,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270101_2320</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270101_2340</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1450,7 +1448,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20270101_2320）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20270101_2340）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -5189,7 +5187,6 @@ function wnFrame(now) {
       iAlpha = Math.min(1, ip * (n.isCenter ? 2.4 : 1.7));
       if (n.isCenter) {
         iScale = 0.86 + 0.14 * e + 0.05 * Math.sin(Math.PI * ip);
-        sx = cx; sy = cy;
       } else {
         iScale = 0.25 + 0.75 * e + 0.05 * Math.sin(Math.PI * ip);
         const k = 0.22 + 0.78 * e;

@@ -96,6 +96,7 @@ for (const file of [SRC, INDEX]) {
   ok(h.includes('class="wn-card-gloss"') && h.includes("dictNetGloss(c,") && h.includes('class="wni-senses" id="wni-senses"'), "关系网节点显示简短词义、面板显示选中词完整释义：" + file);
   ok(h.includes("const WNET_FOCAL =") && h.includes("const WNET_KIND_Z =") && h.includes("it.worldX = it.ox / it.persp"), "伪3D透视投影与景深布局：" + file);
   ok(h.includes("sc.pan = { t0: performance.now()") && h.includes("sc.camX = p.fromX + (p.toX - p.fromX) * e") && h.includes('classList.add("wn-target")'), "切换时镜头平滑平移到目标单词：" + file);
+  ok(h.includes("let sx = cx + unit * (wx - sc.camX) * persp * sc.zoom") && !h.includes("sx = cx; sy = cy;"), "平移时旧中心词固定在世界中、屏幕朝镜头反方向移动：" + file);
   ok(h.includes(".wn-card.wn-target") && h.includes("@keyframes wnAura") && h.includes("@keyframes wnDust") && h.includes("ampZ ="), "透视近大远小、目标高亮与漂浮/呼吸动效：" + file);
   // 语法检查：把主脚本抽出来交给 Node 编译，不执行
   const m = h.match(/<script>([\s\S]*?)<\/script>/);
@@ -104,7 +105,7 @@ for (const file of [SRC, INDEX]) {
   ok(pass > 0, "compiled");
 }
 const idx = fs.readFileSync(INDEX, "utf8");
-ok(idx.includes("v20270101_2320"), "构建页版本号已更新");
-ok(fs.readFileSync(SW, "utf8").includes("beici-v20270101_2320"), "sw.js 缓存版本已更新");
+ok(idx.includes("v20270101_2340"), "构建页版本号已更新");
+ok(fs.readFileSync(SW, "utf8").includes("beici-v20270101_2340"), "sw.js 缓存版本已更新");
 
 console.log("通过：" + pass + " 项同义词断言（" + keys.length + " 词 / " + total + " 条同义词）");
