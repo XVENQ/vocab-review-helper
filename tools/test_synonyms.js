@@ -87,6 +87,9 @@ for (const file of [SRC, INDEX]) {
   ok(h.includes("局域网服务器只有电脑本地文件") && h.includes("cloudPull().then(ok => {"), "局域网模式启动会补拉云端：" + file);
   ok(h.includes("let DICT_SPK_STATE = null;") && h.includes("function dictRestoreSpkMsg()"), "词典发音提示在卡片重绘后保留：" + file);
   ok(h.includes("directTimer = setTimeout(playDirect, 1800);") && h.includes("auEl.src = TTS_URL + encodeURIComponent(w)"), "音频包较慢时 1.8 秒切换有道在线发音：" + file);
+  ok(h.includes("function dictNetData(") && h.includes("function dictNetLayout(") && h.includes("function dictNetHtml("), "页面含词汇关系网的数据/布局/渲染：" + file);
+  ok(h.includes("function dictNetFamilyWords(") && h.includes("function dictNetNearWords("), "关系网含同根派生与形近词识别：" + file);
+  ok(h.includes('class="dc-sec dc-net-sec"') && h.includes("dictNetHtml(e, dictIndex())"), "词条卡接入词汇关系网：" + file);
   // 语法检查：把主脚本抽出来交给 Node 编译，不执行
   const m = h.match(/<script>([\s\S]*?)<\/script>/);
   ok(!!m, "找到主脚本：" + file);
@@ -94,7 +97,7 @@ for (const file of [SRC, INDEX]) {
   ok(pass > 0, "compiled");
 }
 const idx = fs.readFileSync(INDEX, "utf8");
-ok(idx.includes("v20261231_2145"), "构建页版本号已更新");
-ok(fs.readFileSync(SW, "utf8").includes("beici-v20261231_2145"), "sw.js 缓存版本已更新");
+ok(idx.includes("v20270101_2210"), "构建页版本号已更新");
+ok(fs.readFileSync(SW, "utf8").includes("beici-v20270101_2210"), "sw.js 缓存版本已更新");
 
 console.log("通过：" + pass + " 项同义词断言（" + keys.length + " 词 / " + total + " 条同义词）");

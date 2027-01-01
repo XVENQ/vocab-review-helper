@@ -16,6 +16,7 @@
     --amber:#854F0B; --amberbg:#FAEEDA;
     --red:#A32D2D; --redbg:#FCEBEB;
     --blue:#185FA5; --bluebg:#E6F1FB;
+    --net-syn:#0F8A6B; --net-form:#B26A00; --net-family:#6D4AC4; --net-near:#2563A8;
     --radius:12px;
     --bg-grad:linear-gradient(165deg,#FBF9F4 0%,#EFF6F1 55%,#E8F1EE 100%);
     --card-shadow:0 1px 2px rgba(0,0,0,.05),0 12px 32px rgba(15,110,86,.07);
@@ -29,6 +30,7 @@
     --amber:#e5b45c; --amberbg:#392d12;
     --red:#e26d6d; --redbg:#3a1c1c;
     --blue:#5f9fdd; --bluebg:#16293e;
+    --net-syn:#46d4a5; --net-form:#f0b24a; --net-family:#b79cff; --net-near:#7cb8f7;
     --bg-grad:linear-gradient(165deg,#16181d 0%,#12181a 55%,#0f1614 100%);
     --card-shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
     color-scheme:dark;
@@ -786,6 +788,40 @@ html.dark .dc-exams b{background:rgba(255,255,255,.09)}
 /* 同义词标签（复用 dr-tag 样式，稍作区分） */
 .dr-tag.syn{color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent)}
 
+/* 词典 · 词汇关系网（以中心词为焦点的关系图） */
+.dc-net-sec{margin-top:13px;border-top:1px dashed var(--line2);padding-top:10px}
+.dc-net-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-bottom:6px}
+.dc-net-head .dc-sec-title{margin:0}
+.dc-net-sub{font-size:11.5px;color:var(--ink3);line-height:1.4}
+.dc-net-wrap{border:1px solid var(--line2);border-radius:16px;background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--teal) 8%,var(--card)) 0%,var(--card) 70%);padding:4px 4px 2px;overflow:hidden}
+.dnet{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;user-select:none;-webkit-user-select:none}
+.dnet-ring{fill:none;stroke:var(--line2);stroke-width:1;stroke-dasharray:2 6}
+.dnet-edge{fill:none;stroke-width:1.6;stroke-linecap:round;opacity:.55}
+.dnet-edge.k-syn{stroke:var(--net-syn)}
+.dnet-edge.k-form{stroke:var(--net-form)}
+.dnet-edge.k-family{stroke:var(--net-family);stroke-width:1.4}
+.dnet-edge.k-near{stroke:var(--net-near);stroke-width:1.1;stroke-dasharray:3 4;opacity:.5}
+.dnet-edge.dnet-link{stroke:var(--net-syn);stroke-width:1;opacity:.22;stroke-dasharray:2 3}
+.dnet-node{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.dnet-node rect{fill:var(--card);stroke-width:1.4;transition:stroke-width .12s,filter .12s}
+.dnet-node text{font-family:inherit;font-weight:650;fill:var(--ink);pointer-events:none}
+.dnet-node.k-syn rect{fill:color-mix(in srgb,var(--net-syn) 13%,var(--card));stroke:var(--net-syn)}
+.dnet-node.k-form rect{fill:color-mix(in srgb,var(--net-form) 13%,var(--card));stroke:var(--net-form)}
+.dnet-node.k-family rect{fill:color-mix(in srgb,var(--net-family) 13%,var(--card));stroke:var(--net-family)}
+.dnet-node.k-near rect{fill:color-mix(in srgb,var(--net-near) 11%,var(--card));stroke:var(--net-near)}
+.dnet-node.k-center rect{fill:var(--teal);stroke:var(--teal);filter:drop-shadow(0 3px 7px color-mix(in srgb,var(--teal) 30%,transparent))}
+.dnet-node.k-center text{fill:#fff;font-weight:750}
+html.dark .dnet-node.k-center text{fill:#0f2a22}
+.dnet-node:hover rect,.dnet-node:focus-visible rect{stroke-width:2.3;filter:drop-shadow(0 2px 5px color-mix(in srgb,var(--teal) 18%,transparent))}
+.dc-net-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 12px;padding:1px 4px 4px;font-size:11.5px;color:var(--ink2);line-height:1.6}
+.dc-net-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.dc-net-legend i{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.dc-net-legend b{font-weight:650;color:var(--ink3)}
+.dc-net-legend .lg-syn i{background:var(--net-syn)}
+.dc-net-legend .lg-form i{background:var(--net-form)}
+.dc-net-legend .lg-family i{background:var(--net-family)}
+.dc-net-legend .lg-near i{background:var(--net-near)}
+
 .dr-src{color:var(--teal);font-weight:600}
 .dr-row-go{color:var(--ink3);font-size:17px;flex:none;line-height:1;padding-right:2px}
 .dr-row .dc-fav{font-size:19px;padding:2px 3px}
@@ -957,7 +993,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20261231_2145</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270101_2210</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1276,7 +1312,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20261231_2145）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20270101_2210）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -4464,6 +4500,7 @@ const DICT_SYN_VER = 1;
 const DICT_SYN_IDB = "dict_syn_v1";
 let DICT_SYN = null;
 let DICT_SYN_P = null;
+let DICT_NET_CACHE = Object.create(null);   // 关系网数据按词缓存（词库/同义词更新时清空）
 const DICT_TAG_LABEL = { zk: "中考", gk: "高考", cet4: "CET4", cet6: "CET6", ky: "考研", toefl: "托福", ielts: "雅思", gre: "GRE" };
 let DICT_BIG = { status: "idle", entries: [], byWord: Object.create(null), error: "" };
 let DICT_BIG_P = null;
@@ -4472,6 +4509,7 @@ function dictSynApplyText(txt) {
   const obj = JSON.parse(txt);
   if (!obj || !obj.words || typeof obj.words !== "object") throw new Error("同义词数据为空");
   DICT_SYN = obj.words;
+  DICT_NET_CACHE = Object.create(null);
 }
 function dictEnsureSyn() {
   if (DICT_SYN) return Promise.resolve(DICT_SYN);
@@ -4486,7 +4524,7 @@ function dictEnsureSyn() {
       try { await idbSet(DICT_SYN_IDB, { v: DICT_SYN_VER, text: txt }); } catch (e) {}
     }
     dictSynApplyText(txt);
-    if (dictLast && dictLast.q && !dictLast.detailKey) dictRenderResult();
+    if (dictLast && dictLast.q) dictRenderResult();
   })().catch(() => {}).finally(() => { DICT_SYN_P = null; });
   return DICT_SYN_P;
 }
@@ -4497,12 +4535,248 @@ function dictSynEntries(idx, key) {
   m.forEach(k => { const e = idx && idx.byWord && idx.byWord[k]; if (e && e.key !== key) out.push(e); });
   return out;
 }
+
+/* —— 词典 · 词汇关系网：同义 / 词形 / 同根派生 / 形近 —— */
+const DICT_NET_META = {
+  syn: { label: "同义" },
+  form: { label: "词形" },
+  family: { label: "同根" },
+  near: { label: "形近" }
+};
+const DICT_NET_MAX = 12;
+function dictNetFamilyWords(idx, e) {
+  // 保守的同根派生：只认词典里真实存在的词，排除词形变化本身，宁缺勿滥
+  const w = e && e.key;
+  if (!idx || !e || !w || !/^[a-z]+$/.test(w)) return [];
+  const forms = Object.create(null);
+  dictFormPairs(e.forms).forEach(fp => { forms[fp.value] = 1; });
+  const out = [], seen = Object.create(null);
+  seen[w] = 1;
+  const add = c => {
+    c = String(c || "").toLowerCase();
+    if (!c || c.length < 3 || seen[c] || forms[c] || c === w) return;
+    const it = idx.byWord[c]; if (!it || it.key === e.key) return;
+    seen[c] = 1; out.push(c);
+  };
+  // 直接加后缀（e 结尾的词不加 er/or/ic，避免 care→career 这类误连）
+  const direct = ["ness", "ment", "ful", "less", "ly", "ship", "hood", "dom", "like", "ward", "wise", "ous", "ism", "ist", "able", "ible", "al", "ity", "ive", "or", "ion", "tion", "sion", "ation", "ify", "ize", "ise"];
+  if (!/e$/.test(w)) { direct.push("er", "ic"); }
+  direct.forEach(s => add(w + s));
+  // 辅音 + y 结尾：y → i（happy→happiness/happily）
+  if (/[^aeiou]y$/.test(w)) {
+    const b = w.slice(0, -1);
+    ["ness", "ly", "ful", "er", "est"].forEach(s => add(b + "i" + s));
+  }
+  // e 结尾去 e 加后缀（create→creation/creative/creator，use→usable/user）
+  if (/e$/.test(w)) {
+    const b = w.slice(0, -1);
+    ["ment", "able", "ible", "ion", "ation", "ive", "or", "al", "ity", "ous", "age"].forEach(s => add(b + s));
+  }
+  // 短元音 + 单辅音结尾双写：run→runner/runny、sun→sunny、fun→funny、star→starry
+  if (w.length >= 3 && /[^aeiouwxy]$/.test(w) && /[aeiou]/.test(w[w.length - 2]) && !/[aeiou]/.test(w[w.length - 3] || "")) {
+    const d = w + w[w.length - 1];
+    ["er", "y"].forEach(s => add(d + s));
+  }
+  add("un" + w);   // 否定前缀：happy→unhappy
+  // 反向去后缀找词根：happiness→happy、beautiful→beauty、teacher→teach、national→nation
+  const sufs = ["ization", "isation", "fulness", "iveness", "ically", "ously", "lessness", "ment", "ness", "tion", "sion", "ation", "able", "ible", "ance", "ence", "ant", "ent", "ary", "ory", "al", "ial", "ical", "ic", "ity", "ive", "ous", "ful", "less", "ly", "er", "or", "ist", "ism", "ize", "ise", "ify", "ship", "hood", "dom", "ish", "ward", "wise", "like", "ion"];
+  sufs.forEach(s => {
+    if (!w.endsWith(s)) return;
+    const b = w.slice(0, w.length - s.length);
+    if (b.length < 3) return;
+    if ((s === "ic" || s === "al" || s === "ary" || s === "ory" || s === "ant" || s === "ent") && b.length < 4) return;
+    if (s === "er" && (/eer$/.test(w) || b.length < 4)) return;   // 防 cover→cove / career→care
+    add(b); add(b + "e");
+    if (/i$/.test(b)) add(b.slice(0, -1) + "y");
+    if (/y$/.test(b)) add(b.slice(0, -1) + "i");
+    if (b.length >= 3 && b[b.length - 1] === b[b.length - 2]) add(b.slice(0, -1));
+  });
+  if (/^un/.test(w) && w.length - 2 >= 3) add(w.slice(2));
+  out.sort((a, b) => (dictRankOf(idx.byWord[a]) - dictRankOf(idx.byWord[b])) || (a < b ? -1 : 1));
+  return out;
+}
+function dictNetNearWords(idx, e) {
+  // 形近词：只保留词典里带考纲标签/高频的常见词，过滤人名地名等噪音；最多返回 6 个候选
+  const w = e && e.key;
+  if (!idx || !e || !w || !/^[a-z]+$/.test(w) || w.length < 3) return [];
+  const forms = Object.create(null);
+  dictFormPairs(e.forms).forEach(fp => { forms[fp.value] = 1; });
+  const out = [];
+  const entries = idx.entries || [];
+  for (let i = 0; i < entries.length; i++) {
+    const c = entries[i];
+    if (!c || c.key === e.key || c.key.length < 3 || forms[c.key]) continue;
+    const k = c.key;
+    if (!/^[a-z]+$/.test(k) || Math.abs(k.length - w.length) > 2) continue;
+    if (!(c.high || (c.tags && String(c.tags).trim()) || (typeof c.rank === "number" && c.rank < 3500))) continue;
+    let d = 3, same = k[0] === w[0] ? 0 : 1;
+    // 包含关系：island ↔ land、teacher ↔ teach（长度差 ≤ 2）
+    if ((k.length >= 4 && (w.endsWith(k) || w.startsWith(k))) || (w.length >= 4 && (k.endsWith(w) || k.startsWith(w)))) {
+      d = 0;
+    } else {
+      d = dictEditDist(w, k);
+      if (d === 1) { /* 一步编辑：直接收 */ }
+      else if (d === 2 && w.length >= 5 && k.length >= 5) {
+        let cp = 0, cs = 0;
+        const n = Math.min(w.length, k.length);
+        while (cp < n && w[cp] === k[cp]) cp++;
+        while (cs < n && w[w.length - 1 - cs] === k[k.length - 1 - cs]) cs++;
+        if (cp < 2 && cs < 3) continue;   // 距离 2 需有共同前缀≥2 或共同后缀≥3
+      } else continue;
+    }
+    out.push({ k: k, d: d, same: same, rank: dictRankOf(c) });
+  }
+  out.sort((a, b) => (a.d - b.d) || (a.same - b.same) || (a.rank - b.rank) || (a.k < b.k ? -1 : 1));
+  return out.slice(0, 6).map(x => x.k);
+}
+function dictNetData(idx, e) {
+  if (!idx || !e) return null;
+  const ck = e.key + "|" + (DICT_SYN ? "s" : "n");
+  if (DICT_NET_CACHE[ck]) return DICT_NET_CACHE[ck];
+  const seen = Object.create(null); seen[e.key] = 1;
+  const nodes = [];
+  const addNode = (key, kind, label) => {
+    key = String(key || "").toLowerCase();
+    if (!key || seen[key] || nodes.length >= DICT_NET_MAX) return false;
+    const c = idx.byWord[key]; if (!c) return false;
+    seen[key] = 1;
+    nodes.push({ e: c, word: c.word || key, key: c.key, kind: kind, label: label || DICT_NET_META[kind].label });
+    return true;
+  };
+  // 1) 同义（最多 6 个，按词频排序）
+  dictSynEntries(idx, e.key).slice(0, 6).forEach(x => addNode(x.key, "syn", "同义"));
+  // 2) 词形变化（去重，同值合并标签，最多 4 个）
+  const formMap = [], formIdx = Object.create(null);
+  dictFormPairs(e.forms).forEach(fp => {
+    const v = dictNorm(fp.value); if (!v || v === e.key) return;
+    if (formIdx[v] == null) { formIdx[v] = formMap.length; formMap.push({ value: v, labels: [fp.label] }); }
+    else if (formMap[formIdx[v]].labels.indexOf(fp.label) < 0) formMap[formIdx[v]].labels.push(fp.label);
+  });
+  formMap.slice(0, 4).forEach(fp => {
+    if (nodes.length >= DICT_NET_MAX || seen[fp.value]) return;
+    if (idx.byWord[fp.value]) { addNode(fp.value, "form", fp.labels.join("/")); return; }
+    // 变形词不一定是独立词条（如 islands）：也作为关系网节点保留，点击后按词形反查到原形
+    seen[fp.value] = 1;
+    nodes.push({ e: null, word: fp.value, key: fp.value, kind: "form", label: fp.labels.join("/"), formOnly: true });
+  });
+  // 3) 同根派生（最多 4 个，按词频排序）
+  let famAdded = 0;
+  dictNetFamilyWords(idx, e).forEach(k => { if (famAdded < 4 && addNode(k, "family", "同根")) famAdded++; });
+  // 4) 形近（剩余名额，优先距离更近/更常用）
+  dictNetNearWords(idx, e).forEach(k => { if (nodes.length < DICT_NET_MAX) addNode(k, "near", "形近"); });
+  // 次级连线：选中的同义词之间如果本身也互为同义词，再连一条淡线，形成网状而非纯星形
+  const links = [];
+  for (let i = 0; i < nodes.length; i++) {
+    if (nodes[i].kind !== "syn" || !DICT_SYN) continue;
+    const a = DICT_SYN[nodes[i].key] || [];
+    for (let j = i + 1; j < nodes.length; j++) {
+      if (nodes[j].kind !== "syn") continue;
+      const b = DICT_SYN[nodes[j].key] || [];
+      if (a.indexOf(nodes[j].key) >= 0 || b.indexOf(nodes[i].key) >= 0) links.push([i, j]);
+    }
+  }
+  const data = nodes.length >= 3 ? { key: e.key, word: e.word || e.key, nodes: nodes, links: links } : null;
+  DICT_NET_CACHE[ck] = data;
+  return data;
+}
+function dictNetLayout(data) {
+  // 力导向微调：优先内圈/外圈两层环形分布，再做碰撞松弛，保证手机上文字块不互相压住
+  const W = 380, H = 340, cx = 190, cy = 168;
+  const n = data.nodes.length;
+  const items = data.nodes.map((nd, i) => {
+    const L = nd.word.length;
+    const fs = L > 11 ? 10.5 : (L > 8 ? 11.5 : 12.5);
+    const w = Math.max(44, Math.round(L * fs * 0.58 + 18));
+    return { nd: nd, i: i, w: w, h: 26, fs: fs, x: cx, y: cy, ix: cx, iy: cy };
+  });
+  const innerN = n <= 6 ? n : Math.floor(n / 2);
+  const placeRing = (arr, total, rx, ry, phase) => {
+    arr.forEach((it, j) => {
+      const a = -Math.PI / 2 + phase + (j * 2 * Math.PI) / Math.max(1, total);
+      it.ix = it.x = cx + Math.cos(a) * rx;
+      it.iy = it.y = cy + Math.sin(a) * ry;
+    });
+  };
+  if (n <= 6) placeRing(items, n, 126, 100, 0);
+  else {
+    placeRing(items.slice(0, innerN), innerN, 94, 78, 0);
+    const outer = items.slice(innerN);
+    placeRing(outer, outer.length, 136, 120, Math.PI / Math.max(1, outer.length));
+  }
+  const cfs = 15;
+  const cw = Math.max(54, Math.round(data.word.length * cfs * 0.6 + 22)), ch = 34;
+  const clamp = it => {
+    it.x = Math.max(6 + it.w / 2, Math.min(W - 6 - it.w / 2, it.x));
+    it.y = Math.max(6 + it.h / 2, Math.min(H - 6 - it.h / 2, it.y));
+  };
+  items.forEach(clamp);
+  for (let iter = 0; iter < 120; iter++) {
+    items.forEach(it => { it.x += (it.ix - it.x) * 0.018; it.y += (it.iy - it.y) * 0.018; });
+    for (let i = 0; i < items.length; i++) {
+      for (let j = i + 1; j < items.length; j++) {
+        const a = items[i], b = items[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const ox = (a.w + b.w) / 2 + 5 - Math.abs(dx);
+        const oy = (a.h + b.h) / 2 + 4 - Math.abs(dy);
+        if (ox > 0 && oy > 0) {
+          if (ox < oy) { const p = (ox / 2 + 0.3) * (dx >= 0 ? 1 : -1); a.x -= p; b.x += p; }
+          else { const p = (oy / 2 + 0.3) * (dy >= 0 ? 1 : -1); a.y -= p; b.y += p; }
+        }
+      }
+    }
+    items.forEach(it => {
+      const ox = (it.w + cw) / 2 + 6 - Math.abs(it.x - cx);
+      const oy = (it.h + ch) / 2 + 6 - Math.abs(it.y - cy);
+      if (ox > 0 && oy > 0) {
+        if (ox < oy) it.x += (it.x >= cx ? 1 : -1) * (ox / 2 + 0.5);
+        else it.y += (it.y >= cy ? 1 : -1) * (oy / 2 + 0.5);
+      }
+      clamp(it);
+    });
+  }
+  items.forEach(it => { it.x = Math.round(it.x * 10) / 10; it.y = Math.round(it.y * 10) / 10; });
+  return { W: W, H: H, cx: cx, cy: cy, cw: cw, ch: ch, items: items };
+}
+function dictNetHtml(e, idx) {
+  const data = dictNetData(idx, e);
+  if (!data || data.nodes.length < 3) return "";
+  const lay = dictNetLayout(data);
+  const counts = { syn: 0, form: 0, family: 0, near: 0 };
+  data.nodes.forEach(nd => { counts[nd.kind]++; });
+  let s = '<section class="dc-sec dc-net-sec" data-dnet="' + dictEsc(e.key) + '">';
+  s += '<div class="dc-net-head"><div class="dc-sec-title">词汇关系网</div><span class="dc-net-sub">' + data.nodes.length + ' 个关联词 · 点击可继续查</span></div>';
+  s += '<div class="dc-net-wrap"><svg class="dnet" viewBox="0 0 ' + lay.W + " " + lay.H + '" role="img" aria-label="' + dictEsc(e.word) + ' 的词汇关系网">';
+  s += '<ellipse class="dnet-ring" cx="' + lay.cx + '" cy="' + lay.cy + '" rx="' + (data.nodes.length > 6 ? 136 : 122) + '" ry="' + (data.nodes.length > 6 ? 120 : 98) + '"/>';
+  lay.items.forEach(it => {
+    s += '<line class="dnet-edge k-' + it.nd.kind + '" x1="' + lay.cx + '" y1="' + lay.cy + '" x2="' + it.x + '" y2="' + it.y + '"/>';
+  });
+  (data.links || []).forEach(pr => {
+    const a = lay.items[pr[0]], b = lay.items[pr[1]]; if (!a || !b) return;
+    s += '<line class="dnet-edge dnet-link" x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '"/>';
+  });
+  s += '<g class="dnet-node k-center"><rect x="' + (lay.cx - lay.cw / 2).toFixed(1) + '" y="' + (lay.cy - lay.ch / 2).toFixed(1) + '" width="' + lay.cw + '" height="' + lay.ch + '" rx="17"/>' +
+    '<text x="' + lay.cx + '" y="' + lay.cy + '" font-size="15" text-anchor="middle" dominant-baseline="central">' + dictEsc(data.word) + "</text></g>";
+  lay.items.forEach(it => {
+    const nd = it.nd, x = it.x - it.w / 2, y = it.y - it.h / 2;
+    s += '<g class="dnet-node k-' + nd.kind + '" data-dq="' + dictEsc(nd.word) + '" role="button" tabindex="0" aria-label="' + dictEsc(nd.label) + "：" + dictEsc(nd.word) + '，点击查看">' +
+      "<title>" + dictEsc(nd.label) + " · " + dictEsc(nd.word) + "</title>" +
+      '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + it.w + '" height="' + it.h + '" rx="13"/>' +
+      '<text x="' + it.x + '" y="' + it.y + '" font-size="' + it.fs + '" text-anchor="middle" dominant-baseline="central">' + dictEsc(nd.word) + "</text></g>";
+  });
+  s += "</svg>";
+  const order = ["syn", "form", "family", "near"];
+  s += '<div class="dc-net-legend">' + order.filter(k => counts[k]).map(k =>
+    '<span class="lg-' + k + '"><i></i>' + DICT_NET_META[k].label + " <b>" + counts[k] + "</b></span>").join("") + "</div>";
+  s += "</div></section>";
+  return s;
+}
 function dictBigApplyText(txt) {
   const obj = JSON.parse(txt);
   const bi = dictBuildBigIndex(obj && obj.list);
   if (!bi.entries.length) throw new Error("词典数据为空");
   DICT_BIG.entries = bi.entries; DICT_BIG.byWord = bi.byWord; DICT_BIG.forms = bi.forms || Object.create(null);
   DICT_BIG.status = "ready"; DICT_BIG.error = ""; DICT_CACHE = null;
+  DICT_NET_CACHE = Object.create(null);
 }
 let DICT_BIG_WARM = null;
 function dictWarmFromIdb() {
@@ -4628,6 +4902,7 @@ function dictCardHtml(e, opts) {
     const tl = String(e.tags).split(/\s+/).map(t => DICT_TAG_LABEL[t]).filter(Boolean);
     if (tl.length) h += '<div class="dc-exams" aria-label="所属考纲">' + tl.map(t => "<b>" + dictEsc(t) + "</b>").join("") + "</div>";
   }
+  if (typeof dictNetHtml === "function" && typeof dictIndex === "function") h += dictNetHtml(e, dictIndex());
   const formPairs = dictFormPairs(e.forms);
   if (formPairs.length) {
     h += '<div class="dc-sec dc-forms-sec"><div class="dc-sec-title">词形变化</div><div class="dc-forms">';
@@ -4963,6 +5238,7 @@ function dictOnShow() {
 }
 function dictOnDataChange() {
   DICT_CACHE = null;
+  DICT_NET_CACHE = Object.create(null);
   const p = document.getElementById("p-dict");
   if (!p || !p.classList.contains("on")) return;
   renderDictSide();
@@ -5077,6 +5353,8 @@ function dictOnDataChange() {
     });
     result.addEventListener("keydown", e => {
       if (e.key !== "Enter" && e.key !== " ") return;
+      const dqNode = e.target.closest && e.target.closest("[data-dq]");
+      if (dqNode) { e.preventDefault(); dictRun(dqNode.getAttribute("data-dq"), true); return; }
       const row = e.target.closest && e.target.closest(".dr-row");
       if (!row) return;
       e.preventDefault();
