@@ -111,7 +111,7 @@ for (const file of [SRC, INDEX]) {
   ok(pass > 0, "compiled");
 }
 const idx = fs.readFileSync(INDEX, "utf8");
-ok(idx.includes("v20270102_2145"), "构建页版本号已更新");
-ok(fs.readFileSync(SW, "utf8").includes("beici-v20270102_2145"), "sw.js 缓存版本已更新");
+ok(idx.includes("v20270102_2205"), "构建页版本号已更新");
+ok(fs.readFileSync(SW, "utf8").includes("beici-v20270102_2205"), "sw.js 缓存版本已更新");
 
 console.log("通过：" + pass + " 项同义词断言（" + keys.length + " 词 / " + total + " 条同义词）");
