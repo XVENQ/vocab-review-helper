@@ -890,8 +890,11 @@ html.dark .wn-card.wn-center.wn-center-prep,html.dark .wn-card.wn-center.wn-yiel
 .wn-card.wn-center::after{animation-delay:-2.1s}
 .wn-card:not(.wn-center):hover,.wn-card:not(.wn-center):focus-visible{border-width:2.3px;box-shadow:0 8px 18px color-mix(in srgb,var(--teal) 22%,transparent);filter:brightness(1.02);z-index:700 !important}
 .wn-card.selected{border-width:2.8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 26%,transparent),0 10px 22px rgba(0,0,0,.12);z-index:800 !important}
-.wn-card.wn-target{border-color:var(--teal) !important;border-width:2.6px !important;
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 24%,transparent),0 12px 28px color-mix(in srgb,var(--teal) 34%,transparent) !important;filter:brightness(1.04)}
+.wn-card.wn-target{border-color:var(--teal) !important;border-width:2.6px !important;background:var(--teal);color:#fff;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 24%,transparent),0 12px 28px color-mix(in srgb,var(--teal) 34%,transparent) !important;
+  transition:background .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1),border-color .5s cubic-bezier(.4,0,.2,1),box-shadow .5s cubic-bezier(.4,0,.2,1)}
+html.dark .wn-card.wn-target{color:#0f2a22}
+.wn-card.wn-target .wn-card-gloss{color:inherit !important;opacity:.86;transition:color .5s cubic-bezier(.4,0,.2,1)}
 
 /* 选中词释义面板 */
 .wnet-info{flex:none;display:flex;flex-direction:column;gap:4px;margin:4px 2px 10px;padding:12px 16px 10px;height:142px;
@@ -1109,7 +1112,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270102_1225</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270102_1235</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1462,7 +1465,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20270102_1225）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20270102_1235）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -5079,7 +5082,7 @@ function wnBuildScene(word, opts) {
   if (!stage) return null;
   const layer = document.createElement("div");
   layer.className = "wnet-layer";
-  if (opts.crossIn) layer.style.opacity = "0";
+  if (opts.crossIn || opts.layerFade) layer.style.opacity = "0";
   const ns = document.createElement("div");
   ns.className = "wnet-nodes"; ns.id = "wnet-nodes";
   const es = document.createElementNS(WNET_SVGNS, "svg");
@@ -5175,9 +5178,12 @@ function wnSetScene(word, opts) {
 function wnCrossfadeTo(word, opts) {
   opts = opts || {};
   const prev = WNET_SCENE;
+  // 镜头平移时新旧中心词的颜色已在平移过程中完成过渡；只有无平移的切换（如重置跳词）才在此同步做颜色过渡
+  const fromPan = !!opts.fromPan;
+  const animateColor = opts.color !== false && !fromPan;
   // 先清掉更早残留的淡出层（不能误删当前旧层）
   document.querySelectorAll("#wnet-layers .wnet-layer.wnet-out").forEach(l => l.remove());
-  const sc = wnBuildScene(word, Object.assign({ quiet: true, crossIn: true }, opts));
+  const sc = wnBuildScene(word, Object.assign({ quiet: true, crossIn: animateColor, layerFade: true }, opts));
   if (!sc) return;
   const prevLayer = prev && prev.layer;
   if (prevLayer) {
@@ -5186,7 +5192,7 @@ function wnCrossfadeTo(word, opts) {
     if (oldNs) { oldNs.removeAttribute("id"); oldNs.classList.add("panning"); }
     if (oldEs) oldEs.removeAttribute("id");
     const oldCenter = prev.nodes.find(n => n.isCenter);
-    if (oldCenter && oldCenter.el) oldCenter.el.classList.add("wn-yield");
+    if (oldCenter && oldCenter.el && animateColor) oldCenter.el.classList.add("wn-yield");
   }
   clearTimeout(WNET_FADE_TIMER); WNET_FADE_TIMER = 0;
   sc.busy = true;
@@ -5204,7 +5210,7 @@ function wnCrossfadeTo(word, opts) {
     sc.layer.style.transition = ease;
     sc.layer.style.opacity = "1";
     if (prevLayer) { prevLayer.style.transition = ease; prevLayer.style.opacity = "0"; }
-    if (centerEl) centerEl.classList.remove("wn-center-prep");
+    if (centerEl && animateColor) centerEl.classList.remove("wn-center-prep");
   });
   WNET_FADE_TIMER = setTimeout(() => {
     WNET_FADE_TIMER = 0;
@@ -5231,7 +5237,7 @@ function wnFrame(now) {
     if (t >= 1 && !p.done) {
       p.done = true;
       const next = p.next;
-      setTimeout(() => { if (WNET_STATE.open && WNET_SCENE === sc) wnCrossfadeTo(next, {}); }, 0);
+      setTimeout(() => { if (WNET_STATE.open && WNET_SCENE === sc) wnCrossfadeTo(next, { fromPan: true }); }, 0);
     }
   }
   const vw = sc.vw, vh = sc.vh, cx = vw / 2, cy = vh / 2, unit = sc.unit;
@@ -5304,7 +5310,7 @@ function wnOpen(word) {
   wnSetScene(e.key, {});
   if (!DICT_SYN && typeof dictEnsureSyn === "function") {
     dictEnsureSyn().then(() => {
-      if (WNET_STATE.open && WNET_SCENE && !WNET_SCENE.busy && !WNET_STATE.selectedKey) wnCrossfadeTo(WNET_STATE.word, { info: false });
+      if (WNET_STATE.open && WNET_SCENE && !WNET_SCENE.busy && !WNET_STATE.selectedKey) wnCrossfadeTo(WNET_STATE.word, { info: false, color: false });
     }).catch(() => {});
   }
 }
@@ -5357,6 +5363,8 @@ function wnSwitchWord(word) {
   document.querySelectorAll("#wnet-nodes .wn-card.selected").forEach(n => n.classList.remove("selected"));
   const ns = document.getElementById("wnet-nodes");
   if (ns) ns.classList.add("panning");
+  const oldCenter = sc.nodes.find(n => n.isCenter);
+  if (oldCenter && oldCenter.el) oldCenter.el.classList.add("wn-yield");
   if (target.el) target.el.classList.add("wn-target");
   target.panBoost = 0;
   sc.pan = { t0: performance.now(), dur: 520, fromX: sc.camX, fromY: sc.camY, toX: target.worldX, toY: target.worldY, target: target, next: e.key };
