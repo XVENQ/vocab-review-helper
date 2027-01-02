@@ -830,6 +830,9 @@ html.dark .wnet{background:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,
 .wnet-dust{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .wnet-dust i{position:absolute;display:block;border-radius:50%;opacity:.16;pointer-events:none;
   animation:wnDust var(--dd,9s) ease-in-out var(--dly,0s) infinite alternate;will-change:transform}
+.wnet-layers{position:absolute;inset:0;overflow:visible;z-index:1}
+.wnet-layer{position:absolute;inset:0;overflow:visible;will-change:opacity}
+.wnet-layer.wnet-out{pointer-events:none}
 .wnet-edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
 .wnet-nodes{position:absolute;inset:0;z-index:2}
 .wnet-nodes.panning{pointer-events:none}
@@ -867,8 +870,20 @@ html.dark .wnet{background:radial-gradient(ellipse at 50% 44%,color-mix(in srgb,
 .wn-card.k-family .wn-card-gloss{color:color-mix(in srgb,var(--net-family) 66%,var(--ink2))}
 .wn-card.k-near .wn-card-gloss{color:color-mix(in srgb,var(--net-near) 66%,var(--ink2))}
 .wn-card.wn-center{cursor:default;overflow:visible;z-index:500 !important;border-radius:18px;border-color:var(--teal);background:var(--teal);color:#fff;
-  box-shadow:0 12px 32px color-mix(in srgb,var(--teal) 42%,transparent)}
+  box-shadow:0 12px 32px color-mix(in srgb,var(--teal) 42%,transparent);
+  transition:background .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1),border-color .5s cubic-bezier(.4,0,.2,1),box-shadow .5s cubic-bezier(.4,0,.2,1)}
 html.dark .wn-card.wn-center{color:#0f2a22}
+/* 转场：新中心词先以浅色背景入场，再渐变成深色中心；旧中心词由深色渐变为浅色后随旧层淡出 */
+.wn-card.wn-center.wn-center-prep{background:color-mix(in srgb,var(--teal) 13%,var(--card));color:var(--ink);border-color:var(--teal);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 24%,transparent),0 10px 24px color-mix(in srgb,var(--teal) 24%,transparent)}
+html.dark .wn-card.wn-center.wn-center-prep{color:var(--ink)}
+.wn-card.wn-center.wn-center-prep::before,.wn-card.wn-center.wn-center-prep::after{animation:none;opacity:0}
+.wn-card.wn-center.wn-yield{background:color-mix(in srgb,var(--teal) 10%,var(--card));color:var(--ink);border-color:var(--line2);
+  box-shadow:0 4px 12px rgba(0,0,0,.06)}
+html.dark .wn-card.wn-center.wn-yield{color:var(--ink)}
+html.dark .wn-card.wn-center.wn-center-prep,html.dark .wn-card.wn-center.wn-yield{background:#dcefe6;color:#12261f;border-color:rgba(15,110,86,.55)}
+.wn-card.wn-center.wn-yield .wn-card-word{font-weight:700;letter-spacing:0}
+.wn-card.wn-center.wn-yield::before,.wn-card.wn-center.wn-yield::after{animation:none;opacity:0}
 .wn-card.wn-center .wn-card-word{font-weight:750;letter-spacing:-.01em}
 .wn-card.wn-center::before,.wn-card.wn-center::after{content:"";position:absolute;inset:-5px;border:1.5px solid var(--teal);border-radius:23px;
   pointer-events:none;opacity:0;animation:wnAura 4.2s ease-out infinite}
@@ -1094,7 +1109,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270101_2340</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270102_1225</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1241,8 +1256,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <div class="wnet-stage">
         <div class="wnet-viewport" id="wnet-viewport">
           <div class="wnet-dust" id="wnet-dust" aria-hidden="true"></div>
-          <svg class="wnet-edges" id="wnet-edges" aria-hidden="true"></svg>
-          <div class="wnet-nodes" id="wnet-nodes"></div>
+          <div class="wnet-layers" id="wnet-layers"></div>
         </div>
         <div class="wnet-legend" id="wnet-legend"></div>
       </div>
@@ -1448,7 +1462,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20270101_2340）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20270102_1225）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -4969,7 +4983,7 @@ function dictNetLayout(data) {
 
 /* —— 词汇关系网独立视图：伪 3D 透视 + 镜头平移切换 —— */
 const WNET_REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-let WNET_SCENE = null, WNET_RAF = 0, WNET_INFO_TIMER = 0;
+let WNET_SCENE = null, WNET_RAF = 0, WNET_INFO_TIMER = 0, WNET_FADE_TIMER = 0;
 let WNET_STATE = { open: false, origin: "", word: "", infoWord: "", data: null, entry: null, selectedKey: "", busy: false };
 const WNET_SVGNS = "http://www.w3.org/2000/svg";
 function wnEaseOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
@@ -5061,15 +5075,19 @@ function wnBuildScene(word, opts) {
   if (opts.info !== false) wnRenderInfo(e, e.word || e.key, opts.formNode ? { formNode: opts.formNode } : {});
   const lay = dictNetLayout(data);
   const m = wnViewportMetrics();
-  const ns = document.getElementById("wnet-nodes"), es = document.getElementById("wnet-edges");
-  if (!ns || !es) return null;
-  ns.classList.remove("panning");
-  ns.style.opacity = ""; ns.style.transform = ""; ns.style.transition = "";
-  es.style.opacity = ""; es.style.transition = "";
-  ns.innerHTML = ""; es.innerHTML = "";
+  const stage = document.getElementById("wnet-layers");
+  if (!stage) return null;
+  const layer = document.createElement("div");
+  layer.className = "wnet-layer";
+  if (opts.crossIn) layer.style.opacity = "0";
+  const ns = document.createElement("div");
+  ns.className = "wnet-nodes"; ns.id = "wnet-nodes";
+  const es = document.createElementNS(WNET_SVGNS, "svg");
+  es.setAttribute("class", "wnet-edges"); es.id = "wnet-edges"; es.setAttribute("aria-hidden", "true");
+  layer.appendChild(es); layer.appendChild(ns);
   es.setAttribute("viewBox", "0 0 " + m.vw + " " + m.vh);
   es.setAttribute("width", m.vw); es.setAttribute("height", m.vh);
-  const sc = { word: e.key, entry: e, data: data, lay: lay, nodes: [], edges: [], vw: m.vw, vh: m.vh, unit: m.unit,
+  const sc = { word: e.key, entry: e, data: data, lay: lay, layer: layer, nodes: [], edges: [], vw: m.vw, vh: m.vh, unit: m.unit,
     camX: 0, camY: 0, zoom: 1, pan: null, busy: false, startAt: opts.quiet ? -1e9 : performance.now(), noIntro: !!opts.quiet, selectedKey: opts.selectedKey || "" };
   // 中心词
   const centerNode = { nd: null, key: e.key, word: e.word || e.key, kind: "center", isCenter: true, gloss: "",
@@ -5087,7 +5105,7 @@ function wnBuildScene(word, opts) {
   sc.nodes.forEach(n => {
     const el = document.createElement("button");
     el.type = "button";
-    el.className = "wn-card k-" + n.kind + (n.isCenter ? " wn-center" : "");
+    el.className = "wn-card k-" + n.kind + (n.isCenter ? " wn-center" + (opts.crossIn ? " wn-center-prep" : "") : "");
     el.setAttribute("data-wnkey", n.key);
     if (!n.isCenter) el.setAttribute("data-wnword", n.word);
     el.setAttribute("aria-label", n.isCenter ? ("中心词 " + n.word) : ((n.nd ? n.nd.label : "关联词") + "：" + n.word + "，" + (n.gloss || "") + "，点击切换"));
@@ -5118,6 +5136,7 @@ function wnBuildScene(word, opts) {
     es.appendChild(line);
     sc.edges.push({ line: line, a: a, b: b });
   });
+  stage.appendChild(layer);
   return sc;
 }
 function wnStopLoop() {
@@ -5137,8 +5156,12 @@ function wnLoop(now) {
 }
 function wnSetScene(word, opts) {
   opts = opts || {};
+  clearTimeout(WNET_FADE_TIMER); WNET_FADE_TIMER = 0;
+  const stage = document.getElementById("wnet-layers");
+  if (stage) stage.innerHTML = "";
   const sc = wnBuildScene(word, opts);
   if (!sc) return;
+  WNET_STATE.busy = false;
   WNET_SCENE = sc;
   WNET_STATE.word = sc.word;
   WNET_STATE.entry = sc.entry;
@@ -5147,6 +5170,50 @@ function wnSetScene(word, opts) {
   wnInitDust();
   wnStartLoop();
   wnFrame(performance.now());
+}
+// 镜头平移结束后的无缝转场：旧关系网整层渐隐（旧中心词深色→浅色），新关系网整层渐显（新中心词浅色→深色）
+function wnCrossfadeTo(word, opts) {
+  opts = opts || {};
+  const prev = WNET_SCENE;
+  // 先清掉更早残留的淡出层（不能误删当前旧层）
+  document.querySelectorAll("#wnet-layers .wnet-layer.wnet-out").forEach(l => l.remove());
+  const sc = wnBuildScene(word, Object.assign({ quiet: true, crossIn: true }, opts));
+  if (!sc) return;
+  const prevLayer = prev && prev.layer;
+  if (prevLayer) {
+    prevLayer.classList.add("wnet-out");
+    const oldNs = prevLayer.querySelector(".wnet-nodes"), oldEs = prevLayer.querySelector(".wnet-edges");
+    if (oldNs) { oldNs.removeAttribute("id"); oldNs.classList.add("panning"); }
+    if (oldEs) oldEs.removeAttribute("id");
+    const oldCenter = prev.nodes.find(n => n.isCenter);
+    if (oldCenter && oldCenter.el) oldCenter.el.classList.add("wn-yield");
+  }
+  clearTimeout(WNET_FADE_TIMER); WNET_FADE_TIMER = 0;
+  sc.busy = true;
+  WNET_STATE.busy = true;
+  WNET_SCENE = sc;
+  WNET_STATE.word = sc.word; WNET_STATE.entry = sc.entry; WNET_STATE.data = sc.data; WNET_STATE.selectedKey = "";
+  wnInitDust();
+  wnStartLoop();
+  wnFrame(performance.now());
+  const centerEl = sc.nodes.find(n => n.isCenter).el;
+  void sc.layer.offsetWidth;
+  requestAnimationFrame(() => {
+    if (WNET_SCENE !== sc || !WNET_STATE.open) return;
+    const ease = "opacity .56s cubic-bezier(.37,0,.63,1)";
+    sc.layer.style.transition = ease;
+    sc.layer.style.opacity = "1";
+    if (prevLayer) { prevLayer.style.transition = ease; prevLayer.style.opacity = "0"; }
+    if (centerEl) centerEl.classList.remove("wn-center-prep");
+  });
+  WNET_FADE_TIMER = setTimeout(() => {
+    WNET_FADE_TIMER = 0;
+    if (WNET_STATE.open && WNET_SCENE === sc) {
+      if (prevLayer && prevLayer.parentNode) prevLayer.remove();
+      sc.busy = false; WNET_STATE.busy = false;
+      sc.layer.style.transition = ""; sc.layer.style.opacity = "";
+    }
+  }, 640);
 }
 function wnFrame(now) {
   const sc = WNET_SCENE;
@@ -5164,7 +5231,7 @@ function wnFrame(now) {
     if (t >= 1 && !p.done) {
       p.done = true;
       const next = p.next;
-      setTimeout(() => { if (WNET_STATE.open && WNET_SCENE === sc) wnSetScene(next, {}); }, 0);
+      setTimeout(() => { if (WNET_STATE.open && WNET_SCENE === sc) wnCrossfadeTo(next, {}); }, 0);
     }
   }
   const vw = sc.vw, vh = sc.vh, cx = vw / 2, cy = vh / 2, unit = sc.unit;
@@ -5237,15 +5304,17 @@ function wnOpen(word) {
   wnSetScene(e.key, {});
   if (!DICT_SYN && typeof dictEnsureSyn === "function") {
     dictEnsureSyn().then(() => {
-      if (WNET_STATE.open && WNET_SCENE && !WNET_SCENE.busy && !WNET_STATE.selectedKey) wnSetScene(WNET_STATE.word, { quiet: true });
+      if (WNET_STATE.open && WNET_SCENE && !WNET_SCENE.busy && !WNET_STATE.selectedKey) wnCrossfadeTo(WNET_STATE.word, { info: false });
     }).catch(() => {});
   }
 }
 function wnClose() {
-  clearTimeout(WNET_INFO_TIMER); clearTimeout(WNET_STATE.timer); WNET_INFO_TIMER = 0; WNET_STATE.timer = 0;
+  clearTimeout(WNET_INFO_TIMER); clearTimeout(WNET_STATE.timer); clearTimeout(WNET_FADE_TIMER); WNET_INFO_TIMER = 0; WNET_STATE.timer = 0; WNET_FADE_TIMER = 0;
   wnStopLoop();
   WNET_STATE.open = false; WNET_STATE.busy = false;
   WNET_SCENE = null;
+  const stage = document.getElementById("wnet-layers");
+  if (stage) stage.innerHTML = "";
   const ov = document.getElementById("wnet");
   if (ov) { ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true"); }
   document.documentElement.classList.remove("wnet-open");
@@ -5278,16 +5347,9 @@ function wnSwitchWord(word) {
   const target = sc.nodes.find(n => !n.isCenter && n.key === e.key);
   if (WNET_REDUCE) { wnSetScene(e.key, { quiet: true }); return; }
   if (!target) {
-    // 目标不在当前关系网中（例如连跳几词后点重置回初始词）：先淡出，再在新位置生成新关系网
+    // 目标不在当前关系网中（例如连跳几词后点重置回初始词）：同样走整层交叉淡入淡出
     sc.busy = true; WNET_STATE.busy = true;
-    const ns = document.getElementById("wnet-nodes"), es = document.getElementById("wnet-edges");
-    if (ns) { ns.style.transition = "opacity .2s ease, transform .2s ease"; ns.style.opacity = "0"; ns.style.transform = "scale(.92)"; }
-    if (es) { es.style.transition = "opacity .2s ease"; es.style.opacity = "0"; }
-    setTimeout(() => {
-      if (!WNET_STATE.open || WNET_SCENE !== sc) return;
-      WNET_STATE.busy = false;
-      wnSetScene(e.key, {});
-    }, 210);
+    wnCrossfadeTo(e.key, {});
     return;
   }
   // 核心动效：保持旧图在屏幕上，镜头中心从当前视角平滑移到被点击单词的世界坐标
@@ -5321,19 +5383,21 @@ function wnSwitchWord(word) {
     if (inp) inp.value = w;
     dictRun(w, true);
   });
-  const nodes = document.getElementById("wnet-nodes");
-  if (nodes) {
+  const stage = document.getElementById("wnet-layers");
+  if (stage) {
     const activate = target => {
       const card = target.closest && target.closest(".wn-card");
       if (!card) return;
+      const sc = WNET_SCENE;
+      if (!sc || !sc.layer || !sc.layer.contains(card) || sc.busy) return;
       if (card.classList.contains("wn-center")) { wnClearSelection(); return; }
       const key = card.getAttribute("data-wnkey");
       const nd = (WNET_STATE.data && WNET_STATE.data.nodes || []).find(x => x.key === key);
       if (nd && nd.formOnly) wnSelectForm(nd);
       else wnSwitchWord(card.getAttribute("data-wnword") || key);
     };
-    nodes.addEventListener("click", e => activate(e.target));
-    nodes.addEventListener("keydown", e => {
+    stage.addEventListener("click", e => activate(e.target));
+    stage.addEventListener("keydown", e => {
       if (e.key !== "Enter" && e.key !== " ") return;
       if (e.target.closest && e.target.closest(".wn-card:not(.wn-center)")) { e.preventDefault(); activate(e.target); }
     });
