@@ -61,10 +61,14 @@ function reset(words, lim) { state = { words, settings: { maxReview: lim || 30 }
   reset(hfs.concat(normals));
   state.dayPlan = { date: TODAY, ids: [1, 2, 3] };   // 旧版生成的清单
   const p1 = ensureDayPlan();
-  ok("T4 旧清单升级后纳入新增高频词", p1.hfRev === 1 && p1.ids[0] === 101 && p1.ids[1] === 102 && p1.ids.length === 30, JSON.stringify(p1.ids.slice(0, 4)));
+  ok("T4 旧非空清单保留原名单、只补 hfRev（不把重考词又塞回已完成清单）", p1.hfRev === 1 && JSON.stringify(p1.ids) === JSON.stringify([1, 2, 3]), JSON.stringify(p1.ids));
   state.words.push(W(103, { hfNew: true, examFreq: 99 }));   // 清单固定后再加入词
   const p2 = ensureDayPlan();
-  ok("T4 升级只发生一次，后续固定", JSON.stringify(p2.ids) === JSON.stringify(p1.ids), JSON.stringify(p2.ids.slice(0, 4)));
+  ok("T4 升级只发生一次，后续固定", JSON.stringify(p2.ids) === JSON.stringify([1, 2, 3]), JSON.stringify(p2.ids));
+  // 旧空清单则重建，纳入新增高频词
+  state.dayPlan = { date: TODAY, ids: [] };
+  const p3 = ensureDayPlan();
+  ok("T4 旧空清单重建并纳入新增高频词", p3.hfRev === 1 && p3.ids[0] === 103 && p3.ids.length === 30, JSON.stringify(p3.ids.slice(0, 4)));
 })();
 
 // T5 已用名额抵扣：今天已评 5 个 → 新增高频词只拿 25 个，重考词豁免

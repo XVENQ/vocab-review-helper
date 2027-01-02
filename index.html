@@ -1109,7 +1109,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270102_2135</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270102_2145</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1462,7 +1462,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20270102_2135）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20270102_2145）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -1945,8 +1945,14 @@ function ensureDayPlan() {
     const ok = new Set(state.words.filter(reviewable).map(w => w.id));
     const kept = state.dayPlan.ids.filter(id => ok.has(id));
     if (kept.length !== state.dayPlan.ids.length) { state.dayPlan.ids = kept; save(); }
-    // 旧版清单没有 hfRev：只升级重建一次，把新增未评分高频词纳入优先推送；之后再改词库也不动今日清单
+    // 旧版清单没有 hfRev：非空清单保留当天已定名单、只补打升级标记，避免把已完成清单重建后又冒出重考词；
+    // 空清单才重建。明天的全新清单自然按 hfRev 规则优先推送未评分高频词；升级只发生一次。
     if (state.dayPlan.hfRev === HF_PLAN_REV) return state.dayPlan;
+    if (state.dayPlan.ids.length) {
+      state.dayPlan.hfRev = HF_PLAN_REV;
+      save();
+      return state.dayPlan;
+    }
   }
   let due = state.words.filter(w => w.nextDate <= t && reviewable(w))
     .sort((a, b) => (a.nextDate < b.nextDate ? -1 : a.nextDate > b.nextDate ? 1 : 0)); // 逾期优先
