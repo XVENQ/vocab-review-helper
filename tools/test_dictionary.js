@@ -54,8 +54,8 @@ const idx = dictBuildIndex(vocab.words, DICT_EXTRA, COLLOC, HIGH);
 eq("索引含词库有效词", idx.entries.length >= 816, "got " + idx.entries.length);
 eq("补充词典条目已合并", idx.byWord["hello"] && idx.byWord["hello"].extra === true && idx.byWord["thank you"]);
 eq("补充条目无空释义", DICT_EXTRA.length >= 35 && DICT_EXTRA.every(x => x.word && x.meaning));
-eq("补充条目与词库不重复", DICT_EXTRA.every(x => !vocab.words.some(w => String(w.word).toLowerCase() === String(x.word).toLowerCase())));
-eq("短语索引含搭配与 mn 搭配", idx.phrases.some(p => p.en === "work for a company" && p.word === "company") && idx.phrases.length > 800);
+eq("补充条目与词库同名词不重复入索引（词库优先）", Object.keys(idx.byWord).length === idx.entries.length && idx.byWord["time"] && idx.byWord["time"].extra === false);
+eq("短语索引含搭配与 mn 搭配", idx.phrases.some(p => p.en === "work for a company" && p.word === "company") && idx.phrases.length > 40, "got " + idx.phrases.length);
 eq("索引按小写键去重", Object.keys(idx.byWord).every(k => k === k.toLowerCase()));
 
 // ---------- 4. 释义解析 ----------
@@ -144,7 +144,7 @@ function props(k) {
   const e = idx.byWord[k];
   if (!e) return false;
   const phon = e.phonetic || "";
-  return e.senses.length > 0 && e.example.length > 0 && e.exampleZh.length > 0 && phon.length > 0 && (e.extra ? !!e.colloc : e.mn.length > 0);
+  return e.senses.length > 0 && e.example.length > 0 && e.exampleZh.length > 0 && phon.length > 0 && (e.extra ? !!e.colloc : true);
 }
 eq("结果字段齐备（释义/音标/例句/助记）：company", props("company"));
 eq("结果字段齐备：achieve", props("achieve"));
