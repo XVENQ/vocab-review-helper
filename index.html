@@ -1109,7 +1109,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270102_1305</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270102_1335</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1462,7 +1462,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20270102_1305）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20270102_1335）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -5216,6 +5216,43 @@ function wnCrossfadeTo(word, opts) {
     }
   }, 640);
 }
+// 为新关系网挑选界面上的空白落点：避开旧关系网卡片，并尽量靠近被点击词所在方向
+function wnPickGatherAnchor(sc, target) {
+  const W = sc.vw, H = sc.vh;
+  const vp = document.getElementById("wnet-viewport");
+  const vr = vp ? vp.getBoundingClientRect() : { left: 0, top: 0 };
+  const cards = [];
+  sc.nodes.forEach(n => {
+    if (!n.el) return;
+    const r = n.el.getBoundingClientRect();
+    cards.push({ x: r.left - vr.left + r.width / 2, y: r.top - vr.top + r.height / 2, hw: r.width / 2, hh: r.height / 2 });
+  });
+  const pts = [
+    [0.12, 0.10], [0.50, 0.07], [0.88, 0.10],
+    [0.92, 0.28], [0.92, 0.72],
+    [0.88, 0.90], [0.50, 0.93], [0.12, 0.90],
+    [0.08, 0.72], [0.08, 0.28],
+    [0.50, 0.16], [0.84, 0.50], [0.16, 0.50], [0.50, 0.84]
+  ];
+  const tx = target.sx, ty = target.sy;
+  const diag = Math.hypot(W, H) || 1;
+  let best = null;
+  pts.forEach(([fx, fy]) => {
+    const px = W * fx, py = H * fy;
+    let minGap = 1e9, crowd = 0;
+    cards.forEach(c => {
+      const gx = Math.max(c.x - c.hw - px, 0, px - (c.x + c.hw));
+      const gy = Math.max(c.y - c.hh - py, 0, py - (c.y + c.hh));
+      const gap = Math.hypot(gx, gy);
+      if (gap < minGap) minGap = gap;
+      crowd += Math.exp(-gap / 48);
+    });
+    const distT = Math.hypot(px - tx, py - ty) / diag;
+    const score = minGap * 0.35 - crowd * 120 - distT * 42;
+    if (!best || score > best.score) best = { x: px, y: py, score: score, minGap: minGap, crowd: crowd };
+  });
+  return best || { x: W / 2, y: H * 0.1 };
+}
 function wnFrame(now) {
   const sc = WNET_SCENE;
   if (!sc) return;
@@ -5234,10 +5271,17 @@ function wnDrawScene(sc, now) {
     sc.zoom = 1 - (p.zoomDip == null ? 0.09 : p.zoomDip) * Math.sin(Math.PI * e);
     if (p.target) p.target.panBoost = 0.16 * e;
     if (p.centerFrom != null && sc.nodes[0]) sc.nodes[0].panBoost = p.centerFrom * (1 - e);
+    p.e = e;
     if (t >= 1) p.done = true;
   }
   const vw = sc.vw, vh = sc.vh, cx = vw / 2, cy = vh / 2, unit = sc.unit;
   const tsec = now / 1000;
+  // 新关系网聚拢：先在空白落点渐显并略微散开（词多时外围节点落在屏幕外），再随镜头一起向视角中心聚拢
+  const gather = sc.pan && sc.pan.gather ? sc.pan.gather : null;
+  const gatherK = gather ? 1 - (sc.pan.e == null ? 0 : sc.pan.e) : 0;
+  const gatherCX = gather ? cx + (gather.ax - cx) * gatherK : cx;
+  const gatherCY = gather ? cy + (gather.ay - cy) * gatherK : cy;
+  const gatherSpread = gather ? 1 + (gather.spread0 - 1) * gatherK : 1;
   sc.nodes.forEach(n => {
     let z = n.z, wx = n.worldX, wy = n.worldY;
     if (!WNET_REDUCE && !n.isCenter) {
@@ -5246,8 +5290,17 @@ function wnDrawScene(sc, now) {
       wy += Math.cos(tsec * 0.42 + n.phase * 1.25) * n.ampY;
     }
     const persp = n.isCenter ? 1 : WNET_FOCAL / (WNET_FOCAL - z);
-    let sx = cx + unit * (wx - sc.camX) * persp * sc.zoom;
-    let sy = cy + unit * (wy - sc.camY) * persp * sc.zoom;
+    let sx, sy;
+    if (gather) {
+      if (n.isCenter) { sx = gatherCX; sy = gatherCY; }
+      else {
+        sx = gatherCX + unit * wx * persp * sc.zoom * gatherSpread;
+        sy = gatherCY + unit * wy * persp * sc.zoom * gatherSpread;
+      }
+    } else {
+      sx = cx + unit * (wx - sc.camX) * persp * sc.zoom;
+      sy = cy + unit * (wy - sc.camY) * persp * sc.zoom;
+    }
     let iScale = 1, iAlpha = 1;
     if (!sc.noIntro && !WNET_REDUCE) {
       const elapsed = now - sc.startAt - n.delay;
@@ -5374,12 +5427,13 @@ function wnSwitchWord(word) {
   const oldNs = prevLayer.querySelector(".wnet-nodes"), oldEs = prevLayer.querySelector(".wnet-edges");
   if (oldNs) { oldNs.removeAttribute("id"); oldNs.classList.add("panning"); }
   if (oldEs) oldEs.removeAttribute("id");
-  // 新图中心词从旧目标词当前的屏幕位置出发，与旧镜头同向、同缓动一起归位到视角中心
-  const startCamX = -(sc.unit / nsc.unit) * target.worldX * target.persp;
-  const startCamY = -(sc.unit / nsc.unit) * target.worldY * target.persp;
-  nsc.camX = startCamX; nsc.camY = startCamY;
+  // 新关系网先在界面空白处渐显并略微散开，再随镜头一起移动到被点击词所在区域、向视角中心聚拢
+  const anchor = wnPickGatherAnchor(sc, target);
+  const cnt = (nsc.data && nsc.data.nodes) ? nsc.data.nodes.length : 0;
+  const spread0 = 1.14 + Math.min(0.36, Math.max(0, cnt - 4) * 0.028);
+  nsc.camX = 0; nsc.camY = 0;
   nsc.nodes[0].panBoost = -0.24;
-  nsc.pan = { t0: t0, dur: dur, fromX: startCamX, fromY: startCamY, toX: 0, toY: 0, centerFrom: -0.24, zoomDip: 0.09 };
+  nsc.pan = { t0: t0, dur: dur, centerFrom: -0.24, zoomDip: 0, gather: { ax: anchor.x, ay: anchor.y, spread0: spread0 } };
   nsc.busy = true;
   nsc.outgoing = sc;
   clearTimeout(WNET_FADE_TIMER); WNET_FADE_TIMER = 0;
@@ -5392,9 +5446,8 @@ function wnSwitchWord(word) {
   void nsc.layer.offsetWidth;
   requestAnimationFrame(() => {
     if (WNET_SCENE !== nsc || !WNET_STATE.open) return;
-    const ease = "opacity .56s cubic-bezier(.37,0,.63,1)";
-    nsc.layer.style.transition = ease; nsc.layer.style.opacity = "1";
-    prevLayer.style.transition = ease; prevLayer.style.opacity = "0";
+    nsc.layer.style.transition = "opacity .5s cubic-bezier(.4,0,.2,1)"; nsc.layer.style.opacity = "1";
+    prevLayer.style.transition = "opacity .56s cubic-bezier(.37,0,.63,1)"; prevLayer.style.opacity = "0";
     if (centerEl) centerEl.classList.remove("wn-center-prep");
   });
   WNET_FADE_TIMER = setTimeout(() => {
