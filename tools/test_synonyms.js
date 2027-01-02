@@ -95,14 +95,14 @@ for (const file of [SRC, INDEX]) {
   ok(h.includes("function wnOpen(") && h.includes("function wnSwitchWord(") && h.includes("function wnSelectForm(") && h.includes("function wnSetScene("), "关系网支持打开/切换单词/选中词形：" + file);
   ok(h.includes('class="wn-card-gloss"') && h.includes("dictNetGloss(c,") && h.includes('class="wni-senses" id="wni-senses"'), "关系网节点显示简短词义、面板显示选中词完整释义：" + file);
   ok(h.includes("const WNET_FOCAL =") && h.includes("const WNET_KIND_Z =") && h.includes("it.worldX = it.ox / it.persp"), "伪3D透视投影与景深布局：" + file);
-  ok(h.includes("sc.pan = { t0: performance.now()") && h.includes("sc.camX = p.fromX + (p.toX - p.fromX) * e") && h.includes('classList.add("wn-target")'), "切换时镜头平滑平移到目标单词：" + file);
+  ok(h.includes("sc.pan = { t0: t0, dur: dur") && h.includes("nsc.pan = { t0: t0, dur: dur") && h.includes("sc.camX = p.fromX + (p.toX - p.fromX) * e") && h.includes('classList.add("wn-target")'), "切换时新旧两层镜头同步缓动：" + file);
   ok(h.includes("let sx = cx + unit * (wx - sc.camX) * persp * sc.zoom") && !h.includes("sx = cx; sy = cy;"), "平移时旧中心词固定在世界中、屏幕朝镜头反方向移动：" + file);
   ok(h.includes(".wn-card.wn-target") && h.includes("@keyframes wnAura") && h.includes("@keyframes wnDust") && h.includes("ampZ ="), "透视近大远小、目标高亮与漂浮/呼吸动效：" + file);
-  ok(h.includes("function wnCrossfadeTo(") && h.includes("wnCrossfadeTo(next, { fromPan: true })") && h.includes("opacity .56s cubic-bezier(.37,0,.63,1)") && h.includes("layerFade: true"), "平移结束后新旧关系网整层交叉淡入淡出：" + file);
-  ok(h.includes('oldCenter.el.classList.add("wn-yield")') && h.includes('target.el.classList.add("wn-target")') && h.includes(".wn-card.wn-target{") && h.includes("background:var(--teal);color:#fff;"), "平移开始时旧中心词转浅色、目标词同步转深色：" + file);
-  ok(h.includes('classList.add("wn-yield")') && h.includes('classList.remove("wn-center-prep")') && h.includes("wn-center-prep") && h.includes(".wn-card.wn-center.wn-yield") && h.includes("transition:background .5s cubic-bezier(.4,0,.2,1)"), "无平移切换时旧中心词深色转浅色、新中心词浅色转深色：" + file);
-  ok(h.includes("const animateColor = opts.color !== false && !fromPan") && h.includes('if (opts.crossIn || opts.layerFade) layer.style.opacity = "0"'), "平移时颜色随镜头同步变化，淡入仍与旧层淡出同时进行：" + file);
-  ok(h.includes("sc.busy = true;") && h.includes("WNET_FADE_TIMER = setTimeout(") && h.includes("prevLayer.remove()"), "转场期间锁定交互并在淡出结束后清理旧层：" + file);
+  ok(h.includes("function wnCrossfadeTo(") && h.includes("wnCrossfadeTo(e.key, {})") && h.includes("opacity .56s cubic-bezier(.37,0,.63,1)") && h.includes("layerFade: true"), "无镜头平移的切换保持整层交叉淡入淡出：" + file);
+  ok(h.includes("nsc.outgoing = sc") && h.includes("if (sc.outgoing) wnDrawScene(sc.outgoing, now)") && h.includes("wnBuildScene(e.key, { quiet: true, crossIn: true, layerFade: true })"), "旧关系网渐隐、新关系网渐显与镜头移动同时开始：" + file);
+  ok(h.includes('oldCenter.el.classList.add("wn-yield")') && h.includes('target.el.classList.add("wn-target")') && h.includes("nsc.nodes[0].panBoost = -0.24") && h.includes("centerFrom: -0.24") && h.includes(".wn-card.wn-center.wn-yield") && h.includes("transition:background .5s cubic-bezier(.4,0,.2,1)"), "旧中心词转浅、新中心词转深且同步于平移：" + file);
+  ok(h.includes("const startCamX = -(sc.unit / nsc.unit) * target.worldX * target.persp") && h.includes('if (centerEl) centerEl.classList.remove("wn-center-prep")') && h.includes('if (opts.crossIn || opts.layerFade) layer.style.opacity = "0"'), "新图中心与旧目标同屏对齐，新层淡入与旧层淡出同时进行：" + file);
+  ok(h.includes("sc.busy = true;") && h.includes("WNET_FADE_TIMER = setTimeout(") && h.includes("prevLayer.remove()") && h.includes("dur + 80"), "转场期间锁定交互并在同一时长结束后清理旧层：" + file);
   // 语法检查：把主脚本抽出来交给 Node 编译，不执行
   const m = h.match(/<script>([\s\S]*?)<\/script>/);
   ok(!!m, "找到主脚本：" + file);
@@ -110,7 +110,7 @@ for (const file of [SRC, INDEX]) {
   ok(pass > 0, "compiled");
 }
 const idx = fs.readFileSync(INDEX, "utf8");
-ok(idx.includes("v20270102_1235"), "构建页版本号已更新");
-ok(fs.readFileSync(SW, "utf8").includes("beici-v20270102_1235"), "sw.js 缓存版本已更新");
+ok(idx.includes("v20270102_1305"), "构建页版本号已更新");
+ok(fs.readFileSync(SW, "utf8").includes("beici-v20270102_1305"), "sw.js 缓存版本已更新");
 
 console.log("通过：" + pass + " 项同义词断言（" + keys.length + " 词 / " + total + " 条同义词）");

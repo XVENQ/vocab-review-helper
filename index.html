@@ -890,11 +890,8 @@ html.dark .wn-card.wn-center.wn-center-prep,html.dark .wn-card.wn-center.wn-yiel
 .wn-card.wn-center::after{animation-delay:-2.1s}
 .wn-card:not(.wn-center):hover,.wn-card:not(.wn-center):focus-visible{border-width:2.3px;box-shadow:0 8px 18px color-mix(in srgb,var(--teal) 22%,transparent);filter:brightness(1.02);z-index:700 !important}
 .wn-card.selected{border-width:2.8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 26%,transparent),0 10px 22px rgba(0,0,0,.12);z-index:800 !important}
-.wn-card.wn-target{border-color:var(--teal) !important;border-width:2.6px !important;background:var(--teal);color:#fff;
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 24%,transparent),0 12px 28px color-mix(in srgb,var(--teal) 34%,transparent) !important;
-  transition:background .5s cubic-bezier(.4,0,.2,1),color .5s cubic-bezier(.4,0,.2,1),border-color .5s cubic-bezier(.4,0,.2,1),box-shadow .5s cubic-bezier(.4,0,.2,1)}
-html.dark .wn-card.wn-target{color:#0f2a22}
-.wn-card.wn-target .wn-card-gloss{color:inherit !important;opacity:.86;transition:color .5s cubic-bezier(.4,0,.2,1)}
+.wn-card.wn-target{border-color:var(--teal) !important;border-width:2.6px !important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 24%,transparent),0 12px 28px color-mix(in srgb,var(--teal) 34%,transparent) !important;filter:brightness(1.04)}
 
 /* 选中词释义面板 */
 .wnet-info{flex:none;display:flex;flex-direction:column;gap:4px;margin:4px 2px 10px;padding:12px 16px 10px;height:142px;
@@ -1112,7 +1109,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
       <button id="btn-syncnow" style="display:none">同步</button>
       <button id="btn-offlinecopy" style="display:none">下载离线副本</button>
     </div>
-    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270102_1235</span></div>
+    <div class="lib-head">背词助手 <span class="lib-sub">乱序复习 · 间隔自动排期</span><span id="app-ver" style="font-size:12px;color:var(--ink3);margin-left:10px">v20270102_1305</span></div>
     <div class="stats">
       <div class="stat review"><div class="lab">今日复习</div><div class="val" id="s-review">0</div><div class="sub2" id="s-review-all"></div></div>
       <div class="stat done"><div class="lab">今日已过</div><div class="val" id="s-done">0</div></div>
@@ -1465,7 +1462,7 @@ mark.dh{background:var(--amberbg);color:var(--amber);border-radius:3px;padding:0
 <script>
 "use strict";
 
-/* 本地直开 / 同步服务器未注入构建号时（v20270102_1235）用页面文件日期兜底显示 */
+/* 本地直开 / 同步服务器未注入构建号时（v20270102_1305）用页面文件日期兜底显示 */
 (function () {
   try {
     var el = document.getElementById("app-ver");
@@ -5174,13 +5171,11 @@ function wnSetScene(word, opts) {
   wnStartLoop();
   wnFrame(performance.now());
 }
-// 镜头平移结束后的无缝转场：旧关系网整层渐隐（旧中心词深色→浅色），新关系网整层渐显（新中心词浅色→深色）
+// 无镜头平移时的整层交叉淡入淡出（如重置跳到不在当前关系网里的词）
 function wnCrossfadeTo(word, opts) {
   opts = opts || {};
   const prev = WNET_SCENE;
-  // 镜头平移时新旧中心词的颜色已在平移过程中完成过渡；只有无平移的切换（如重置跳词）才在此同步做颜色过渡
-  const fromPan = !!opts.fromPan;
-  const animateColor = opts.color !== false && !fromPan;
+  const animateColor = opts.color !== false;
   // 先清掉更早残留的淡出层（不能误删当前旧层）
   document.querySelectorAll("#wnet-layers .wnet-layer.wnet-out").forEach(l => l.remove());
   const sc = wnBuildScene(word, Object.assign({ quiet: true, crossIn: animateColor, layerFade: true }, opts));
@@ -5224,7 +5219,11 @@ function wnCrossfadeTo(word, opts) {
 function wnFrame(now) {
   const sc = WNET_SCENE;
   if (!sc) return;
-  // 镜头平移：镜头中心从当前点平滑飞到被点击单词的世界坐标，使其落到视角正中
+  if (sc.outgoing) wnDrawScene(sc.outgoing, now);
+  wnDrawScene(sc, now);
+}
+function wnDrawScene(sc, now) {
+  // 镜头平移：旧图飞向被点击词；新图从同一屏幕位置归位到视角中心，两者同时进行
   if (sc.pan) {
     const p = sc.pan;
     let t = (now - p.t0) / p.dur;
@@ -5232,13 +5231,10 @@ function wnFrame(now) {
     const e = wnEaseInOutCubic(t);
     sc.camX = p.fromX + (p.toX - p.fromX) * e;
     sc.camY = p.fromY + (p.toY - p.fromY) * e;
-    sc.zoom = 1 - 0.09 * Math.sin(Math.PI * e);
+    sc.zoom = 1 - (p.zoomDip == null ? 0.09 : p.zoomDip) * Math.sin(Math.PI * e);
     if (p.target) p.target.panBoost = 0.16 * e;
-    if (t >= 1 && !p.done) {
-      p.done = true;
-      const next = p.next;
-      setTimeout(() => { if (WNET_STATE.open && WNET_SCENE === sc) wnCrossfadeTo(next, { fromPan: true }); }, 0);
-    }
+    if (p.centerFrom != null && sc.nodes[0]) sc.nodes[0].panBoost = p.centerFrom * (1 - e);
+    if (t >= 1) p.done = true;
   }
   const vw = sc.vw, vh = sc.vh, cx = vw / 2, cy = vh / 2, unit = sc.unit;
   const tsec = now / 1000;
@@ -5358,7 +5354,7 @@ function wnSwitchWord(word) {
     wnCrossfadeTo(e.key, {});
     return;
   }
-  // 核心动效：保持旧图在屏幕上，镜头中心从当前视角平滑移到被点击单词的世界坐标
+  // 统一转场：旧关系网渐隐 + 旧镜头飞向目标 + 新关系网渐显 + 新镜头从目标位置归位 + 新旧中心词变色，全部同时开始、同一时长
   sc.busy = true; WNET_STATE.busy = true; WNET_STATE.selectedKey = ""; sc.selectedKey = "";
   document.querySelectorAll("#wnet-nodes .wn-card.selected").forEach(n => n.classList.remove("selected"));
   const ns = document.getElementById("wnet-nodes");
@@ -5367,7 +5363,49 @@ function wnSwitchWord(word) {
   if (oldCenter && oldCenter.el) oldCenter.el.classList.add("wn-yield");
   if (target.el) target.el.classList.add("wn-target");
   target.panBoost = 0;
-  sc.pan = { t0: performance.now(), dur: 520, fromX: sc.camX, fromY: sc.camY, toX: target.worldX, toY: target.worldY, target: target, next: e.key };
+  const dur = 560, t0 = performance.now();
+  sc.pan = { t0: t0, dur: dur, fromX: sc.camX, fromY: sc.camY, toX: target.worldX, toY: target.worldY, target: target, zoomDip: 0.09 };
+  // 旧层保留并继续平移淡出；同时构建新关系网层（透明、中心浅色）
+  document.querySelectorAll("#wnet-layers .wnet-layer.wnet-out").forEach(l => l.remove());
+  const nsc = wnBuildScene(e.key, { quiet: true, crossIn: true, layerFade: true });
+  if (!nsc) { sc.busy = false; WNET_STATE.busy = false; sc.pan = null; return; }
+  const prevLayer = sc.layer;
+  prevLayer.classList.add("wnet-out");
+  const oldNs = prevLayer.querySelector(".wnet-nodes"), oldEs = prevLayer.querySelector(".wnet-edges");
+  if (oldNs) { oldNs.removeAttribute("id"); oldNs.classList.add("panning"); }
+  if (oldEs) oldEs.removeAttribute("id");
+  // 新图中心词从旧目标词当前的屏幕位置出发，与旧镜头同向、同缓动一起归位到视角中心
+  const startCamX = -(sc.unit / nsc.unit) * target.worldX * target.persp;
+  const startCamY = -(sc.unit / nsc.unit) * target.worldY * target.persp;
+  nsc.camX = startCamX; nsc.camY = startCamY;
+  nsc.nodes[0].panBoost = -0.24;
+  nsc.pan = { t0: t0, dur: dur, fromX: startCamX, fromY: startCamY, toX: 0, toY: 0, centerFrom: -0.24, zoomDip: 0.09 };
+  nsc.busy = true;
+  nsc.outgoing = sc;
+  clearTimeout(WNET_FADE_TIMER); WNET_FADE_TIMER = 0;
+  WNET_SCENE = nsc;
+  WNET_STATE.word = nsc.word; WNET_STATE.entry = nsc.entry; WNET_STATE.data = nsc.data; WNET_STATE.selectedKey = "";
+  wnInitDust();
+  wnStartLoop();
+  wnFrame(performance.now());
+  const centerEl = nsc.nodes.find(n => n.isCenter).el;
+  void nsc.layer.offsetWidth;
+  requestAnimationFrame(() => {
+    if (WNET_SCENE !== nsc || !WNET_STATE.open) return;
+    const ease = "opacity .56s cubic-bezier(.37,0,.63,1)";
+    nsc.layer.style.transition = ease; nsc.layer.style.opacity = "1";
+    prevLayer.style.transition = ease; prevLayer.style.opacity = "0";
+    if (centerEl) centerEl.classList.remove("wn-center-prep");
+  });
+  WNET_FADE_TIMER = setTimeout(() => {
+    WNET_FADE_TIMER = 0;
+    if (WNET_STATE.open && WNET_SCENE === nsc) {
+      if (prevLayer && prevLayer.parentNode) prevLayer.remove();
+      nsc.outgoing = null; nsc.pan = null; nsc.camX = 0; nsc.camY = 0; nsc.zoom = 1; nsc.nodes[0].panBoost = 0;
+      nsc.busy = false; WNET_STATE.busy = false;
+      nsc.layer.style.transition = ""; nsc.layer.style.opacity = "";
+    }
+  }, dur + 80);
 }
 (function initWnetUi() {
   const ov = document.getElementById("wnet");
